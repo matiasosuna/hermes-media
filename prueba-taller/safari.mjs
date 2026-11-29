@@ -113,7 +113,7 @@ try {
   await abrirPaso(6);
   await foto(L, 's10-iphone-paso6'); await videosEnteros(L, 'paso 6');
   await tocar(L, '#taller [data-a="leer"][data-v="0"]');
-  await hasta(L, () => { const h = document.querySelector('#tl-hoja'); return !!h && !h.hidden && !!h.querySelector('.sec') && h.querySelector('.cab img')?.complete; });
+  await hasta(L, () => { const h = document.querySelector('#tl-hoja'); return !!h && !h.hidden && !!h.querySelector('.sec') && h.querySelector('.th-cab img')?.complete; });
   await espera(600); await foto(L, 's11-iphone-hoja-enero');
   const hoja = await L.evaluate(() => { const h = document.querySelector('#tl-hoja .hoja').getBoundingClientRect(), t = document.querySelector('#tl-hoja textarea');
     return { top: Math.round(h.top), left: Math.round(h.left), right: Math.round(h.right), ancho: innerWidth, fuente: parseFloat(getComputedStyle(t).fontSize) }; });
