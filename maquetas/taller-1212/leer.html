@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taller 12/12 · cómo lee cada uno sus cartas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Maquetas de la herramienta del taller «12/12 Portal · Manifest your 2027» (26/11/2026). Colores de la sala en llamada
+   (tarot-web sala/marca.css): fondo #121212, tarjetas #1E1E1E, dorado #E2B857. Cartas: las de la web (/cartas/). */
+:root{--night:#121212;--card:#1E1E1E;--card2:#262626;--line:#2E2E2E;--gold:#E2B857;--gold-soft:rgba(226,184,87,.14);--text:#F5F5F5;--muted:#BDBDBD;--dim:#7d7d7d;
+  --display:"Manrope",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#555;font-family:var(--body);display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;background:var(--night);color:var(--text);font-family:var(--body)}
+/* barra del sistema */
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font:600 15px var(--body)}
+.sb .ic{display:flex;gap:6px;align-items:center}
+/* cabecera de la sala */
+.hd{height:44px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.hd b{font:600 17px var(--display)}
+.hd span{color:var(--muted);font-size:14px}
+.hd .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.hd .live i{width:8px;height:8px;border-radius:50%;background:#e5484d;display:block}
+/* video de Hermes (de muestra) */
+.tile{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#4a3a2a 0%,#2a221b 55%,#17130f 100%)}
+.tile svg.persona{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:82%;opacity:.55}
+.tile .nom{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);border-radius:8px;padding:4px 10px;font-size:13px}
+.tile .nom em{font-style:normal;color:var(--gold);font-weight:600}
+/* barra de abajo de la sala */
+.bar{position:absolute;left:0;right:0;bottom:0;height:76px;display:flex;justify-content:center;align-items:flex-start;gap:7px;padding-top:8px;background:var(--night)}
+.bar .b{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bar .b.on{background:var(--gold);border-color:var(--gold)}
+.bar .b.red{background:#e5484d;border-color:#e5484d}
+.bar svg{width:20px;height:20px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar .b.on svg{stroke:#1a1a1a}
+/* cartas */
+.c{display:block;aspect-ratio:596/1000;border-radius:5px;overflow:hidden;background:#222;position:relative}
+.c img{width:100%;height:100%;object-fit:cover;display:block}
+.c.back{background:repeating-linear-gradient(45deg,#1E1E1E 0 6px,#3a3220 6px 12px);border:1px solid rgba(226,184,87,.55)}
+.c.back.dim{opacity:.35}
+.eyebrow{font:500 13px var(--body);color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font:600 15px var(--body);border:1px solid var(--line);background:transparent;color:var(--text)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.lock{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;flex:none}
+
+/* ===== Cómo lee cada uno sus cartas (29/11/2026): 4 propuestas. Textos de las cartas: los que ya tiene la web
+   (comentarios/lecturas-v2.json y palabras.json de tarot-web); campos del 4: los del Journal. ===== */
+.c{border-radius:4px}
+.pan{position:absolute;left:0;right:0;bottom:76px;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 16px}
+.pan .row{display:flex;justify-content:space-between;align-items:center}
+.pan h2{font:600 17px var(--display)}
+.pan .paso{font-size:12px;color:var(--muted)}
+.pan h3{font:600 20px var(--display);margin:6px 0 4px}
+.pan .ind{font-size:14px;color:var(--muted);line-height:1.4}
+.g12{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 6px;margin-top:12px}
+.g12 .m{font-size:11px;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:3px}
+.g12 .m.sel .c{outline:2px solid var(--gold);outline-offset:2px}
+.g12 .m.sel{color:var(--gold);font-weight:600}
+
+/* 1 · la carta se explica sola */
+#q1 .tile{margin:4px 12px 0;height:150px}
+#q1 .pan{top:250px}
+#q1 .velo{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#q1 .hoja{position:absolute;left:0;right:0;bottom:0;top:178px;background:#181818;border-radius:20px 20px 0 0;border-top:1px solid #3a3a3a;padding:10px 18px 0}
+#q1 .asa{width:40px;height:4px;border-radius:4px;background:#444;margin:0 auto 12px}
+#q1 .cab{display:flex;gap:14px;align-items:flex-end}
+#q1 .cab .c{width:104px;flex:none;border-radius:6px}
+#q1 .cab small{display:block;color:var(--gold);font-size:13px;font-weight:500;margin-bottom:4px}
+#q1 .cab b{font:700 24px var(--display);display:block;margin-bottom:6px}
+#q1 .cab .pal{display:flex;flex-wrap:wrap;gap:5px}
+#q1 .cab .pal span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted)}
+#q1 .sec{margin-top:16px}
+#q1 .sec h4{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+#q1 .sec p{font-size:15px;line-height:1.45;color:#e9e9e9}
+#q1 .sec.preg p{font:600 17px var(--display);color:var(--gold);line-height:1.35}
+#q1 .flechas{display:flex;justify-content:space-between;margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* 2 · el mail con su año */
+#q2{background:#f6f3ee;color:#1d1b18}
+#q2 .sb{color:#1d1b18}
+#q2 .sb svg rect{fill:#1d1b18;stroke:#1d1b18}
+#q2 .mailcab{padding:6px 18px 12px;border-bottom:1px solid #e4ded3}
+#q2 .mailcab .de{display:flex;align-items:center;gap:10px;margin-top:10px}
+#q2 .mailcab .av{width:36px;height:36px;border-radius:50%;background:#1d1b18;color:#E2B857;display:flex;align-items:center;justify-content:center;font:700 16px var(--display)}
+#q2 .mailcab b{font:600 14px var(--body)}
+#q2 .mailcab small{display:block;font-size:12px;color:#7b746a}
+#q2 h1{font:700 21px var(--display);line-height:1.2}
+#q2 .cuerpo{padding:14px 18px 0}
+#q2 .cuerpo .ey{font-size:12px;color:#9a7b2c;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+#q2 .cuerpo h2{font:700 19px var(--display);margin:4px 0 10px}
+#q2 .r{display:grid;grid-template-columns:34px 30px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ebe5da}
+#q2 .r .mo{font-size:12px;color:#7b746a;font-weight:600}
+#q2 .r .c{width:30px;border-radius:3px}
+#q2 .r b{font:600 13.5px var(--body);display:block}
+#q2 .r i{font-style:normal;font-size:12px;color:#6d665c}
+#q2 .r.chg b{color:#9a7b2c}
+#q2 .r.chg s{font-size:11px;color:#a59e93;margin-left:4px}
+#q2 .pie{margin:12px 18px 0;padding:12px 14px;border-radius:12px;background:#1d1b18;color:#f5f1ea;display:flex;gap:12px;align-items:center}
+#q2 .pie .c{width:34px;flex:none;border-radius:3px}
+#q2 .pie b{font:600 14px var(--body);display:block}
+#q2 .pie small{font-size:12px;color:#cfc6b6}
+
+/* 3 · Hermes lee el dibujo del año */
+#q3 .tile{margin:4px 12px 0;height:214px}
+#q3 .vivo{position:absolute;left:24px;top:110px;background:rgba(0,0,0,.6);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+#q3 .vivo i{width:7px;height:7px;border-radius:50%;background:#e5484d;display:block}
+#q3 .pan{top:314px}
+#q3 .fila{display:grid;grid-template-columns:96px 22px 1fr;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;margin-top:6px}
+#q3 .fila b{font:600 14px var(--body)}
+#q3 .fila .n{font:700 18px var(--display);text-align:right}
+#q3 .fila .cs{display:flex;gap:4px}
+#q3 .fila .cs .c{width:24px;border-radius:3px}
+#q3 .fila.on{background:var(--gold-soft);border:1px solid rgba(226,184,87,.6)}
+#q3 .fila.on b,#q3 .fila.on .n{color:var(--gold)}
+#q3 .nota{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+
+/* 4 · leer con los ojos y escribir */
+#q4 .tile{margin:4px 12px 0;height:120px}
+#q4 .pan{top:216px}
+#q4 .meses{display:flex;gap:5px;margin:10px 0 12px}
+#q4 .meses span{flex:1;text-align:center;font-size:11px;padding:5px 0;border-radius:8px;background:var(--night);color:var(--dim);border:1px solid var(--line)}
+#q4 .meses span.ok{color:var(--muted)}
+#q4 .meses span.ok::before{content:"✓ ";color:var(--gold)}
+#q4 .meses span.now{background:var(--gold);color:#1a1a1a;font-weight:600;border-color:var(--gold)}
+#q4 .esta{display:flex;gap:12px}
+#q4 .esta .c{width:86px;flex:none;border-radius:5px}
+#q4 .esta small{color:var(--gold);font-size:13px;font-weight:500}
+#q4 .esta b{display:block;font:700 19px var(--display);margin:2px 0 6px}
+#q4 .esta p{font-size:13.5px;color:var(--muted);line-height:1.4}
+#q4 .campo{margin-top:10px}
+#q4 .campo label{display:block;font:600 13px var(--body);margin-bottom:5px}
+#q4 .campo div{min-height:40px;border:1px solid var(--line);background:var(--night);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--dim)}
+#q4 .campo div.esc{color:var(--text)}
+#q4 .guard{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<template id="t-sb"><div class="sb"><span>11:24</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#F5F5F5"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#F5F5F5"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#F5F5F5"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#F5F5F5"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#F5F5F5" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#F5F5F5"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="#F5F5F5" opacity=".5"/></svg></span></div></template>
+<template id="t-persona"><svg class="persona" viewBox="0 0 100 100"><circle cx="50" cy="34" r="17" fill="#d9c2a3"/><path d="M14 100c2-26 18-40 36-40s34 14 36 40z" fill="#1d1a17"/></svg></template>
+<template id="t-bar"><div class="bar">
+  <div class="b"><svg viewBox="0 0 24 24"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.7"/><path d="M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11.5 5.4M12 18v3"/><path d="M3 3l18 18"/></svg></div>
+  <div class="b"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/></svg></div>
+  <div class="b"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L5 14a1.5 1.5 0 0 1 2.4-1.8L8 13"/></svg></div>
+  <div class="b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></div>
+  <div class="b on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="9" height="14" rx="1.5"/><rect x="11" y="7" width="9" height="14" rx="1.5"/></svg></div>
+  <div class="b red"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M3 14c5-4.5 13-4.5 18 0l-2 2.5-3.2-1.6.3-2.2a10 10 0 0 0-8.2 0l.3 2.2L5 16.5z"/></svg></div>
+  <div class="b"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+</div></template>
+<template id="t-lock"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></template>
+
+
+<!-- ======================= 1 · Cada carta se explica sola (en la sala) ======================= -->
+<div class="phone" id="q1">
+  <div data-t="t-sb"></div>
+  <div class="hd"><b>12/12 Portal</b><span>· 14 in the room</span><span class="live"><i></i>Live</span></div>
+  <div class="tile"><div data-t="t-persona"></div><span class="nom">Hermes <em>· Host</em></span></div>
+  <div class="pan">
+    <div class="row"><h2>Manifest your 2027</h2><span class="paso">Step 5 of 5</span></div>
+    <h3>Read your year</h3>
+    <p class="ind">Tap a month to read its card.</p>
+    <div class="g12" id="g-q1"></div>
+  </div>
+  <div class="velo"></div>
+  <div class="hoja">
+    <div class="asa"></div>
+    <div class="cab">
+      <span class="c"><img src="https://hermestarot444.com/cartas/XVII.jpg" alt=""></span>
+      <div><small>March 2027</small><b>The Star</b><div class="pal"><span>hope</span><span>renewal</span><span>faith</span></div></div>
+    </div>
+    <div class="sec"><h4>What you see</h4><p>A woman kneels by a still pool under a brilliant eight-pointed star, pouring water onto the dry earth and into the stream.</p></div>
+    <div class="sec"><h4>What it means</h4><p>The Star follows the Tower, representing healing, inspiration, and renewed faith. Its waters symbolize the replenishment of your spirit.</p></div>
+    <div class="sec preg"><h4>Ask yourself</h4><p>What would I nurture if I trusted that the worst is truly over?</p></div>
+    <div class="flechas"><span>‹ February</span><span>April ›</span></div>
+  </div>
+</div>
+
+<!-- ======================= 2 · Su año por mail (y un mail el 1.º de cada mes) ======================= -->
+<div class="phone" id="q2">
+  <div data-t="t-sb"></div>
+  <div class="mailcab">
+    <h1>Your 2027, month by month</h1>
+    <div class="de"><span class="av">H</span><div><b>Hermes Tarot 444</b><small>to me · Dec 12</small></div></div>
+  </div>
+  <div class="cuerpo">
+    <div class="ey">12/12 Portal · Manifest your 2027</div>
+    <h2>Your year</h2>
+    <div id="l-q2"></div>
+  </div>
+  <div class="pie"><span class="c"><img src="https://hermestarot444.com/cartas/W1.jpg" alt=""></span><div><b>On the 1st of each month</b><small>you get that month’s card again, with its question.</small></div></div>
+</div>
+
+<!-- ======================= 3 · Hermes lee el dibujo del año, una vez para todos ======================= -->
+<div class="phone" id="q3">
+  <div data-t="t-sb"></div>
+  <div class="hd"><b>12/12 Portal</b><span>· 14 in the room</span><span class="live"><i></i>Live</span></div>
+  <div class="tile"><div data-t="t-persona"></div><span class="nom">Hermes <em>· Host</em></span></div>
+  <span class="vivo"><i></i>Hermes is reading: Cups</span>
+  <div class="pan">
+    <div class="row"><h2>Manifest your 2027</h2><span class="paso">Step 5 of 5</span></div>
+    <h3>Your year, in suits</h3>
+    <div id="f-q3"></div>
+    <p class="nota">Hermes reads each one live. You look at yours.</p>
+  </div>
+  <div data-t="t-bar"></div>
+</div>
+
+<!-- ======================= 4 · Leer con los ojos: cada uno escribe su lectura de cada mes ======================= -->
+<div class="phone" id="q4">
+  <div data-t="t-sb"></div>
+  <div class="hd"><b>12/12 Portal</b><span>· 14 in the room</span><span class="live"><i></i>Live</span></div>
+  <div class="tile"><div data-t="t-persona"></div><span class="nom">Hermes <em>· Host</em></span></div>
+  <div class="pan">
+    <div class="row"><h2>Manifest your 2027</h2><span class="paso">Step 5 of 5</span></div>
+    <div class="meses" id="m-q4"></div>
+    <div class="esta">
+      <span class="c"><img src="https://hermestarot444.com/cartas/XVII.jpg" alt=""></span>
+      <div><small>March 2027</small><b>The Star</b><p>Look at the card first. Write what you see, then what it tells you about March.</p></div>
+    </div>
+    <div class="campo"><label>Symbols I noticed</label><div class="esc">The star, the water going back to the earth</div></div>
+    <div class="campo"><label>What I felt</label><div>In your own words…</div></div>
+    <div class="campo"><label>My answer</label><div>What March asks of you…</div></div>
+    <p class="guard">Saved in your Journal · My 2027</p>
+  </div>
+  <div data-t="t-bar"></div>
+</div>
+
+<script>
+const IMG = (id) => `https://hermestarot444.com/cartas/${id}.jpg`;
+const carta = (id, cls = '') => `<span class="c ${cls}"><img src="${IMG(id)}" alt=""></span>`;
+document.querySelectorAll('[data-t]').forEach((el) => el.replaceWith(document.getElementById(el.dataset.t).content.cloneNode(true)));
+const MESES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// un año de muestra (mayo cambiado: Two of Swords → Ace of Cups)
+const ANO = ['W1','C3','XVII','C8','C1','VI','C6','C10','X','P3','S6','XXI'];
+const NOMBRE = {W1:'Ace of Wands',C3:'Three of Cups',XVII:'The Star',C8:'Eight of Cups',C1:'Ace of Cups',VI:'The Lovers',C6:'Six of Cups',C10:'Ten of Cups',X:'Wheel of Fortune',P3:'Three of Pentacles',S6:'Six of Swords',XXI:'The World'};
+// palabras.json de tarot-web (las tres primeras de cada carta)
+const PAL = {W1:'inspiration · a new spark · potential',C3:'friendship · celebration · community',XVII:'hope · renewal · faith',C8:'walking away · searching for more · release',
+  C1:'new love · emotional opening · compassion',VI:'love · choice · union',C6:'nostalgia · childhood · innocence',C10:'family · harmony · fulfillment',
+  X:'change · cycles · luck',P3:'teamwork · skill · collaboration',S6:'transition · moving on · calmer waters',XXI:'completion · wholeness · achievement'};
+
+document.getElementById('g-q1').innerHTML = MESES.map((m, i) => `<div class="m ${i === 2 ? 'sel' : ''}">${carta(ANO[i])}${m}</div>`).join('');
+
+document.getElementById('l-q2').innerHTML = ANO.map((id, i) => i === 4
+  ? `<div class="r chg"><span class="mo">${MESES[i]}</span>${carta(id)}<div><b>${NOMBRE[id]}<s>Two of Swords</s></b><i>${PAL[id]}</i></div></div>`
+  : `<div class="r"><span class="mo">${MESES[i]}</span>${carta(id)}<div><b>${NOMBRE[id]}</b><i>${PAL[id]}</i></div></div>`).join('');
+
+const GR = [['Major Arcana', ['XVII','VI','X','XXI']], ['Cups', ['C3','C8','C1','C6','C10'], true], ['Wands', ['W1']], ['Swords', ['S6']], ['Pentacles', ['P3']]];
+document.getElementById('f-q3').innerHTML = GR.map(([n, ids, on]) => `<div class="fila ${on ? 'on' : ''}"><b>${n}</b><span class="n">${ids.length}</span><span class="cs">${ids.map((x) => carta(x)).join('')}</span></div>`).join('');
+
+document.getElementById('m-q4').innerHTML = MESES.slice(0, 6).map((m, i) => `<span class="${i < 2 ? 'ok' : i === 2 ? 'now' : ''}">${m}</span>`).join('') + '<span>…</span>';
+</script>
+</body>
+</html>
