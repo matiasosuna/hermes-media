@@ -192,6 +192,10 @@ try {
     if (u === 'u1' && !(txt.includes('A fresh start') && txt.includes('Celebrate with my people'))) fallas.push('el mail de Lucía no trae lo que escribió');
     const rotas = await M.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
     if (rotas) fallas.push(`el mail de ${u} tiene ${rotas} imágenes rotas`);
+    // los meses sin carta ni texto: el guion de todos en la misma columna (29/11: quedaban corridos según el ancho del mes)
+    const xs = await M.evaluate(() => [...document.querySelectorAll('td')].filter((t) => t.textContent.trim() === '—').map((t) => Math.round(t.getBoundingClientRect().left)));
+    anotar(`mail ${u}: guiones en x=${[...new Set(xs)].join(',') || '-'}`);
+    if (new Set(xs).size > 1) fallas.push(`el mail de ${u} tiene los guiones desalineados (${[...new Set(xs)]})`);
   }
 } catch (e) {
   fallas.push(e.message); anotar('ERROR: ' + e.stack);
