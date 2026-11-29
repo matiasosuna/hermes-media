@@ -137,7 +137,7 @@ try {
   const hojaAbierta = (page, mes) => hasta(page, (mes) => { const h = document.querySelector('#tl-hoja');
     return !!h && !h.hidden && h.getAttribute('aria-label') === `${mes} 2027` && !!h.querySelector('textarea'); }, mes);
   await tocar(L, '#taller [data-a="leer"][data-v="0"]'); await hojaAbierta(L, 'January');
-  await hasta(L, () => !!document.querySelector('#tl-hoja .sec') && document.querySelector('#tl-hoja .cab img')?.complete);
+  await hasta(L, () => !!document.querySelector('#tl-hoja .sec') && document.querySelector('#tl-hoja .th-cab img')?.complete);
   await foto(L, '22c-alumna-hoja-enero');
   await L.type('#tl-hoja textarea', 'A fresh start: say yes to the new project.');
   await L.evaluate(() => { const h = document.querySelector('#tl-hoja .hoja'); h.scrollTop = h.scrollHeight; });
@@ -148,8 +148,8 @@ try {
   await hasta(L, () => document.querySelectorAll('#taller .tl-mes.ok').length === 2).catch(() => fallas.push('no aparecen los ✓ de los dos meses escritos'));
   await foto(L, '22e-alumna-paso6-dos-escritos');
   await tocar(L, '#taller [data-a="leer"][data-v="4"]'); await hojaAbierta(L, 'May'); // mayo, el que cambió: su carta nueva
-  await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
-  const mayo6 = await L.evaluate(() => document.querySelector('#tl-hoja .cab img')?.getAttribute('src'));
+  await hasta(L, () => document.querySelector('#tl-hoja .th-cab img')?.complete);
+  const mayo6 = await L.evaluate(() => document.querySelector('#tl-hoja .th-cab img')?.getAttribute('src'));
   if (!mayo6?.endsWith(`/${nueva}.jpg`)) fallas.push('en el paso 6 mayo no muestra la carta nueva: ' + mayo6);
   await foto(L, '22f-alumna-hoja-mayo-carta-nueva');
   await tocar(L, '#tl-hoja .x');
@@ -165,8 +165,8 @@ try {
   await foto(T, '22h-propio-elige-desde-la-hoja');
   const libreT = await T.evaluate(() => ['XIX', 'XXI', 'W1', 'P1'].find((id) => !document.querySelector(`#tl-elegir [data-c="${id}"]`)?.disabled));
   await tocar(T, `#tl-elegir [data-c="${libreT}"]`);
-  await hasta(T, (id) => !!document.querySelector('#tl-hoja .sec') && !!document.querySelector('#tl-hoja .cab img')?.getAttribute('src')?.endsWith(`/${id}.jpg`), libreT);
-  await hasta(T, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await hasta(T, (id) => !!document.querySelector('#tl-hoja .sec') && !!document.querySelector('#tl-hoja .th-cab img')?.getAttribute('src')?.endsWith(`/${id}.jpg`), libreT);
+  await hasta(T, () => document.querySelector('#tl-hoja .th-cab img')?.complete);
   await foto(T, '22i-propio-carta-explicada');
   await tocar(T, '#tl-hoja .x');
   await tocar(T, '#taller [data-a="leer"][data-v="1"]'); await hojaAbierta(T, 'February'); // el que cambió, sin anotar la nueva: no muestra la de antes
@@ -179,7 +179,7 @@ try {
   // en la computadora
   await H.setViewport(PC); await L.setViewport(PC); await espera(1500);
   await foto(H, '24-hermes-computadora'); await foto(L, '25-alumna-computadora');
-  await tocar(L, '#taller [data-a="leer"][data-v="0"]'); await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await tocar(L, '#taller [data-a="leer"][data-v="0"]'); await hasta(L, () => document.querySelector('#tl-hoja .th-cab img')?.complete);
   await foto(L, '25b-alumna-computadora-hoja'); await tocar(L, '#tl-hoja .x');
   // el mail del año, al terminar (el código real, 10 h después): en el celular, entero
   const M = await (await browser.createBrowserContext()).newPage();

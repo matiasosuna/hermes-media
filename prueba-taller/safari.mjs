@@ -126,14 +126,14 @@ try {
   await foto(L, 's12-iphone-escribe');
   await tocar(L, '#tl-hoja .flechas .sig');
   await hasta(L, () => document.querySelector('#tl-hoja')?.getAttribute('aria-label') === 'February 2027');
-  await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await hasta(L, () => document.querySelector('#tl-hoja .th-cab img')?.complete);
   await foto(L, 's13-iphone-hoja-febrero');
   await tocar(L, '#tl-hoja .x');
   await hasta(L, () => document.querySelectorAll('#taller .tl-mes.ok').length === 1).catch(() => fallas.push('no aparece el ✓ del mes escrito'));
   await foto(L, 's14-iphone-un-mes-escrito');
   await tocar(L, '#taller [data-a="leer"][data-v="2"]'); // marzo, el que cambió: la carta nueva
-  await hasta(L, () => document.querySelector('#tl-hoja')?.getAttribute('aria-label') === 'March 2027' && document.querySelector('#tl-hoja .cab img')?.complete);
-  const m3 = await L.evaluate(() => document.querySelector('#tl-hoja .cab img').getAttribute('src'));
+  await hasta(L, () => document.querySelector('#tl-hoja')?.getAttribute('aria-label') === 'March 2027' && document.querySelector('#tl-hoja .th-cab img')?.complete);
+  const m3 = await L.evaluate(() => document.querySelector('#tl-hoja .th-cab img').getAttribute('src'));
   if (!m3.endsWith(`/${nueva}.jpg`)) fallas.push('en el paso 6 marzo no muestra la carta nueva: ' + m3);
   await foto(L, 's15-iphone-hoja-marzo');
 } catch (e) {
