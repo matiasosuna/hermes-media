@@ -4,7 +4,7 @@
 // La señalización se atrasa a propósito para simular a alguien lejos: REQ_MS por pedido (ida y vuelta al Worker) y
 // D1_MS por consulta a la D1 (primaria en California). Uso: node server.mjs <repo tarot-web> <puerto> <N alumnos>
 import http from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 const [REPO, PUERTO = '8798', N = '17'] = process.argv.slice(2);
 const REQ_MS = +(process.env.REQ_MS || 0), D1_MS = +(process.env.D1_MS || 0);
 const SALA = process.env.SALA || 'free-class';
@@ -47,10 +47,32 @@ for (let i = 1; i <= +N; i++) {
   await H.hacerMiembro(env, `u${i}@example.com`);
   cuentas['u' + i] = H.claims({ sub: 'u-' + i, email: `u${i}@example.com`, name: 'Alumno ' + i });
 }
+// Prueba funcional (29/11/2026): cuentas gratis (sin membresía: entran a la clase gratis porque es abierta, como en producción),
+// la sala free-class marcada abierta (sala_estado.publica = 1, igual que en la D1 de producción) y la fecha del Q&A cargada.
+const GRATIS = +(process.env.GRATIS || 0), NOMBRES = (process.env.NOMBRES || 'Ana,Luz,Sol').split(',');
+for (let i = 1; i <= GRATIS; i++) cuentas['g' + i] = H.claims({ sub: 'g-' + i, email: `g${i}@example.com`, name: NOMBRES[i - 1] || 'Gratis ' + i, picture: '' });
+if (GRATIS) cuentas.owner.picture = '';
+if (process.env.PUBLICA) raw.prepare('INSERT INTO sala_estado (sala, publica) VALUES (?, 1) ON CONFLICT(sala) DO UPDATE SET publica = 1').run(SALA);
+if (process.env.CLASE) { // «2026-11-29 9 America/New_York»
+  const [fecha, h, tz] = process.env.CLASE.split(' ');
+  raw.prepare('INSERT INTO clases_gratis (fecha, h, mi, tz, created_at) VALUES (?, ?, 0, ?, ?)').run(fecha, +h, tz, new Date().toISOString());
+}
+// SITIO: la web armada (build.sh → sitio/) con functions/_middleware.js delante, como Cloudflare Pages (no las fuentes sueltas)
+const SITIO = !!process.env.SITIO, MW = SITIO ? await import(REPO + '/functions/_middleware.js') : null;
 
 // lo que mide el servidor: duración por ruta y errores de los pulls (sin datos de nadie: son cuentas de prueba)
 const rutas = {}, errores = [];
-const tipos = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', json: 'application/json' };
+const tipos = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', json: 'application/json',
+  webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', ico: 'image/x-icon', woff2: 'font/woff2', webmanifest: 'application/manifest+json', mp3: 'audio/mpeg' };
+function estatico(ruta) { // como Pages: carpeta → su index.html (sin la barra final, 308 a la dirección con barra)
+  let f = REPO + '/sitio' + decodeURIComponent(ruta);
+  if (existsSync(f) && statSync(f).isDirectory()) {
+    if (!ruta.endsWith('/')) return new Response(null, { status: 308, headers: { location: ruta + '/' } });
+    f += 'index.html';
+  }
+  if (!existsSync(f)) return new Response('not found', { status: 404 });
+  return new Response(readFileSync(f), { headers: { 'content-type': tipos[f.split('.').pop()] || 'application/octet-stream' } });
+}
 
 // Control de la prueba repartida en varias máquinas (el director manda órdenes; cada máquina las busca con long-poll).
 // Con el túnel, todo pide PRUEBA_TOKEN: cookie «prueba» en el navegador, cabecera x-prueba en las máquinas.
@@ -136,6 +158,14 @@ const servidor = http.createServer(async (req, res) => {
       const h = {}; r.headers.forEach((v, k) => { h[k] = v; });
       if (h['set-cookie']) h['set-cookie'] = h['set-cookie'].replace(/;\s*Secure/gi, '');
       res.writeHead(r.status, h); return res.end(buf);
+    }
+    if (SITIO) {
+      const request = new Request(url, { method: req.method, headers: req.headers });
+      const r = await MW.onRequest({ request, env: { ...env, ASSETS: { fetch: (rq) => estatico(new URL(rq.url).pathname) } }, params: {},
+        waitUntil: () => {}, next: () => estatico(url.pathname) });
+      const h = {}; r.headers.forEach((v, k) => { h[k] = v; });
+      if (h['set-cookie']) h['set-cookie'] = h['set-cookie'].replace(/;\s*Secure/gi, '');
+      res.writeHead(r.status, h); return res.end(Buffer.from(await r.arrayBuffer()));
     }
     let f = url.pathname.startsWith('/room/') ? REPO + '/sala/' + (url.pathname.slice(6) || 'index.html') : REPO + url.pathname;
     if (f.endsWith('/')) f += 'index.html';

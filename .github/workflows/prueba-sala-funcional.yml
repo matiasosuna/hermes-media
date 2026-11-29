@@ -1,0 +1,59 @@
+# Prueba funcional de la sala de la clase gratis (29/11/2026, antes del Q&A de las 9 AM NY; Matías: «anda probándola»).
+# Una máquina: la web de tarot-web main armada con build.sh (sitio/ + functions/_middleware.js, como Pages), D1 en memoria
+# y el Realtime de PREVIEW. Hermes + Ana (gratis, compu) + Luz (gratis, celular Android emulado) + un alumno, cada uno en su
+# Chrome headless. No toca producción ni la D1 compartida. Repo público: los artefactos solo tienen cuentas de prueba,
+# lienzos de colores y números; el código de tarot-web se baja con PRIVADO_TOKEN y no se sube a ningún lado.
+name: prueba-sala-funcional
+on:
+  push:
+    branches: [prueba-sala-funcional]
+    paths: ['prueba-sala/**', '.github/workflows/prueba-sala-funcional.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prueba-sala-funcional
+  cancel-in-progress: true
+jobs:
+  funcional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REALTIME_CLUB_APP_SECRET: ${{ secrets.REALTIME_CLUB_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: matiasosuna/tarot-web
+          ref: main
+          path: web
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias (puppeteer-core con el Chrome del runner)
+        working-directory: prueba-sala
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core@23.11.1 ws@8.18.0 >/dev/null && google-chrome --version
+      - name: Armar la web como en producción (build.sh)
+        run: |
+          echo "tarot-web main: $(git -C web log -1 --format='%h %s')"
+          if (cd web && ./build.sh) > build.log 2>&1; then echo "SITIO=1" >> "$GITHUB_ENV"; echo "build ok"; ls web/sitio/room
+          else tail -40 build.log; echo "::warning::build.sh falló: la prueba sirve las fuentes"; fi
+      - name: Sala de prueba
+        run: |
+          SALA=free-class GRATIS=2 NOMBRES=Ana,Luz PUBLICA=1 CLASE="2026-11-29 9 America/New_York" \
+            node prueba-sala/server.mjs "$GITHUB_WORKSPACE/web" 8798 1 > servidor.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8798/control/hora && break; sleep 1; done
+          head -3 servidor.log
+      - name: Clase de prueba
+        run: OUT="$GITHUB_WORKSPACE/resultados-funcional" node prueba-sala/funcional.mjs
+      - name: Resumen
+        if: always()
+        run: |
+          cat resultados-funcional/resumen.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "sin resumen" >> "$GITHUB_STEP_SUMMARY"
+          tail -30 servidor.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-funcional
+          path: resultados-funcional
