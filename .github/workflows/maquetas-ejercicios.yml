@@ -1,0 +1,31 @@
+# Maquetas de 4 propuestas para los ejercicios de las Mayores (solo rama maquetas-ejercicios): saca las imágenes de celular
+# de maquetas/ejercicios/. No publica nada; las imágenes quedan como artefacto «maquetas».
+name: maquetas-ejercicios
+on:
+  push:
+    branches: [maquetas-ejercicios]
+    paths: ['maquetas/ejercicios/**', '.github/workflows/maquetas-ejercicios.yml']
+permissions:
+  contents: read
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: maquetas/ejercicios
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright
+        run: |
+          npm i --no-save --no-package-lock -s playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Capturar
+        run: node capturar.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maquetas
+          path: maquetas/ejercicios/out

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ejercicios de las Mayores · 4 propuestas</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Maquetas (29/11/2026) de 4 maneras de hacer más llevaderos los ejercicios de las Mayores del Hermes Tarot Course.
+   Estilo: el de la web en vivo (tarot-web sitio/rediseno.css: Alegreya + Alegreya Sans, crema, índigo, verde).
+   Cartas: las de la web (hermestarot444.com/cards/). Textos de las cartas: citas de Study (Waite y Book T), sin inventar. */
+:root{
+  --fondo:#F8F6F1;--hundido:#EFECE4;--tarjeta:#FFFFFF;--borde:#E3DFD5;--divisor:#EAE6DC;
+  --texto:#1D1C24;--suave:#5B5862;--acento:#2D7A52;--acento-tinta:#1F6343;--acento-fondo:#E8F0EA;--acento-linea:#C5DCCD;
+  --titulo:#2E3470;--dorado:#A88330;--noche:#ECEBF7;--noche-tx:#1F2454;--rojo:#B8463F;
+  --display:"Alegreya",Georgia,serif;--body:"Alegreya Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d6ce;font-family:var(--body);display:flex;flex-wrap:wrap;gap:40px;padding:40px;color:var(--texto)}
+.slide{width:390px;background:#fff}
+.slide .tag{height:58px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#1F2454;color:#fff;font:600 21px var(--display)}
+.slide .tag b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#E3CC92;color:#1F2454;font:700 17px var(--body)}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;background:var(--fondo)}
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--divisor)}
+.top a{color:var(--acento-tinta);font:500 17px var(--body);text-decoration:none}
+.top .av{width:34px;height:34px;border-radius:50%;background:var(--noche);color:var(--noche-tx);display:flex;align-items:center;justify-content:center;font:700 15px var(--body)}
+.in{padding:14px 18px 0}
+.eb{font:700 12px var(--body);letter-spacing:.09em;color:var(--titulo);text-transform:uppercase}
+h1{font:600 30px/1.1 var(--display);color:var(--titulo);margin:4px 0 0}
+.lead{font-size:16px;color:var(--suave);margin-top:4px;line-height:1.3}
+.c{display:block;aspect-ratio:480/832;border-radius:5px;overflow:hidden;background:#ddd;box-shadow:0 1px 3px rgb(0 0 0/.18)}
+.c img{width:100%;height:100%;object-fit:cover;display:block}
+.c.back{background:repeating-linear-gradient(45deg,#E7E3D8 0 4px,#D8D2C3 4px 8px);box-shadow:none;border:1px solid #D3CCBC}
+.box{background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px}
+.lbl{font:700 12px var(--body);letter-spacing:.08em;color:var(--suave);text-transform:uppercase}
+.ta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:12px 14px;font-size:16px;color:#9a97a0;font-style:italic;height:84px}
+.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:var(--acento);color:#fff;font:700 16px var(--body)}
+.btn.out{background:transparent;color:var(--acento-tinta);border:1.5px solid var(--acento-linea)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--noche);border-top:1px solid #DDDBEE;display:flex;justify-content:space-around;align-items:center;padding-bottom:4px}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#4C5079}
+.nav span.on{color:var(--noche-tx);font-weight:700}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lock{width:15px;height:15px;stroke:var(--dorado);fill:none;stroke-width:2;flex:none}
+.q{font:500 19px/1.3 var(--display);color:var(--texto)}
+.src{font-size:14px;color:var(--suave);margin-top:4px}
+
+/* ===== 1 · Casos ===== */
+#p1 .case{margin-top:12px}
+#p1 .case .row{display:flex;gap:12px;margin-top:12px;align-items:flex-start}
+#p1 .case .c{width:74px;flex:none}
+#p1 .case .row b{font:600 18px var(--display);display:block}
+#p1 .case .row p{font-size:15px;color:var(--suave);line-height:1.3;margin-top:3px}
+#p1 .ask{font:600 18px var(--display);margin:14px 0 6px}
+#p1 .next{margin-top:14px;border-top:1px solid var(--divisor)}
+#p1 .next div{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--divisor);font-size:16px}
+#p1 .next i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--borde);display:flex;align-items:center;justify-content:center;font:700 13px var(--body);font-style:normal;color:var(--suave);flex:none}
+#p1 .next span{flex:1}
+
+/* ===== 2 · Examen al instante ===== */
+#p2 .prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--suave)}
+#p2 .prog .bar{flex:1;height:6px;border-radius:6px;background:var(--hundido);overflow:hidden}
+#p2 .prog .bar i{display:block;height:100%;width:40%;background:var(--acento)}
+#p2 .crop{margin-top:12px;height:170px;border-radius:14px;border:1px solid var(--borde);background:url(https://hermestarot444.com/cards/media/I.webp) no-repeat;background-size:1152px auto;background-position:-337px -296px}
+#p2 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#p2 .opts div{height:46px;border-radius:12px;border:1px solid var(--borde);background:var(--tarjeta);display:flex;align-items:center;padding:0 12px;font-size:16px;gap:6px}
+#p2 .opts div em{font-style:normal;color:var(--suave);font-size:14px;width:20px}
+#p2 .opts div.ok{border:2px solid var(--acento);background:var(--acento-fondo);font-weight:700;color:var(--acento-tinta)}
+#p2 .fb{margin-top:12px;background:var(--acento-fondo);border:1px solid var(--acento-linea);border-radius:14px;padding:12px 14px}
+#p2 .fb b{font:700 17px var(--body);color:var(--acento-tinta)}
+#p2 .fb p{font:italic 16px/1.35 var(--display);margin-top:4px}
+#p2 .fb small{display:block;font-size:13px;color:var(--suave);margin-top:4px}
+#p2 .then{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:var(--suave);padding:10px 12px;border:1px dashed var(--borde);border-radius:12px}
+#p2 .then b{color:var(--texto);font-weight:500}
+
+/* ===== 3 · Tu mazo crece ===== */
+#p3 .deck{margin-top:12px}
+#p3 .deck .hd{display:flex;justify-content:space-between;align-items:baseline}
+#p3 .deck .hd b{font:600 18px var(--display)}
+#p3 .deck .hd span{font-size:14px;color:var(--acento-tinta);font-weight:700}
+#p3 .grid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:8px}
+#p3 .grid .c{border-radius:3px}
+#p3 .grid .c.back{opacity:.6}
+#p3 .qq{margin-top:12px}
+#p3 .qq .v{font:500 18px/1.3 var(--display);margin-top:4px}
+#p3 .pos{display:flex;gap:12px;margin-top:12px}
+#p3 .pos div{flex:1;text-align:center}
+#p3 .pos .c{width:84px;margin:6px auto 0}
+#p3 .pos small{display:block;font-size:13px;color:var(--suave);margin-top:5px;line-height:1.25}
+#p3 .pos .old{display:inline-block;margin-top:4px;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--dorado);background:#F6EEDC;border-radius:999px;padding:2px 8px}
+#p3 .ta{height:62px;margin-top:12px}
+#p3 .foot{font-size:14px;color:var(--suave);margin-top:10px;text-align:center}
+
+/* ===== 4 · Hermes de consultante ===== */
+#p4 .voice{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+#p4 .voice .h{width:40px;height:40px;border-radius:50%;background:var(--noche);color:var(--noche-tx);font:700 17px var(--display);display:flex;align-items:center;justify-content:center;flex:none}
+#p4 .bub{flex:1;background:var(--tarjeta);border:1px solid var(--borde);border-radius:4px 16px 16px 16px;padding:10px 12px}
+#p4 .wave{display:flex;align-items:center;gap:10px}
+#p4 .play{width:34px;height:34px;border-radius:50%;background:var(--titulo);display:flex;align-items:center;justify-content:center;flex:none}
+#p4 .play svg{width:14px;height:14px;fill:#fff}
+#p4 .bars{flex:1;display:flex;align-items:center;gap:2px;height:28px}
+#p4 .bars i{flex:1;background:#B9BBD8;border-radius:2px}
+#p4 .wave em{font-style:normal;font-size:13px;color:var(--suave)}
+#p4 .bub p{font:italic 16px/1.35 var(--display);color:var(--texto);margin-top:8px}
+#p4 .who{font-size:13px;color:var(--suave);margin-bottom:6px}
+#p4 .card{display:flex;gap:14px;align-items:center;margin-top:14px}
+#p4 .card .c{width:92px;flex:none}
+#p4 .card b{font:600 20px var(--display);display:block}
+#p4 .card p{font-size:15px;color:var(--suave);margin-top:3px;line-height:1.3}
+#p4 .rec{margin-top:16px;display:flex;flex-direction:column;align-items:center}
+#p4 .mic{width:76px;height:76px;border-radius:50%;background:var(--rojo);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgb(184 70 63/.14)}
+#p4 .mic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+#p4 .rec .t{font:700 17px var(--body);color:var(--rojo);margin-top:12px}
+#p4 .rec .s{font-size:15px;color:var(--suave);margin-top:2px}
+#p4 .after{margin-top:14px;font-size:15px;color:var(--suave);text-align:center;line-height:1.35}
+</style>
+</head>
+<body>
+
+<!-- Barra de abajo (la misma de la web) -->
+<template id="nav"><div class="nav">
+  <span><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span>
+  <span class="on"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Classes</span>
+  <span><svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Study</span>
+  <span><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span>
+</div></template>
+
+<!-- ============ 1 · Casos ============ -->
+<div class="slide"><div class="tag"><b>1</b>Casos</div>
+<div class="phone" id="p1">
+  <div class="top"><a>‹ Class 2</a><div class="av">A</div></div>
+  <div class="in">
+    <div class="eb">Class 2 · Major Arcana: 0 to 4</div>
+    <h1>Case 1 of 3</h1>
+    <div class="box case">
+      <div class="lbl">Someone asks</div>
+      <div class="q" style="margin-top:4px">“I want to leave my job and open my own business. What should I keep in mind?”</div>
+      <div class="row">
+        <span class="c"><img src="https://hermestarot444.com/cards/media/0.webp" alt=""></span>
+        <div><b>They drew The Fool</b><p>Read it with the lesson: what the card is, and what each source gives for this kind of question.</p></div>
+      </div>
+    </div>
+    <div class="ask">What do you tell them?</div>
+    <div class="ta">Your reading, in a few lines…</div>
+    <div class="btn" style="margin-top:12px">Send to Hermes</div>
+    <div class="next">
+      <div><i>2</i><span>The same card, a spiritual question</span><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <div><i>3</i><span>The High Priestess, with a card each side</span><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ============ 2 · Examen al instante ============ -->
+<div class="slide"><div class="tag"><b>2</b>Examen al instante</div>
+<div class="phone" id="p2">
+  <div class="top"><a>‹ Class 2</a><div class="av">A</div></div>
+  <div class="in">
+    <div class="eb">Class 2 · Check yourself</div>
+    <div class="prog"><div class="bar"><i></i></div>4 of 10</div>
+    <h1 style="margin-top:10px">Whose detail is this?</h1>
+    <div class="crop"></div>
+    <div class="opts">
+      <div><em>0</em>The Fool</div>
+      <div class="ok"><em>I</em>The Magician ✓</div>
+      <div><em>II</em>The High Priestess</div>
+      <div><em>IV</em>The Emperor</div>
+    </div>
+    <div class="fb">
+      <b>Right: The Magician</b>
+      <p>“the sign of life, like an endless cord, forming the figure 8 in a horizontal position”</p>
+      <small>Waite, The Pictorial Key to the Tarot</small>
+    </div>
+    <div class="btn" style="margin-top:12px">Next question</div>
+    <div class="then"><svg class="lock" viewBox="0 0 24 24" style="stroke:var(--titulo)"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Then <b>one real question, one card</b>: Hermes reads it.</span></div>
+  </div>
+</div></div>
+
+<!-- ============ 3 · Tu mazo crece ============ -->
+<div class="slide"><div class="tag"><b>3</b>Tu mazo crece</div>
+<div class="phone" id="p3">
+  <div class="top"><a>‹ Class 3</a><div class="av">A</div></div>
+  <div class="in">
+    <div class="eb">Class 3 · Major Arcana: 5 to 9</div>
+    <h1>Your reading</h1>
+    <div class="deck">
+      <div class="hd"><b>Your deck</b><span>10 of 22 Majors</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="box qq">
+      <div class="lbl">Your question</div>
+      <div class="v">“What do I need to see in my new job?”</div>
+    </div>
+    <div class="pos">
+      <div><div class="lbl">Situation</div><span class="c"><img src="https://hermestarot444.com/cards/media/VII.webp" alt=""></span><small>VII The Chariot</small></div>
+      <div><div class="lbl">Advice</div><span class="c"><img src="https://hermestarot444.com/cards/media/II.webp" alt=""></span><small>II The High Priestess</small><span class="old">from class 2</span></div>
+    </div>
+    <div class="ta">Your reading, card by card…</div>
+    <div class="btn" style="margin-top:10px">Send to Hermes</div>
+    <div class="foot">Class 4: 15 cards, 3 positions · Class 6: all 22</div>
+  </div>
+</div></div>
+
+<!-- ============ 4 · Hermes de consultante ============ -->
+<div class="slide"><div class="tag"><b>4</b>Hermes de consultante</div>
+<div class="phone" id="p4">
+  <div class="top"><a>‹ Class 2</a><div class="av">A</div></div>
+  <div class="in">
+    <div class="eb">Class 2 · Your first client</div>
+    <h1>Hermes is your client</h1>
+    <div class="voice">
+      <div class="h">H</div>
+      <div class="bub">
+        <div class="who">Hermes, as your client</div>
+        <div class="wave"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="bars" id="bars"></span><em>0:38</em></div>
+        <p>“They offered me a promotion, but I'd have to lead my old team. Should I take it?”</p>
+      </div>
+    </div>
+    <div class="card">
+      <span class="c"><img src="https://hermestarot444.com/cards/media/IV.webp" alt=""></span>
+      <div><b>You drew The Emperor</b><p>At random, from this class's five cards.</p></div>
+    </div>
+    <div class="rec">
+      <div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="t">● 0:47</div>
+      <div class="s">Answer out loud, as in a session · up to 2 min</div>
+    </div>
+    <div class="after">Hermes answers with a voice note.</div>
+  </div>
+</div></div>
+
+<script>
+// barra de abajo en cada teléfono
+const nav = document.getElementById('nav').innerHTML;
+document.querySelectorAll('.phone').forEach((p) => p.insertAdjacentHTML('beforeend', nav));
+// mazo de la opción 3: las 10 primeras Mayores de frente, el resto de dorso
+const ids = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+document.getElementById('grid').innerHTML = ids.map((id, k) => k < 10
+  ? `<span class="c"><img src="https://hermestarot444.com/cards/mini/${id}.webp" alt=""></span>`
+  : '<span class="c back"></span>').join('');
+// onda del audio de la opción 4
+const h = [6,10,16,22,14,8,18,26,20,12,8,14,24,18,10,6,12,20,16,8,12,18,10,6,14,20,12,8];
+document.getElementById('bars').innerHTML = h.map((x) => `<i style="height:${x}px"></i>`).join('');
+</script>
+</body>
+</html>
