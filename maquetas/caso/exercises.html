@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head><script id="hx-meta">(function (w, d) {
+  'use strict';
+  if (w.hermesConsent) return;
+  var PIXEL = '4442616659290307';
+  // donde va el Pixel (PageView) y, si hace falta, el aviso. El resto de las páginas solo esperan la decisión (Clarity).
+  var PAGINAS = [/^\/$/, /^\/(readings|free-class|links|group|practice|card)\//, /^\/course\/(join|free-class)\//];
+  var path = location.pathname.replace(/\/?$/, '/').replace(/^\/index\.html\/$/, '/');
+  var q = new URLSearchParams(location.search);
+  var mem = function (s) { return { get: function (k) { try { return s.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { s.setItem(k, v); } catch (e) {} }, del: function (k) { try { s.removeItem(k); } catch (e) {} } }; };
+  var ls = mem(w.localStorage), ss = mem(w.sessionStorage);
+
+  var t = q.get('pixel');
+  if (t && /^TEST\w{1,20}$/.test(t)) ss.set('ht_px_test', t);
+  var test = ss.get('ht_px_test') || '';
+  // para que el servidor también marque como prueba lo que manda él (el Lead de /group/): cookie de la sesión, solo en prueba
+  if (test) d.cookie = 'ht_px_test=' + test + '; path=/; SameSite=Lax; Secure';
+  var activo = (location.hostname === 'hermestarot444.com' || !!test) && !navigator.webdriver;
+  var publica = PAGINAS.some(function (r) { return r.test(path); });
+  // el fbclid del anuncio, antes de que la página limpie la dirección (index.html saca los utm_)
+  var fbclid = q.get('fbclid');
+  if (fbclid && fbclid.length < 500) ss.set('ht_fbclid', Date.now() + '.' + fbclid);
+
+  /* ---------- la decisión ---------- */
+  var DIA = 864e5;
+  function decision() { var v = ls.get('ht_consent'); return v === 'yes' || v === 'no' ? v : ''; }
+  function region() { // ¿pide aviso? (cache 30 días) → true | false | null (no se sabe todavía)
+    try { var r = JSON.parse(ls.get('ht_region') || 'null'); if (r && Date.now() - r.t < 30 * DIA) return !!r.aviso; } catch (e) {}
+    return null;
+  }
+  var esperando = [], preguntando = null;
+  function preguntar() {
+    if (!preguntando) {
+      var forzar = test && q.get('aviso'); // prueba: ?pixel=TEST…&aviso=1|0
+      preguntando = forzar ? Promise.resolve(forzar === '1')
+        : fetch('/api/meta', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : { aviso: true }; })
+          .then(function (j) { return j.aviso !== false; }).catch(function () { return true; });
+      preguntando.then(function (aviso) { if (!forzar) ls.set('ht_region', JSON.stringify({ aviso: aviso, t: Date.now() })); avisar(); });
+    }
+    return preguntando;
+  }
+  /** fn() corre si se puede medir: aceptó, o no hace falta aviso. Si rechazó, nunca. */
+  function when(fn) {
+    var v = decision();
+    if (v === 'yes') return fn();
+    if (v === 'no') return;
+    var r = region();
+    if (r === false) return fn();
+    esperando.push(fn);
+    if (r === null) preguntar().then(function (aviso) { if (!aviso) soltar(); else if (publica) aviso_(); });
+    else if (publica) aviso_();
+  }
+  function avisar() { try { w.dispatchEvent(new Event('hermesconsent')); } catch (e) {} }
+  function soltar() { var l = esperando; esperando = []; l.forEach(function (fn) { try { fn(); } catch (e) {} }); }
+  // «Decline» después de haber aceptado: se van las cookies de Meta (el servidor solo manda si está _fbp)
+  function borrarCookiesMeta() {
+    var h = location.hostname, doms = ['', '; domain=' + h, '; domain=.' + h.replace(/^www\./, '')];
+    ['_fbp', '_fbc'].forEach(function (n) { doms.forEach(function (x) { d.cookie = n + '=; max-age=0; path=/' + x; }); });
+  }
+  function set(v) {
+    ls.set('ht_consent', v);
+    quitarAviso();
+    if (v === 'yes') soltar(); else { esperando = []; borrarCookiesMeta(); }
+    avisar();
+  }
+
+  /* ---------- el aviso ---------- */
+  var caja = null;
+  function aviso_() {
+    if (caja || decision()) return;
+    var poner = function () {
+      if (caja || decision()) return;
+      var st = d.createElement('style');
+      st.textContent = '#hx-ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;' +
+        'max-width:520px;margin:0 auto;background:var(--hx-tarjeta,#FFFDF8);color:var(--hx-texto,#2F2A24);border:1px solid var(--hx-borde,#E3DACA);' +
+        'border-radius:16px;box-shadow:0 8px 28px color-mix(in srgb,var(--hx-sombra-base,#2F2A24) 18%,transparent);padding:14px 14px 12px;' +
+        'font:400 14px/1.45 "Alegreya Sans",system-ui,-apple-system,sans-serif}' +
+        '#hx-ck p{margin:0 0 10px}#hx-ck a{color:var(--hx-acento-tinta,#1F6B44);text-decoration:underline;text-underline-offset:2px}' +
+        '#hx-ck .b{display:flex;gap:8px}#hx-ck button{flex:1;min-height:42px;border-radius:999px;border:0;cursor:pointer;' +
+        'font:600 15px/1 "Alegreya Sans",system-ui,-apple-system,sans-serif;background:var(--hx-acento,#2A8053);color:var(--hx-sobre-acento,#FFFDF8)}' +
+        '#hx-ck button:focus-visible{outline:2px solid var(--hx-texto,#2F2A24);outline-offset:2px}';
+      caja = d.createElement('div');
+      caja.id = 'hx-ck';
+      caja.setAttribute('role', 'dialog');
+      caja.setAttribute('aria-label', 'Cookies');
+      caja.innerHTML = '<p>We use cookies from Meta and Microsoft to measure visits and show our ads to people who may like them. ' +
+        '<a href="/privacy/#cookies">Privacy</a></p><div class="b"><button type="button" data-v="no">Decline</button>' +
+        '<button type="button" data-v="yes">Accept</button></div>';
+      caja.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) set(b.getAttribute('data-v')); });
+      d.head.appendChild(st);
+      d.body.appendChild(caja);
+    };
+    if (d.body) poner(); else d.addEventListener('DOMContentLoaded', poner);
+  }
+  function quitarAviso() { if (caja) { caja.remove(); caja = null; } }
+
+  /* ---------- el Pixel ---------- */
+  var cargado = false;
+  function cookie(n) { var m = d.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function fbc() {
+    var c = cookie('_fbc');
+    if (c) return c;
+    var f = ss.get('ht_fbclid'); if (!f) return '';
+    var i = f.indexOf('.');
+    return 'fb.1.' + f.slice(0, i) + '.' + f.slice(i + 1);
+  }
+  function cargar() {
+    if (cargado || !activo) return;
+    cargado = true;
+    var c = fbc(); // si la dirección ya no tiene el fbclid, el Pixel lo toma de esta cookie
+    if (c && !cookie('_fbc')) d.cookie = '_fbc=' + encodeURIComponent(c) + '; path=/; max-age=7776000; SameSite=Lax; Secure';
+    var n = w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!w._fbq) w._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    var s = d.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    d.head.appendChild(s);
+    w.fbq('init', PIXEL);
+    if (publica) w.fbq('track', 'PageView');
+  }
+  /** Al servidor (Conversions API). El servidor agrega IP y navegador; para Purchase devuelve id, valor y moneda. */
+  function servidor(datos) {
+    datos.fbp = cookie('_fbp'); datos.fbc = fbc(); datos.url = location.origin + location.pathname;
+    if (test) datos.test = test;
+    return fetch('/api/meta/evento', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function id(pre) { var a = new Uint8Array(9); (w.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
+    return pre + '-' + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+
+  /** El Lead (la página del grupo, al guardar bien el contacto). → el event_id. */
+  function lead(o) {
+    if (typeof o === 'string') o = { eventId: o, soloNavegador: true }; // /group/: la Conversions API la manda worker/grupo.js
+    o = o || {};
+    var eid = o.eventId || id('lead');
+    if (!activo) return eid;
+    when(function () {
+      cargar();
+      w.fbq('track', 'Lead', { content_name: o.name || 'WhatsApp group' }, { eventID: eid });
+      if (!o.soloNavegador) servidor({ n: 'Lead', id: eid, em: o.email || '', ph: o.phone || '' });
+    });
+    return eid;
+  }
+  /** La compra, una vez por pago y por navegador. El servidor confirma con Stripe y da el valor. */
+  function compra(tipo, cs) {
+    var marca = 'ht_px_compra:' + cs;
+    if (!activo || ls.get(marca)) return;
+    when(function () {
+      cargar();
+      ls.set(marca, '1');
+      servidor({ n: 'Purchase', tipo: tipo, s: cs }).then(function (r) {
+        if (r && r.id) w.fbq('track', r.evento || 'Purchase', { value: r.value, currency: r.currency, content_name: r.nombre }, { eventID: r.id }); // StartTrial: la prueba gratis del Mentoring
+        else ls.del(marca);
+      });
+    });
+  }
+
+  w.hermesConsent = { when: when, set: set, state: function () { return decision() || (region() === false ? 'not-needed' : 'pending'); } };
+  w.hermesPixel = { lead: lead };
+
+  if (activo && publica) when(cargar);
+  var cs = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
+  if (path === '/readings/booked/' && cs.test(q.get('s') || '')) compra('reading', q.get('s'));
+  if (path === '/course/join/' && q.get('reserva') === 'ok' && cs.test(q.get('cs') || '')) compra('mentoring', q.get('cs'));
+})(window, document);</script><script id="hx-ig">(function () {
+  try {
+    var m = /[?&]ig=([A-Za-z0-9_-]{6,16})(?:&|$)/.exec(location.search);
+    if (m) document.cookie = 'ht_ig=' + m[1] + '; Max-Age=5184000; Path=/; SameSite=Lax; Secure';
+  } catch (e) { /* sin cookies: la compra sale igual, sin la cuenta */ }
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F8F6F1">
+<meta name="robots" content="noindex">
+<title>Exercise · Hermes Tarot Course</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/paleta.css"><link rel="stylesheet" href="/club.css?v=0ea8dc1e6b">
+
+<style>
+/* lo que usa el selector de cartas (comunidad/adjunto.js) */
+:root{--night:var(--hx-tarjeta);--deep:var(--hx-fondo);--card:var(--hx-tarjeta);--lantern:var(--hx-acento);--on-lantern:var(--hx-sobre-acento)}
+main.club-pag{padding-bottom:24px}
+.volver{margin:-8px 0 2px;font-size:var(--t-linea)}
+/* Hermes: «‹ Journeys» a la izquierda y, a la derecha, un nivel arriba (All answers / All exercises) */
+.atras{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.atras .arriba{font-weight:400;color:var(--muted)}
+h1{overflow-wrap:anywhere}
+#cab[hidden] + .consigna{margin-top:18px}
+/* la consigna: la banda de la pantalla, con las cartas grandes */
+.consigna .tx{overflow-wrap:anywhere}
+.consigna .tx + .tx{margin-top:12px}
+.consigna .tx a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.consigna .tirada{margin-top:14px;gap:12px}
+.consigna .tx:empty + .tirada,.consigna > .tirada:first-child{margin-top:0}
+.consigna .tirada figure{width:clamp(96px,27vw,140px)}
+.consigna .tirada:has(figure:only-child) figure{width:min(200px,50vw)}
+.consigna .tirada img{border:0;border-radius:8px}
+.consigna .tirada figcaption{font-size:var(--t-linea);color:var(--text);margin-top:6px}
+/* el chat */
+.chat{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+h2.sec + .chat{margin-top:12px}
+.msg{max-width:min(520px,88%);display:flex;flex-direction:column;gap:4px}
+.msg.mio{align-self:flex-end;align-items:flex-end}
+.msg .quien{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;padding:0 4px}
+.msg .burbuja{background:var(--hx-tarjeta);border-radius:18px 18px 18px 6px;padding:10px 14px;overflow-wrap:anywhere}
+.msg.mio .burbuja{background:var(--hx-acento-fondo);border-radius:18px 18px 6px 18px}
+.msg .burbuja p{white-space:pre-wrap}
+.msg .burbuja p + .tirada{margin-top:10px}
+.msg .tirada figure{width:64px}
+.msg .tirada img{border:0}
+/* el estado (17/11/2026): una pastilla y una línea de qué sigue */
+.estado{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 18px}
+.est{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 11px;border-radius:999px;font:600 13px/1.2 var(--body,inherit);white-space:nowrap;flex:none}
+.est.e-hacer{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--text)}
+.est.e-enviado,.est.e-devuelto{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--text)}
+.est.e-revisar{background:color-mix(in srgb,var(--tit) 14%,transparent);color:var(--tit)}
+.est.e-bien{background:var(--hx-bien);color:var(--hx-sobre-acento)}
+.est.e-rehacer{background:var(--hx-rehacer);color:var(--hx-sobre-acento)}
+.estado .pista{color:var(--muted);font-size:var(--t-linea)}
+.msg .editar{min-height:36px;padding:0 4px}
+.msg.editando .burbuja{box-shadow:inset 0 0 0 2px var(--acc)}
+.aviso-redo{color:var(--hx-rehacer-tinta);font-weight:600;font-size:var(--t-linea)}
+.ava{width:20px;height:20px;border-radius:50%;flex:none;object-fit:cover;background:var(--hx-titulo-circulo);color:var(--tit);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+/* filas al final del chat: el siguiente ejercicio, los avisos */
+.chat > .fila-a,.chat > .avisar{border-top:1px solid var(--div)}
+.chat > .avisar + .avisar,.chat > .fila-a + .avisar,.chat > .avisar + .fila-a{border-top:0}
+.avisar{display:grid;grid-template-columns:var(--mini) 1fr auto;gap:14px;align-items:center;padding:14px 0;width:100%;min-height:44px;background:none;border:0;border-bottom:1px solid var(--div);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.avisar:disabled{opacity:.6;cursor:default}
+.chev{color:var(--muted);font-size:24px;line-height:1}
+/* para escribir */
+.escribir{position:sticky;bottom:0;margin:20px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--div)}
+.escribir .adj{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.escribir .adj .tirada{margin:0;flex-wrap:nowrap;overflow-x:auto}
+.escribir .adj .tirada figure{width:44px}
+.escribir .adj .tirada figcaption{display:none}
+textarea,input[type=search]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px;font:16px var(--body)}
+textarea:focus,input:focus{outline:none;border-color:var(--acc)}
+.escribir textarea{display:block;min-height:48px;max-height:40vh;resize:none}
+.escribir .botones{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.escribir .esp{flex:1}
+/* respuesta corta (los casos, 29/11/2026): «2 / 3 lines» al lado de Send; en rojo si se pasa (y Send no anda) */
+.escribir textarea.corta{line-height:1.4}
+.escribir .cuenta{font-size:var(--t-linea);color:var(--muted);font-variant-numeric:tabular-nums}
+.escribir .cuenta.pasado{color:var(--hx-rojo);font-weight:700}
+.escribir .btn{width:auto;margin:0;min-height:44px;padding:8px 18px;font-size:15px}
+.escribir .btn svg{width:18px;height:18px}
+.escribir.marcar{text-align:center}
+.escribir.marcar .pista-m{margin:2px 0 10px;color:var(--muted);font-size:var(--t-linea)}
+.escribir.marcar .btn.hecho{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.seg-res{display:inline-flex;gap:6px}
+.seg-res .btn[aria-pressed=true].b-bien{background:var(--hx-bien);color:var(--hx-sobre-acento);box-shadow:none}
+.seg-res .btn[aria-pressed=true].b-rehacer{background:var(--hx-rehacer);color:var(--hx-sobre-acento);box-shadow:none}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--muted);font:var(--t-linea) var(--body);cursor:pointer}
+.link:hover{color:var(--text)}
+/* Hermes: todas las respuestas, completas, y la devolución ahí mismo */
+.resp{padding:16px 0;border-bottom:1px solid var(--div);scroll-margin-top:72px}
+.resp-cab{display:flex;align-items:center;gap:10px}
+.resp-cab .ava{width:36px;height:36px;font-size:15px}
+.resp-cab .t{flex:1;min-width:0}
+.resp-cab b{display:block;font:600 var(--t-fila)/1.25 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resp-cab small{display:block;color:var(--muted);font-size:var(--t-linea)}
+.resp-cab .est{font-size:12px;min-height:24px;padding:2px 10px}
+.resp .tx{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.resp .tirada{margin-top:10px}
+.resp .tirada figure{width:64px}
+.resp .tirada img{border:0}
+.dev{margin-top:12px;padding:6px 0 6px 12px;border-left:3px solid var(--hx-acento-linea);color:var(--muted);font-size:var(--t-linea)}
+.dev .dq{display:block}
+.dev .dtx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.devolver{margin-top:12px}
+.devolver textarea{display:block;min-height:48px;max-height:40vh;resize:none}
+.devolver .botones{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.devolver .esp{flex:1}
+.devolver .btn{width:auto;margin:0;min-height:44px;padding:8px 18px;font-size:15px}
+.acc{display:flex;align-items:center;gap:20px;margin-top:4px}
+/* el borrador de la devolución: la etiqueta y «Regenerate» arriba del cuadro */
+.ia{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:4px;font-size:var(--t-linea);color:var(--muted)}
+.ia .et{font-weight:600;color:var(--ink)}
+.acc .link{display:inline-flex;align-items:center}
+/* abajo de todo: borrar el ejercicio (admin) */
+#pie{margin-top:28px}
+/* ver una carta grande */
+#visor{position:fixed;inset:0;z-index:60;background:var(--hx-velo);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#visor img{max-width:min(420px,90vw);max-height:86vh;border-radius:12px;box-shadow:var(--hx-sombra)}
+/* el selector de cartas (adjunto.js) trae botones «btn mini» de la comunidad: sin el .btn ancho ni el .mini de 56 px de club.css */
+#cartas-dlg h3{font:600 var(--t-fila)/1.25 var(--display);margin:0}
+#cartas-dlg .btn{width:auto;height:auto;margin:0;min-height:40px;padding:6px 14px;font-size:15px;border-radius:999px;display:inline-flex;overflow:visible;background:var(--acc);color:var(--hx-sobre-acento)}
+#cartas-dlg .btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+#cartas-dlg #modo-tirada[aria-pressed=true]{background:var(--acc);color:var(--hx-sobre-acento);box-shadow:none}
+#cartas-dlg .grilla button,.x-cerrar{cursor:pointer}
+#sig-j{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 32px));z-index:85;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--hx-tarjeta);
+  box-shadow:0 6px 24px rgba(0,0,0,.14),inset 0 0 0 1px var(--line)}
+#sig-j p{margin:0;font-size:var(--t-linea);overflow-wrap:anywhere}
+#sig-j p b{display:block;font-size:var(--t-tx)}
+#sig-j .btn{width:auto;margin:0;padding:8px 18px}
+#sig-j .link{grid-column:1/-1;justify-self:start;min-height:44px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--hx-sobre-acento);border-radius:999px;padding:10px 18px;font-weight:600;z-index:90}
+/* «I want to go faster» (26/11/2026): la fila debajo de la consigna y la hoja que se abre al tocarla (le avisa a Hermes; worker/ritmo.js) */
+#rapido:empty{display:none}
+#rapido{margin-top:14px}
+#rapido .avisar{border-top:1px solid var(--div)}
+#rapido .listo{cursor:default}
+dialog.hoja{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:520px;max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:0;
+  border-radius:18px 18px 0 0;background:var(--hx-tarjeta);color:var(--text);box-shadow:0 -8px 28px rgba(0,0,0,.18)}
+dialog.hoja::backdrop{background:var(--hx-velo)}
+.hoja-in{padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px))}
+.hoja .asa{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 16px}
+.hoja h3{font:700 var(--t-sec)/1.25 var(--display);color:var(--text);margin:0 0 6px}
+.hoja .l{margin:0;color:var(--muted);font-size:var(--t-tx);line-height:1.5}
+.hoja .opc{margin:14px 0 0;padding:0;border:0;border-top:1px solid var(--div);min-width:0}
+.hoja legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hoja .o{display:flex;gap:12px;align-items:center;padding:12px 0;min-height:44px;border-bottom:1px solid var(--div);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hoja .o input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;flex:none;border-radius:6px;box-shadow:inset 0 0 0 2px var(--line);background:transparent center/16px no-repeat;cursor:pointer}
+.hoja .o input:checked{box-shadow:none;background-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+:root[data-tema=oscuro] .hoja .o input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310170F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.hoja .o input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hoja .o b{display:block;font:600 var(--t-fila)/1.25 var(--display)}
+.hoja .o small{display:block;color:var(--muted);font-size:var(--t-linea)}
+.hoja textarea{display:block;margin-top:14px;min-height:66px;resize:none}
+.hoja .btn{margin-top:16px}
+.hoja .link{display:block;width:100%;text-align:center;margin-top:2px}
+@media (min-width:600px){dialog.hoja{top:0;margin:auto;height:fit-content;border-radius:18px}.hoja-in{padding:24px}.hoja .asa{display:none}}
+/* en la compu, una columna de lectura: la consigna y la respuesta no van de punta a punta (15/11/2026) */
+@media (min-width:900px){body:not(.ca-web) main.club-pag > .caja{max-width:720px}}
+</style>
+<script>/* Claro u oscuro (paleta.css). build.sh lo pone, tal cual, en el <head> de todas las páginas, para que cargue sin parpadeo.
+   Lo elegido en el menú del perfil («Dark mode» / «Light mode») queda guardado; si no eligió nada, va como el aparato.
+   window.hxTema('oscuro' | 'claro') lo cambia y lo guarda (club-app.js). También pone el color de la barra del celular. */
+(function (d) {
+  var K = 'hx-tema', q = matchMedia('(prefers-color-scheme: dark)');
+  function guardado() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  function poner(t) {
+    d.documentElement.setAttribute('data-tema', t);
+    var m = d.querySelector('meta[name="theme-color"]');
+    if (m) { if (!m.hasAttribute('data-claro')) m.setAttribute('data-claro', m.content); m.content = t === 'oscuro' ? '#15130F' : m.getAttribute('data-claro'); }
+  }
+  poner(guardado() || (q.matches ? 'oscuro' : 'claro'));
+  d.addEventListener('DOMContentLoaded', function () { poner(d.documentElement.getAttribute('data-tema')); });
+  if (q.addEventListener) q.addEventListener('change', function (e) { if (!guardado()) poner(e.matches ? 'oscuro' : 'claro'); });
+  window.hxTema = function (t) { try { localStorage.setItem(K, t); } catch (e) {} poner(t); };
+})(document);</script><script>/* Desde Instagram (o Facebook), los links abren afuera, en el navegador del celular (Hermes, 17/11/2026: «Botones abren afuera»).
+   El navegador de Instagram no deja entrar con Google, y la web entra solo con Google. La página se ve igual; al tocar un link
+   de esta web (o el botón de Google), se abre afuera: Android → Chrome (intent); iPhone en Instagram → instagram://extbrowser
+   (Instagram pregunta «abrir afuera» y abre el navegador del celular); iPhone en Facebook → x-safari-https:// (iOS 17+).
+   x-safari-https:// dentro de Instagram no hace nada desde mediados de 2025 (Hermes lo probó el 17/11/2026: «no se abrió nada»).
+   Si en ~3 s el celular no cambió de app, aparece una ayuda corta: ⋯ → «Open in external browser», «Copy link» o «Continue here».
+   Fuera de Instagram/Facebook no hace nada. build.sh lo pone, tal cual, en el <head> de todas las páginas.
+   Un link con data-dentro se abre normal (adentro). Links a otros sitios (WhatsApp, Instagram, Stripe…) se abren normal. */
+(function (w, d) {
+  var ua = navigator.userAgent || '';
+  if (!/Instagram|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Barcelona/i.test(ua)) return;
+  var android = /Android/i.test(ua), ig = /Instagram/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var v = ua.match(/OS (\d+)[_.]\d+.* like Mac OS X/i);
+  var iosSafari = ios && (!v || +v[1] >= 17); // x-safari-https:// existe desde iOS 17
+  var nuestro = /(^|\.)hermestarot444\.(com|pages\.dev)$/i;
+
+  function externa(url) { // url absoluta https → la dirección que abre el navegador de verdad
+    if (android) {
+      var u = new URL(url);
+      return 'intent://' + u.host + u.pathname + u.search + u.hash + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    }
+    if (ios && ig) return 'instagram://extbrowser/?url=' + encodeURIComponent(url);
+    return iosSafari ? 'x-safari-' + url : null;
+  }
+
+  var espera = 0;
+  function cancelar() { clearTimeout(espera); espera = 0; }
+  d.addEventListener('visibilitychange', function () { if (d.hidden) cancelar(); });
+  w.addEventListener('pagehide', cancelar);
+  // el navegador de Meta a veces no avisa que la app pasó a segundo plano: si el reloj se atrasa mucho, es que se fue
+  var antes = Date.now();
+  setInterval(function () { var ya = Date.now(); if (espera && ya - antes > 1200) cancelar(); antes = ya; }, 250);
+
+  function abrir(url) {
+    var x = externa(url);
+    cancelar();
+    if (!x) return ayuda(url);
+    espera = setTimeout(function () { ayuda(url); }, 3000);
+    location.href = x;
+  }
+
+  // La ayuda, si no se abrió solo
+  function ayuda(url) {
+    var viejo = d.getElementById('hx-afuera'); if (viejo) viejo.remove();
+    var c = d.createElement('div');
+    c.id = 'hx-afuera';
+    c.setAttribute('role', 'dialog');
+    c.setAttribute('aria-label', 'Open in your browser');
+    var punto = android ? '⋮' : '⋯', nav = android ? 'Chrome' : 'Safari';
+    c.innerHTML =
+      '<style>#hx-afuera{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);font:16px/1.4 Inter,system-ui,sans-serif}' +
+      '#hx-afuera .h{width:100%;max-width:440px;box-sizing:border-box;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:20px;border-radius:18px;background:var(--hx-tarjeta,#FFFDF8);color:var(--hx-texto,#2F2A24);border:1px solid var(--hx-borde,#E3DACA);text-align:center}' +
+      '#hx-afuera p{margin:0 0 6px}#hx-afuera .s{color:var(--hx-suave,#6E665C);font-size:14px;margin-bottom:14px}' +
+      '#hx-afuera .p{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;font-weight:600}' +
+      '#hx-afuera .p b{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:10px;border:1px solid var(--hx-borde,#E3DACA);font-size:22px}' +
+      '#hx-afuera button{display:block;width:100%;padding:12px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;margin-top:8px}' +
+      '#hx-afuera .c{background:var(--hx-acento,#2A8053);color:var(--hx-sobre-acento,#FFFDF8);border:0}' +
+      '#hx-afuera .q{background:none;border:0;color:var(--hx-suave,#6E665C);font-weight:400;font-size:14px}</style>' +
+      '<div class="h"><p><strong>Open in ' + nav + '</strong></p>' +
+      '<p class="s">Google sign-in doesn’t work inside ' + (/Instagram/i.test(ua) ? 'Instagram' : 'this app') + '.</p>' +
+      '<div class="p"><b>' + punto + '</b><span>→</span><span>Open in external browser</span></div>' +
+      '<button class="c" type="button">Copy link</button>' +
+      '<button class="q" type="button">Continue here</button></div>';
+    c.addEventListener('click', function (e) { if (e.target === c) c.remove(); });
+    var bc = c.querySelector('.c');
+    bc.onclick = function () {
+      var ok = function () { bc.textContent = 'Link copied'; };
+      try { navigator.clipboard.writeText(url).then(ok, function () { prompt('', url); }); } catch (e) { prompt('', url); }
+    };
+    c.querySelector('.q').onclick = function () { c.remove(); if (url !== location.href) location.href = url; };
+    d.body.appendChild(c);
+  }
+
+  // Links de esta web → afuera
+  d.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hasAttribute('data-dentro') || a.hasAttribute('download') || a.closest('#hx-afuera')) return;
+    var h = a.getAttribute('href') || '';
+    if (/^(x-safari-|intent:)/i.test(h)) { // el «Open in browser» que ya existía: por el mismo camino (y con la ayuda si no abre)
+      if (/^x-safari-/i.test(h)) { e.preventDefault(); e.stopPropagation(); abrir(h.replace(/^x-safari-/i, '')); return; }
+      cancelar(); espera = setTimeout(function () { ayuda(location.href); }, 3000); return;
+    }
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!/^https?:$/.test(u.protocol) || !(u.host === location.host || nuestro.test(u.hostname))) return;
+    if (h.charAt(0) === '#' || (h.indexOf('#') >= 0 && u.pathname === location.pathname && u.search === location.search)) return; // «#»: menús y saltos dentro de la página
+    e.preventDefault(); e.stopPropagation();
+    u.protocol = 'https:';
+    if (/^(www\.)?hermestarot444\.(com|pages\.dev)$/i.test(u.hostname)) u.host = 'hermestarot444.com'; // siempre el dominio propio, nunca .pages.dev
+    abrir(u.href);
+  }, true);
+
+  // El botón de Google (#gbtn, va en un iframe que no avisa el toque): una tapa invisible encima que abre esta página afuera
+  d.addEventListener('DOMContentLoaded', function () {
+    var g = d.getElementById('gbtn'); if (!g) return;
+    g.style.position = 'relative';
+    var t = d.createElement('div');
+    t.style.cssText = 'position:absolute;inset:0;z-index:5;cursor:pointer';
+    t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Continue with Google');
+    t.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); abrir(location.href.replace(/^https?:\/\/(www\.)?hermestarot444\.(com|pages\.dev)/i, 'https://hermestarot444.com')); });
+    g.appendChild(t);
+  });
+})(window, document);</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap"><link rel="stylesheet" href="/rediseno.css"></head>
+<body>
+<main class="club-pag" id="ejercicio">
+  <div class="caja">
+    <div class="atras"><a class="ir volver" id="volver" href="/course/classes/">‹ Classes</a><a class="ir volver arriba" id="lado" hidden></a></div>
+    <h1 id="ej-titulo">Exercise</h1>
+    <div class="estado" id="cab" hidden></div>
+    <section class="banda consigna" id="consigna" aria-label="What to do" hidden></section>
+    <div id="rapido"></div>
+    <div id="cuerpo"><p class="vacio">Loading…</p></div>
+    <div id="pie"></div>
+  </div>
+</main>
+<div id="visor" hidden><img alt=""></div>
+<script src="/club-app.js?v=129715424c"></script>
+<script src="/course/journey/camino.js"></script>
+<script src="/community/adjunto.js"></script>
+<script>
+const { el, icono, fecha, hace, api, toast } = Camino;
+const $ = (id) => document.getElementById(id);
+/* La consigna con formato (17/11/2026: llegaba con el markdown crudo). Solo **negrita**, *cursiva* y [links](…) a esta web;
+   un párrafo por bloque, un salto por línea. Todo con nodos (nunca innerHTML); un link a otro sitio queda como texto. */
+const LINK_OK = /^(?:https:\/\/hermestarot444\.com)?(\/[^\s)]*)$/;
+function enLinea(tx) {
+  const out = [], re = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
+  let i = 0, m;
+  while ((m = re.exec(tx))) {
+    if (m.index > i) out.push(document.createTextNode(tx.slice(i, m.index)));
+    if (m[1] !== undefined) { const ok = LINK_OK.exec(m[2]); out.push(ok ? el('a', { href: ok[1], text: m[1] }) : document.createTextNode(m[1])); }
+    else if (m[3] !== undefined) out.push(el('strong', { text: m[3] }));
+    else out.push(el('em', { text: m[4] }));
+    i = re.lastIndex;
+  }
+  if (i < tx.length) out.push(document.createTextNode(tx.slice(i)));
+  return out;
+}
+function consignaNodos(tx) {
+  return String(tx).replace(/\r/g, '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean).map((b) =>
+    el('p', { class: 'tx' }, ...b.split('\n').flatMap((l, k) => (k ? [el('br'), ...enLinea(l)] : enLinea(l)))));
+}
+const q = new URLSearchParams(location.search);
+const ID = /^\d{1,15}$/.test(q.get('id') || '') ? q.get('id') : '';
+const ALUMNO = q.get('alumno') || '';
+const A = self.ADJUNTO || null;
+const t = (k) => (A?.textos?.[k] || [k])[0];
+let datos = null, borrador = { texto: '', cartas: [], resultado: '' }, enviando = false;
+let iaUsado = ''; // el borrador de la devolución que ya se puso en el cuadro (created_at): no se vuelve a poner encima
+let editando = null, guardado = null; // el mensaje propio que se está editando (id) y lo que había escrito antes
+let siguiente; // el próximo ejercicio pendiente (después de un ✓): undefined = sin buscar, null = no hay
+let avisos = null; // la fila «Get notified…»: null (no va) · { estado: 'ofrecer' | 'ok' | 'error', msg }
+
+function verFoto(src, cls) {
+  const v = $('visor'), img = v.querySelector('img');
+  img.src = src; img.className = cls || ''; v.hidden = false;
+}
+$('visor').onclick = () => { $('visor').hidden = true; };
+if (A) A.iniciar({ el, t, i: () => 0, $, toast, verFoto });
+if (A?.css) document.head.append(el('style', { text: A.css }));
+
+// las cartas en WebP livianos (/cards/mini: 112 px; /cards/media: 480 px); si todavía no están, la .jpg de siempre
+function ligera(nodo, carpeta) {
+  nodo?.querySelectorAll('img').forEach((i) => {
+    const m = /\/cards\/([^/.]+)\.jpg$/.exec(i.getAttribute('src') || '');
+    if (!m) return;
+    const jpg = i.getAttribute('src');
+    i.onerror = () => { i.onerror = null; i.src = jpg; };
+    i.src = `/cards/${carpeta}/${m[1]}.webp`;
+  });
+  return nodo;
+}
+const tirada = (cartas, carpeta = 'mini') => (A && cartas?.length ? ligera(A.pintar(cartas), carpeta) : null);
+/* el estado: la pastilla (hacer · enviado · bien · rehacer · devuelto; worker/ejercicio-chat.js, estadoDe). Para Hermes, «enviado» es
+   «To review» y «devuelto» es «Replied»; para el alumno, las dos son «Sent» (la línea de al lado dice qué pasó). */
+const ESTADOS = {
+  hacer: ['To do', 'To do'], enviado: ['Sent', 'To review'], devuelto: ['Sent', 'Replied'], bien: ['✓ Good', '✓ Good'], rehacer: ['↻ Try again', '↻ Try again'],
+};
+// lo marca el alumno (autocheck, 17/11/2026): el ✓ es «Done», no «Good» (no lo corrigió Hermes)
+const auto = () => !!datos?.ejercicio?.autocheck;
+const pastilla = (e, admin) => { const k = ESTADOS[e] ? e : 'hacer';
+  return el('span', { class: 'est e-' + (admin && k === 'enviado' ? 'revisar' : k), text: k === 'bien' && auto() ? '✓ Done' : ESTADOS[k][admin ? 1 : 0] }); };
+const PISTAS = {
+  hacer: ['', 'No answer yet.'] /* el alumno: el chat vacío ya dice «Write your answer below» */, enviado: ['Hermes will reply here.', 'Waiting for your feedback.'],
+  devuelto: ['Hermes replied below.', 'Waiting for the next answer.'], bien: ['Hermes accepted this exercise.', 'Accepted.'],
+  rehacer: ['', 'Waiting for the new answer.'], // el alumno: abajo del chat ya está «Hermes asked you to try again…»
+};
+// un ✓ / ↻ sin texto ni cartas es solo el estado: no va como burbuja
+// el aviso al mandar: con texto o cartas, «Sent ✓»; solo el estado, el estado
+const avisoMandado = (b) => (!String(b.texto || '').trim() && !b.cartas?.length && b.resultado ? (b.resultado === 'bien' ? '✓ Marked Good' : '↻ Marked Try again') : 'Sent ✓');
+const visible = (m) => !!(String(m.texto || '').trim() || m.cartas?.length);
+const ava = (nombre, foto) => (foto ? el('img', { class: 'ava', src: foto, alt: '', referrerpolicy: 'no-referrer' })
+  : el('span', { class: 'ava', 'aria-hidden': 'true', text: (nombre || '?').trim().charAt(0).toUpperCase() }));
+const cuando = (f) => {
+  const d = new Date(f), hoy = new Date();
+  const h = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === hoy.toDateString() ? h : fecha(f) + ' · ' + h;
+};
+const CAMPANA = '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+const CARTA_IC = A?.icono || '<rect x="5" y="2" width="14" height="20" rx="2"/>';
+// la carta de una fila: la adjunta, la que nombra el título o un dorso neutro, nunca al azar (camino.js, 17/11/2026)
+const cartaDe = (e) => Camino.cartaEjUrl(e);
+// pendiente = sin responder, o con ↻ y sin respuesta nueva (igual que comunidad/club-ejercicios.js)
+const pendiente = (e) => { const m = e.mia; return !m || (!!m.devolucion && !(m.devolucion_at && m.updated_at > m.devolucion_at) && m.resultado === 'rehacer'); };
+
+/* ---------- el título: en el celu va en la barra de arriba (navegacion/club-app.js) ---------- */
+function barra(nombre) {
+  const poner = () => { window.clubApp.titulo(nombre); requestAnimationFrame(duplicado); };
+  if (window.clubApp?.titulo) poner(); else addEventListener('load', () => { if (window.clubApp?.titulo) poner(); }, { once: true });
+}
+// si el nombre entra entero en la barra, el h1 sobra en el celu (.ca-dup solo esconde con la barra del celu); si no, queda el h1
+function duplicado() {
+  const b = document.querySelector('#ca-top .ca-titulo'), h = $('ej-titulo');
+  if (!b || !h || !datos) return;
+  h.classList.toggle('ca-dup', b.textContent === h.textContent && b.scrollWidth <= b.clientWidth + 1);
+}
+addEventListener('load', duplicado);
+addEventListener('resize', duplicado);
+document.fonts?.ready.then(duplicado);
+
+function pintarConsigna(e) {
+  $('ej-titulo').textContent = e.titulo;
+  document.title = e.titulo + ' · Hermes Tarot Course';
+  barra(e.titulo);
+  // el estado arriba: el del alumno (o, para Hermes, el de la persona de la conversación); en «Answers», cada uno en su respuesta
+  const hasta = e.hasta ? 'Answer by ' + fecha(e.hasta + 'T12:00:00') : '';
+  const uno = !datos.hilos, est = datos.estado || 'hacer', adm = !!datos.admin;
+  const pista = uno ? (est === 'hacer' && hasta && !adm ? hasta + '.' : est === 'bien' && auto() ? (adm ? 'Marked done by the student.' : '')
+    : PISTAS[est]?.[adm ? 1 : 0] || '') : hasta;
+  $('cab').replaceChildren(...[uno ? pastilla(est, adm) : null, pista ? el('span', { class: 'pista', text: pista }) : null].filter(Boolean));
+  $('cab').hidden = !$('cab').childNodes.length;
+  const c = $('consigna');
+  c.replaceChildren(...[...(e.consigna ? consignaNodos(e.consigna) : []), tirada(e.cartas, 'media')].filter(Boolean));
+  c.hidden = !c.childNodes.length;
+  // borrar el ejercicio: abajo de todo (Hermes, sin alumno)
+  $('pie').replaceChildren(...(datos.admin && !ALUMNO ? [el('button', { type: 'button', class: 'link', text: 'Delete exercise', onclick: borrar })] : []));
+}
+
+/* el borrador de la devolución (solo el admin): la etiqueta y «Regenerate»; `alNuevo(b)` lo pone en el cuadro */
+function filaIA(uid, hay, alNuevo, escrito) {
+  if (!hay && !datos.borradores) return null;
+  const bt = el('button', { type: 'button', class: 'link', text: hay ? 'Regenerate' : 'Write a draft' });
+  bt.onclick = async () => {
+    if (escrito() && !confirm('Replace what you wrote with a new draft?')) return;
+    bt.disabled = true; bt.textContent = 'Writing…';
+    try {
+      const r = await api(`/api/club/ejercicios/${ID}/entregas/${encodeURIComponent(uid)}/borrador`, { method: 'POST', body: {} });
+      if (r?.borrador) alNuevo(r.borrador);
+    } catch (e) { bt.disabled = false; bt.textContent = hay ? 'Regenerate' : 'Write a draft'; if (e.message !== 'login') alert(e.message); }
+  };
+  return el('div', { class: 'ia' }, hay ? el('span', { class: 'et', text: 'Draft — review before sending' }) : null, bt);
+}
+
+/* Hermes, sin alumno: todas las respuestas, completas, una abajo de la otra, y la devolución ahí mismo */
+const borradores = new Map(); // user_id → { texto, resultado, abierto }: lo escrito sigue al volver a pintar
+const enesimo = (n) => n + (n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+function pintarHilos(hs) {
+  const tit = el('h2', { class: 'sec', text: `Answers (${hs.length})` });
+  if (!hs.length) { $('cuerpo').replaceChildren(tit, el('p', { class: 'vacio', text: 'No answers yet.' })); return; }
+  $('cuerpo').replaceChildren(tit, ...hs.map(respuesta));
+}
+function respuesta(h) {
+  const linea = [cuando(h.ultimo), h.intento > 1 ? enesimo(h.intento) + ' try' : null].filter(Boolean).join(' · ');
+  const d = h.devolucion;
+  return el('article', { class: 'resp', id: 'r-' + h.user_id },
+    el('div', { class: 'resp-cab' }, ava(h.nombre, h.foto), el('span', { class: 't' }, el('b', { text: h.nombre }), el('small', { text: linea })),
+      pastilla(h.estado || (h.por_revisar ? 'enviado' : h.resultado === 'bien' ? 'bien' : h.resultado === 'rehacer' ? 'rehacer' : 'devuelto'), true)),
+    ...(h.respuesta || []).flatMap((m) => [m.texto ? el('p', { class: 'tx', text: m.texto }) : null, tirada(m.cartas)]).filter(Boolean),
+    auto() && h.estado === 'bien' && !(h.respuesta || []).some((m) => m.texto || m.cartas?.length) ? el('p', { class: 'tx vacio', text: 'Marked done.' }) : null,
+    d?.texto ? el('div', { class: 'dev' }, el('span', { class: 'dq' }, el('b', { text: 'Hermes' })), el('span', { class: 'dtx', text: d.texto })) : null,
+    devolver(h));
+}
+function devolver(h) {
+  const uid = h.user_id, conv = `?id=${ID}&alumno=${encodeURIComponent(uid)}`;
+  // con borrador de la devolución: el cuadro viene con ese texto y el ✓/↻ marcado (lo edita y lo manda él)
+  if (!borradores.has(uid)) borradores.set(uid, { texto: h.borrador?.texto || '', resultado: h.borrador?.resultado || '', abierto: !!h.por_revisar, ia: !!h.borrador, iaTx: h.borrador?.texto || '' });
+  const b = borradores.get(uid);
+  const ir = el('a', { class: 'link', href: conv, text: 'Conversation ›' });
+  let caja;
+  if (!b.abierto) {
+    caja = el('div', { class: 'acc' }, el('button', { type: 'button', class: 'link', text: 'Reply', onclick: () => {
+      b.abierto = true; const n = devolver(h); caja.replaceWith(n); n.querySelector('textarea').focus();
+    } }), ir);
+    return caja;
+  }
+  const ta = el('textarea', { rows: '2', maxlength: '8000', 'aria-label': 'Feedback for ' + h.nombre, placeholder: 'Write your feedback…' });
+  ta.value = b.texto;
+  const crecer = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * 0.4) + 'px'; };
+  const puede = () => !!(b.texto.trim() || b.resultado);
+  const ok = el('button', { type: 'button', class: 'btn enviar', text: 'Send' });
+  const listo = () => { ok.disabled = !puede(); ok.classList.toggle('sec', !puede()); }; // lleno solo el que tiene algo para mandar
+  ta.addEventListener('input', () => { b.texto = ta.value; crecer(); listo(); });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); ok.click(); } });
+  const bt = (v, txt) => el('button', { type: 'button', class: 'btn sec b-' + v, 'aria-pressed': String(b.resultado === v), text: txt, onclick: () => {
+    b.resultado = b.resultado === v ? '' : v; const n = devolver(h); caja.replaceWith(n);
+  } });
+  ok.onclick = async () => {
+    if (!puede() || ok.disabled) return;
+    ok.disabled = true;
+    try {
+      const body = { alumno: uid, texto: b.texto, cartas: [] };
+      if (b.resultado) body.resultado = b.resultado;
+      const r = await api(`/api/club/ejercicios/${ID}/mensajes`, { method: 'POST', body });
+      ofrecerSiguiente(r?.siguiente);
+      borradores.delete(uid);
+      toast(avisoMandado(b));
+      await cargar();
+    } catch (e) { listo(); if (e.message !== 'login') alert(e.message); }
+  };
+  listo();
+  const ia = h.por_revisar ? filaIA(uid, b.ia, (nb) => {
+    Object.assign(b, { texto: nb.texto, resultado: nb.resultado, ia: true, iaTx: nb.texto }); const n = devolver(h); caja.replaceWith(n);
+  }, () => !!b.texto.trim() && b.texto !== b.iaTx) : null;
+  caja = el('div', { class: 'devolver' }, ia, ta,
+    el('div', { class: 'botones' }, el('span', { class: 'seg-res', role: 'group', 'aria-label': 'Result' }, bt('bien', '✓ Good'), bt('rehacer', '↻ Try again')), el('span', { class: 'esp' }), ok),
+    el('div', { class: 'acc' }, ir));
+  requestAnimationFrame(crecer);
+  return caja;
+}
+
+/* el chat */
+function pintarChat() {
+  const d = datos, ms = d.mensajes, vs = ms.filter(visible);
+  const chat = el('div', { class: 'chat', id: 'chat' });
+  const marca = !d.admin && auto() && !vs.length; // autocheck sin nada escrito: «Mark as done» en vez del cuadro (marcar())
+  if (!vs.length && !marca) chat.append(el('p', { class: 'vacio', text: d.admin ? 'No messages yet.' : 'Write your answer below. Only Hermes sees it.' }));
+  for (const m of vs) {
+    chat.append(el('div', { class: 'msg' + (m.mio ? ' mio' : '') + (editando === m.id ? ' editando' : '') },
+      el('span', { class: 'quien' }, m.mio ? null : ava(m.nombre, m.foto), (m.mio ? 'You' : m.nombre) + ' · ' + cuando(m.created_at)),
+      el('div', { class: 'burbuja' }, ...[m.texto ? el('p', { text: m.texto }) : null, tirada(m.cartas)].filter(Boolean)),
+      m.editable && editando !== m.id ? el('button', { type: 'button', class: 'link editar', text: 'Edit', onclick: () => editar(m) }) : null,
+      // Hermes borra lo suyo (Hermes, 19/11/2026: una devolución mandada por error)
+      d.admin && m.admin ? el('button', { type: 'button', class: 'link editar', text: 'Delete', onclick: () => borrarMsg(m) }) : null));
+  }
+  const ult = ms[ms.length - 1];
+  if (!d.admin && ult?.admin && ult.resultado === 'rehacer') chat.append(el('p', { class: 'aviso-redo', text: '↻ Hermes asked you to try again. Write your new answer below.' }));
+  // la cuenta gratis con un ejercicio de Hermes (d.gratis, 16/11/2026): sin «Share» (el canal es del Club) ni avisos al celular (son de la comunidad)
+  if (!d.admin && !d.gratis && ms.some((m) => !m.admin && visible(m))) chat.append(filaCompartir()); // un «Mark as done» solo no se comparte
+  if (!d.admin && siguiente) chat.append(filaSiguiente(siguiente));
+  if (avisos) chat.append(filaAvisos());
+  $('cuerpo').replaceChildren(...[d.admin ? el('h2', { class: 'sec', text: 'Conversation with ' + (d.alumno?.nombre || 'member') }) : null, chat,
+    marca ? (d.estado === 'bien' ? null : marcar()) : escribir()].filter(Boolean));
+}
+
+/* «Mark as done» (autocheck): sin respuesta ni corrección. Si es del Journey, el siguiente sale solo (worker/ejercicio-chat.js, marcarHecho) */
+function marcar() {
+  const ok = el('button', { type: 'button', class: 'btn hecho', text: '✓ Mark as done' });
+  ok.onclick = async () => {
+    if (enviando) return;
+    enviando = true; ok.disabled = true;
+    try {
+      const r = await api(`/api/club/ejercicios/${ID}/hecho`, { method: 'POST', body: {} });
+      toast('Done ✓');
+      if (r?.siguiente) siguiente = undefined; // cargar() busca el próximo (ya mandado) y lo muestra abajo
+      await cargar();
+    } catch (e) { ok.disabled = false; if (e.message !== 'login') alert(e.message); }
+    enviando = false;
+  };
+  return el('div', { class: 'escribir marcar', id: 'escribir' }, el('p', { class: 'pista-m', text: 'No answer needed. Mark it when you’ve done it.' }), ok);
+}
+
+/* «I want to go faster» (Hermes, 26/11/2026: «un botón que diga algo como que está muy fácil, que quiere ir más rápido»; de 4
+   maquetas eligió «Avisarle a Hermes», con las opciones de POR QUÉ le resulta fácil, «no las opciones de qué hacer con eso»).
+   El alumno marca qué le pasa (y, si quiere, escribe algo) y a Hermes le llega (Telegram y la campana); Hermes decide, nada se
+   abre solo. Mientras el pedido está vigente (3 días), en vez del botón queda «Sent to Hermes». worker/ritmo.js (MOTIVOS) */
+const RAPIDO = { sabe: ['I already know this', 'I’ve studied these cards before'], profundidad: ['I want more depth', 'More symbolism and detail'],
+  tiempo: ['I have more time', 'I can practice more each week'] };
+const MENSAJE_IC = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>';
+function pintarRapido() {
+  const d = datos, r = d?.rapido, caja = $('rapido');
+  const va = r && !d.admin && !d.gratis && !d.hilos && ['hacer', 'enviado', 'devuelto'].includes(d.estado || 'hacer');
+  if (!va) { caja.replaceChildren(); return; }
+  if (r.pedido) {
+    caja.replaceChildren(el('div', { class: 'avisar listo', role: 'status' }, el('span', { class: 'mini verde', 'aria-hidden': 'true' }, icono(MENSAJE_IC, '')),
+      el('span', { class: 't' }, el('b', { text: 'Sent to Hermes' }), el('span', { text: 'He’ll read it and adjust your classes' })), el('span')));
+    return;
+  }
+  const b = el('button', { type: 'button', class: 'avisar', 'aria-haspopup': 'dialog' }, el('span', { class: 'mini verde', 'aria-hidden': 'true' }, icono(MENSAJE_IC, '')),
+    el('span', { class: 't' }, el('b', { text: 'I want to go faster' }), el('span', { text: 'Tell Hermes' })), el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+  b.onclick = () => abrirRapido(b);
+  caja.replaceChildren(b);
+}
+function abrirRapido(origen) {
+  const r = datos.rapido;
+  const nota = el('textarea', { rows: '3', maxlength: '1000', placeholder: 'Anything else? (optional)', 'aria-label': 'Anything else? (optional)' });
+  const ok = el('button', { type: 'submit', class: 'btn', text: 'Send to Hermes', disabled: '' });
+  const form = el('form', { class: 'hoja-in' }, el('div', { class: 'asa', 'aria-hidden': 'true' }),
+    el('h3', { id: 'rapido-t', text: 'Why does it feel easy?' }), el('p', { class: 'l', text: 'Tell Hermes what you need. He reads it and adjusts your classes.' }),
+    el('fieldset', { class: 'opc' }, el('legend', { text: 'Choose what applies' }),
+      ...Object.entries(RAPIDO).map(([k, [t, sub]]) => el('label', { class: 'o' }, el('input', { type: 'checkbox', name: 'motivo', value: k }),
+        el('span', {}, el('b', { text: t }), el('small', { text: sub }))))),
+    nota, ok, el('button', { type: 'button', class: 'link', text: 'Not now', onclick: () => dlg.close() }));
+  const dlg = el('dialog', { class: 'hoja', 'aria-labelledby': 'rapido-t' }, form);
+  const motivos = () => [...form.querySelectorAll('input[name=motivo]:checked')].map((x) => x.value);
+  const listo = () => { ok.disabled = !(motivos().length || nota.value.trim()); };
+  form.addEventListener('change', listo);
+  nota.addEventListener('input', listo);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // tocar afuera cierra
+  dlg.addEventListener('close', () => { dlg.remove(); if (origen.isConnected) origen.focus(); });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (ok.disabled) return;
+    ok.disabled = true; ok.textContent = 'Sending…';
+    try {
+      const res = await api(`/api/club/ejercicios/${ID}/rapido`, { method: 'POST', body: { motivos: motivos(), nota: nota.value.trim() } });
+      datos.rapido = { ...r, pedido: res.pedido };
+      dlg.close(); toast('Sent to Hermes ✓'); pintarRapido();
+    } catch (err) {
+      if (err.status === 409) { dlg.close(); toast('Hermes already has it ✓'); await cargar(); return; }
+      ok.textContent = 'Send to Hermes'; listo();
+      if (err.message !== 'login') alert(err.message);
+    }
+  };
+  document.body.append(dlg);
+  dlg.showModal();
+}
+
+/* opcional: compartir la respuesta en «Readings & practice» (el hilo del post del ejercicio) */
+const CANAL = '/community/#canales/readings';
+function filaCompartir() {
+  const c = datos.compartido;
+  if (c?.al_dia) return el('a', { class: 'fila-a compartir', href: CANAL }, el('span', { class: 'mini verde', 'aria-hidden': 'true' }),
+    el('span', { class: 't' }, el('b', { text: 'Shared in Readings & practice' }), el('span', { text: 'See it in the channel' })), el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+  const b = el('button', { type: 'button', class: 'avisar compartir' }, el('span', { class: 'mini verde', 'aria-hidden': 'true' }),
+    el('span', { class: 't' }, el('b', { text: c ? 'Update your post in Readings & practice' : 'Share in Readings & practice' }),
+      el('span', { text: c ? 'With your latest answer' : 'Optional · the other students will see your answer' })),
+    el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      await api(`/api/club/ejercicios/${ID}/compartir`, { method: 'POST', body: {} });
+      toast(c ? 'Updated ✓' : 'Shared ✓');
+      datos.compartido = { al_dia: true };
+      b.replaceWith(filaCompartir());
+    } catch (e) { b.disabled = false; if (e.message !== 'login') alert(e.message); }
+  };
+  return b;
+}
+
+/* después de un ✓ Good: el siguiente ejercicio pendiente, con su carta. «Next» es el que sigue en el orden de Classes (Start y lo
+   suelto, después cada nivel por número de clase y, dentro de la clase, por orden de llegada), no el último que se abrió (Hermes,
+   27/11/2026: «cuando tenes varios desbloqueados te llevan al ultimo»). Sin ninguno después, el primero que quedó por hacer. */
+const NIVELES_ORDEN = ['beginner', 'intermediate i', 'intermediate ii', 'advanced', 'expert'];
+function ordenDe(e) {
+  const m = /^(beginner|intermediate ii|intermediate i|advanced|expert) (\d+) ·/i.exec(String(e?.titulo || '').trim().replace(/\s+/g, ' '));
+  return [m ? 1 + NIVELES_ORDEN.indexOf(m[1].toLowerCase()) : 0, m ? Number(m[2]) : 0, Number(e?.id) || 0];
+}
+const enOrden = (a, b) => { const x = ordenDe(a), y = ordenDe(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+function siguienteDe(ejercicios, actual) {
+  const pend = ejercicios.filter((e) => String(e.id) !== String(actual.id) && pendiente(e)).sort(enOrden);
+  return pend.find((e) => enOrden(e, actual) > 0) || pend[0] || null;
+}
+const filaSiguiente = (e) => el('a', { class: 'fila-a sig', href: '?id=' + encodeURIComponent(e.id) },
+  el('span', { class: 'mini carta', style: `background-image:url(${cartaDe(e)})`, 'aria-hidden': 'true' }),
+  el('span', { class: 't' }, el('b', { text: 'Next exercise' }), el('span', { text: e.titulo })), el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+async function buscarSiguiente() {
+  siguiente = null;
+  try {
+    const d = await api('/api/comunidad/ejercicios');
+    siguiente = siguienteDe(d.ejercicios || [], { id: ID, titulo: datos?.ejercicio?.titulo });
+  } catch (e) { siguiente = null; }
+  const chat = $('chat');
+  if (siguiente && chat && !chat.querySelector('.sig')) chat.append(filaSiguiente(siguiente));
+}
+
+/* avisos al celular cuando Hermes responde: la suscripción de la comunidad (/community/sw.js, /api/comunidad/push),
+   la misma que pide comunidad/index.html (activarPush). Se ofrece una sola vez, al mandar la respuesta. */
+const VISTO = 'hx-avisos-ejercicio';
+const BLOQ = 'Notifications are blocked for this site. Allow them in your browser settings and try again.';
+const pushPosible = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64aBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+async function regComunidad() {
+  // esta página no está bajo /community/: serviceWorker.ready no llega nunca; se espera a que el de la comunidad quede activo
+  const reg = (await navigator.serviceWorker.getRegistration('/community/')) || (await navigator.serviceWorker.register('/community/sw.js', { scope: '/community/' }));
+  const w = reg.active ? null : reg.installing || reg.waiting;
+  if (w) await new Promise((ok) => { w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); setTimeout(ok, 10e3); });
+  return reg;
+}
+async function yaAvisa() {
+  if (Notification.permission !== 'granted') return false;
+  try { const reg = await navigator.serviceWorker.getRegistration('/community/'); return !!(reg && (await reg.pushManager.getSubscription())); } catch (e) { return false; }
+}
+async function ofrecerAvisos() {
+  try { if (localStorage.getItem(VISTO)) return false; } catch (e) { return false; }
+  if (!pushPosible() || Notification.permission === 'denied' || (await yaAvisa())) return false;
+  try { localStorage.setItem(VISTO, '1'); } catch (e) {}
+  return true;
+}
+async function activarPush() {
+  if (Notification.permission === 'denied' || (await Notification.requestPermission()) !== 'granted') throw new Error(BLOQ);
+  const reg = await regComunidad();
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    const { clave } = await api('/api/comunidad/push');
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64aBytes(clave) });
+  }
+  await api('/api/comunidad/push', { method: 'POST', body: { endpoint: sub.endpoint } });
+}
+function filaAvisos() {
+  if (avisos.estado === 'ok') return el('p', { class: 'vacio', text: 'Notifications on' });
+  if (avisos.estado === 'error') return el('p', { class: 'vacio', text: avisos.msg });
+  const b = el('button', { type: 'button', class: 'avisar' }, el('span', { class: 'mini verde', 'aria-hidden': 'true' }, icono(CAMPANA, '')),
+    el('span', { class: 't' }, el('b', { text: 'Get notified when Hermes replies' })), el('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await activarPush(); avisos = { estado: 'ok' }; }
+    catch (e) { avisos = { estado: 'error', msg: e.message === 'login' ? '' : e.message || 'Something went wrong' }; }
+    b.replaceWith(filaAvisos());
+  };
+  return b;
+}
+
+/* las líneas del cuadro, como las ve el alumno (con los saltos de renglón del ancho de su pantalla) */
+function lineasDe(ta) {
+  if (!ta.value) return 0;
+  const h = ta.style.height, cs = getComputedStyle(ta);
+  ta.style.height = '0px';
+  const alto = ta.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  ta.style.height = h;
+  return Math.max(1, Math.round(alto / (parseFloat(cs.lineHeight) || 22)));
+}
+const nLineas = (n) => (n === 1 ? 'line' : 'lines');
+function escribir() {
+  const b = borrador;
+  // respuesta corta (lineas, 29/11/2026): el cuadro muestra ese alto, cuenta las líneas y no deja mandar de más (solo el alumno)
+  const max = !datos.admin ? Number(datos.ejercicio?.lineas) || 0 : 0;
+  const ta = el('textarea', { rows: max ? String(Math.min(max, 6)) : '2', maxlength: '8000', class: max ? 'corta' : null, 'aria-label': datos.admin ? 'Feedback' : editando ? 'Edit your answer' : 'Your answer',
+    placeholder: datos.admin ? 'Write your feedback…' : editando ? 'Edit your answer…' : datos.mensajes.length ? 'Write a message…' : 'Write your answer…' });
+  ta.value = b.texto;
+  const cuenta = max ? el('span', { class: 'cuenta', 'aria-live': 'polite' }) : null;
+  let n = 0;
+  const contar = () => {
+    if (!max) return;
+    n = lineasDe(ta);
+    cuenta.textContent = n + ' / ' + max + ' ' + nLineas(max);
+    cuenta.classList.toggle('pasado', n > max);
+    cuenta.title = n > max ? 'Keep it to ' + max + ' ' + nLineas(max) : '';
+  };
+  const crecer = () => { contar(); ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, innerHeight * 0.4) + 'px'; ok.disabled = !puede(); };
+  ta.addEventListener('input', () => { b.texto = ta.value; crecer(); });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); enviar(); } });
+  const puede = () => !enviando && !(max && n > max) && (b.texto.trim() || b.cartas.length || b.resultado);
+  const ok = el('button', { type: 'button', class: 'btn enviar', text: editando ? 'Save' : 'Send', onclick: enviar });
+  const cancelar = editando ? el('button', { type: 'button', class: 'link', text: 'Cancel', onclick: cancelarEdicion }) : null;
+  ok.disabled = !puede();
+  // el caso ya trae su carta: el alumno contesta con palabras (sin «Cards»)
+  const cartas = A && !max ? el('button', { type: 'button', class: 'btn sec', onclick: () => A.abrir((c) => { b.cartas = c; repintar(); }, { varias: true, previas: b.cartas.length ? b.cartas : undefined }) },
+    icono(CARTA_IC, ''), b.cartas.length ? 'Change cards' : 'Cards') : null;
+  const adj = b.cartas.length ? el('div', { class: 'adj' }, tirada(b.cartas),
+    el('button', { type: 'button', class: 'link', text: 'Remove', onclick: () => { b.cartas = []; repintar(); } })) : null;
+  let seg = null;
+  if (datos.admin) {
+    const bt = (v, txt) => el('button', { type: 'button', class: 'btn sec b-' + v, 'aria-pressed': String(b.resultado === v), text: txt,
+      onclick: () => { b.resultado = b.resultado === v ? '' : v; repintar(); } });
+    seg = el('span', { class: 'seg-res', role: 'group', 'aria-label': 'Result' }, bt('bien', '✓ Good'), bt('rehacer', '↻ Try again'));
+  }
+  // el admin, en la conversación: el borrador de la devolución si la última es del alumno
+  const ult = datos.mensajes[datos.mensajes.length - 1];
+  const ia = datos.admin && ALUMNO && ult && !ult.admin ? filaIA(ALUMNO, !!b.ia, (nb) => {
+    borrador = { texto: nb.texto, cartas: b.cartas, resultado: nb.resultado, ia: true, iaTx: nb.texto }; repintar();
+  }, () => !!b.texto.trim() && b.texto !== b.iaTx) : null;
+  const caja = el('div', { class: 'escribir', id: 'escribir' }, adj, ia, ta, el('div', { class: 'botones' }, cartas, seg, el('span', { class: 'esp' }), cuenta, cancelar, ok));
+  requestAnimationFrame(crecer);
+  return caja;
+}
+function repintar() {
+  const foco = document.activeElement?.tagName === 'TEXTAREA';
+  $('escribir').replaceWith(escribir());
+  if (foco) $('escribir').querySelector('textarea').focus();
+}
+
+/* editar la respuesta propia (mientras Hermes no contestó): va al cuadro de abajo; lo que había escrito vuelve al terminar */
+function editar(m) {
+  if (!editando) guardado = borrador;
+  editando = m.id;
+  borrador = { texto: m.texto || '', cartas: m.cartas || [], resultado: '' };
+  pintarChat();
+  const ta = $('escribir').querySelector('textarea');
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+function salirEdicion() { editando = null; borrador = guardado || { texto: '', cartas: [], resultado: '' }; guardado = null; }
+function cancelarEdicion() { salirEdicion(); pintarChat(); }
+
+async function enviar() {
+  const b = borrador;
+  if (enviando || !(b.texto.trim() || b.cartas.length || b.resultado)) return;
+  enviando = true; $('escribir').querySelector('.enviar').disabled = true;
+  if (editando) {
+    try {
+      await api(`/api/club/ejercicios/${ID}/mensajes/${editando}`, { method: 'PATCH', body: { texto: b.texto, cartas: b.cartas } });
+      salirEdicion();
+      toast('Saved ✓');
+      await cargar();
+    } catch (e) {
+      // Hermes ya contestó: lo editado queda escrito abajo para mandarlo como mensaje nuevo
+      if (e.status === 409) { editando = null; guardado = null; alert(e.message); await cargar(true); } else if (e.message !== 'login') alert(e.message);
+    }
+    enviando = false;
+    const ok = $('escribir')?.querySelector('.enviar'); if (ok) ok.disabled = !(borrador.texto.trim() || borrador.cartas.length);
+    return;
+  }
+  try {
+    const body = { texto: b.texto, cartas: b.cartas };
+    if (datos.admin) { body.alumno = ALUMNO; if (b.resultado) body.resultado = b.resultado; }
+    const r = await api(`/api/club/ejercicios/${ID}/mensajes`, { method: 'POST', body });
+    if (datos.admin) ofrecerSiguiente(r?.siguiente);
+    borrador = { texto: '', cartas: [], resultado: '' };
+    toast(avisoMandado(b));
+    if (!datos.admin && !datos.gratis && !avisos && (await ofrecerAvisos())) avisos = { estado: 'ofrecer' };
+    await cargar(true);
+  } catch (e) { alert(e.message); }
+  enviando = false;
+  const ok = $('escribir')?.querySelector('.enviar'); if (ok) ok.disabled = !(borrador.texto.trim() || borrador.cartas.length || borrador.resultado);
+}
+
+/* Journey: después de un ✓ Good, lo que sigue para esa persona. Desde el 19/11/2026 sale solo (Hermes: «la siguiente se abre
+   sola»; worker/ejercicio-chat.js, devolver): acá solo se avisa qué le llegó. Si no salió (enviado falta), queda el «Send» de antes. */
+function ofrecerSiguiente(sg) {
+  document.getElementById('sig-j')?.remove();
+  if (!sg?.fila) return;
+  const cerrar = () => caja.remove();
+  if (sg.enviado) {
+    const caja = el('div', { id: 'sig-j', role: 'status' }, el('p', {}, 'Sent to ' + sg.nombre + ' ✓', el('b', { text: sg.titulo })),
+      el('button', { type: 'button', class: 'link', text: 'OK', onclick: () => caja.remove() }));
+    document.body.append(caja); setTimeout(() => caja.remove(), 8000);
+    return;
+  }
+  const ir = el('button', { type: 'button', class: 'btn', text: 'Send', onclick: async () => {
+    ir.disabled = true;
+    try { await api(`/api/club/journey/${encodeURIComponent(sg.email)}/${sg.fila}/enviar`, { method: 'POST', body: {} }); cerrar(); toast('Sent to ' + sg.nombre + ' ✓'); }
+    catch (e) { ir.disabled = false; if (e.message !== 'login') alert(e.message); }
+  } });
+  const caja = el('div', { id: 'sig-j', role: 'status' }, el('p', {}, 'Next for ' + sg.nombre + ':', el('b', { text: sg.titulo })), ir,
+    el('button', { type: 'button', class: 'link', text: 'Not now', onclick: cerrar }));
+  document.body.append(caja);
+}
+
+// el título del ejercicio → su clase en /course/classes/ (la misma clave que claveDe de worker/estudio.js: «b 2», «i I 3»)
+function volverClase(titulo) {
+  const t = String(titulo || '');
+  if (/^Start · /.test(t)) return ['/course/classes/#c/start', '‹ Start'];
+  const m = /^(beginner|intermediate ii|intermediate i|advanced|expert) (\d+) ·/i.exec(t.trim().replace(/\s+/g, ' '));
+  if (!m) return ['/course/classes/', '‹ Classes'];
+  const k = { beginner: 'b', 'intermediate i': 'i-I', 'intermediate ii': 'i-II', advanced: 'a', expert: 'e' }[m[1].toLowerCase()], n = Number(m[2]);
+  return [`/course/classes/#c/${k}-${n}`, '‹ Class ' + n];
+}
+
+async function borrarMsg(m) {
+  if (!confirm('Delete this message? The member will not see it anymore.')) return;
+  try { await api(`/api/club/ejercicios/${ID}/mensajes/${m.id}`, { method: 'DELETE' }); await cargar(true); } catch (e) { if (e.message !== 'login') alert(e.message); }
+}
+async function borrar() {
+  if (!confirm('Delete this exercise and all its answers?')) return;
+  try { await api('/api/comunidad/ejercicios/' + ID, { method: 'DELETE' }); location.href = '/community/#ejercicios'; } catch (e) { alert(e.message); }
+}
+
+async function cargar(abajo) {
+  if (!ID) { location.replace('/course/classes/#now'); return; } // /course/exercises/ sin id: a la clase de ahora (Exercises del menú; 15/11, 19/11/2026)
+  try {
+    datos = await api(`/api/club/ejercicios/${ID}` + (ALUMNO ? '?alumno=' + encodeURIComponent(ALUMNO) : ''));
+  } catch (e) {
+    if (e.status === 403) { location.replace('/locked/#exercises'); return; } // cuenta gratis sin ejercicios de Hermes: lo de siempre
+    if (e.message !== 'login') $('cuerpo').replaceChildren(el('p', { class: 'vacio', text: /exist|unknown/i.test(e.message) ? 'This exercise doesn’t exist.' : 'Couldn’t load right now. Try again in a moment.' }));
+    return;
+  }
+  pintarConsigna(datos.ejercicio);
+  pintarRapido();
+  // el borrador de la devolución va al cuadro una vez (si no escribió nada)
+  const bz = datos.admin && ALUMNO ? datos.borrador : null;
+  if (bz && bz.created_at !== iaUsado && !editando && !borrador.texto.trim() && !borrador.resultado) {
+    borrador = { texto: bz.texto, cartas: borrador.cartas, resultado: bz.resultado, ia: true, iaTx: bz.texto }; iaUsado = bz.created_at;
+  }
+  // Hermes: siempre «‹ Journeys», a la fila de ese alumno (Hermes, 17/11/2026: «cuando estoy corrigiendo es dificil volver»);
+  // a la derecha, un nivel arriba: las respuestas de este ejercicio o, desde ahí, la lista de ejercicios
+  if (datos.admin) {
+    $('volver').href = '/course/journeys/' + (ALUMNO ? '#j-' + encodeURIComponent(ALUMNO) + '/' + ID : ''); $('volver').textContent = '‹ Journeys'; // a la fila y al círculo
+    const lado = $('lado'); lado.hidden = false;
+    if (ALUMNO) { lado.href = '?id=' + ID + '#r-' + encodeURIComponent(ALUMNO); lado.textContent = 'All answers'; }
+    else { lado.href = '/community/#ejercicios'; lado.textContent = 'All exercises'; }
+  }
+  if (datos.gratis) { $('volver').href = '/course/classes/'; $('volver').textContent = '‹ Your exercises'; } // la cuenta gratis: sus ejercicios están ahí
+  // el miembro (19/11/2026, Classes): a su clase, por el principio del título («Beginner 2 · …» → ‹ Class 2); «Start · …» → ‹ Start
+  else if (!datos.admin) { const [h, t] = volverClase(datos.ejercicio?.titulo); $('volver').href = h; $('volver').textContent = t; }
+  if (datos.hilos) {
+    pintarHilos(datos.hilos);
+    // volviendo de una conversación: a la respuesta de esa persona (una vez)
+    if (location.hash.startsWith('#r-') && !cargar.fue) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
+    cargar.fue = true;
+  } else pintarChat();
+  if (!datos.admin && datos.resultado === 'bien' && siguiente === undefined) buscarSiguiente();
+  if (abajo && $('escribir')) $('escribir').scrollIntoView({ block: 'end' });
+}
+cargar(new URLSearchParams(location.search).has('alumno') || false);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !enviando && !editando && !borrador.texto && datos && !datos.hilos) cargar(); });
+</script>
+</body>
+</html>

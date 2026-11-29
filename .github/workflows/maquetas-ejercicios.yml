@@ -4,7 +4,7 @@ name: maquetas-ejercicios
 on:
   push:
     branches: [maquetas-ejercicios]
-    paths: ['maquetas/ejercicios/**', '.github/workflows/maquetas-ejercicios.yml']
+    paths: ['maquetas/ejercicios/**', 'maquetas/caso/**', '.github/workflows/maquetas-ejercicios.yml']
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: maquetas/ejercicios
+        working-directory: maquetas/caso
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,8 +24,8 @@ jobs:
           npm i --no-save --no-package-lock -s playwright@1.48.2
           npx playwright install --with-deps chromium
       - name: Capturar
-        run: node capturar.mjs v3.html hoy,con-un-poco-mas
+        run: node capturar.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: maquetas
-          path: maquetas/ejercicios/out
+          path: maquetas/caso/out
