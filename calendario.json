@@ -3007,6 +3007,42 @@
       }
     },
     {
+      "id": "56-seven-of-swords",
+      "carta": "Seven of Swords",
+      "archivo": "56-seven-of-swords.mp4",
+      "cuando": "2026-12-01T12:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Seven of Swords is about being clever enough to get away with it. It isn't.\nSeven of Swords: strategy and secrets, and what shortcuts really cost. ☿\nFree weekly tarot class → link in bio\n#tarot #sevenofswords #swords #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "He thinks nobody saw him | Seven of Swords tarot ☿ #shorts",
+        "descripcion": "Most people think the Seven of Swords is about being clever enough to get away with it. It isn't.\nSeven of Swords: strategy and secrets, and what shortcuts really cost. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sevenofswords #swords #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "seven of swords",
+          "swords",
+          "honesty"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-11-29T18:48:45Z",
+        "motor": "v6",
+        "commit": "5422844",
+        "56-seven-of-swords.mp4": "022eeef2b4ee",
+        "tiktok-56-seven-of-swords.mp4": "802ce7d7307f"
+      }
+    },
+    {
       "id": "trial-15-devil",
       "carta": "The Devil (trial)",
       "archivo": "15-devil.mp4",
