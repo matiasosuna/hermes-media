@@ -4,7 +4,7 @@
 #        → render en Modal + subida al release "videos" + hoja de revisión (hermes-videos, release entregas/NN-v6-hoja.jpg).
 #          No toca el calendario. Falla si src/carta-NN/escenas.tsx no usa src/munecos2.
 #   2) revisar la hoja / el video
-#   3) gh workflow run reel-v6 -R matiasosuna/hermes-media -f carta=45 -f agendar=2026-11-19T12:00:00-05:00
+#   3) gh workflow run reel-v6 -R matiasosuna/hermes-media -f carta=45 -f agendar=2026-12-02T15:00:00-05:00
 #        → la suma al calendario con "v2" solo si el video del release es el mismo que salió del paso 1.
 # Automático (17/11, Matías: «automatico todo como veniamos haciendo»): todos los días 10:07 UTC hace 1+3 solo para
 # las cartas de cola-retirada-2026-11-17.json que salen en las próximas 60 h (scripts/modal_render.py::cola_v6).
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       carta: { description: 'número de carta, ej. 45 (vacío = la cola del día)', default: '' }
-      agendar: { description: 'vacío = solo renderizar · fecha ISO (ej. 2026-11-19T12:00:00-05:00) = agendar lo ya renderizado', default: '' }
+      agendar: { description: 'vacío = solo renderizar · fecha ISO (ej. 2026-12-02T15:00:00-05:00) = agendar lo ya renderizado', default: '' }
 concurrency:
   group: reel-v6
   cancel-in-progress: false

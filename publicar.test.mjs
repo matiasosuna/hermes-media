@@ -44,3 +44,17 @@ test('trial: no corre la espera del reel principal', () => {
     { id: 'r', cuando: '2026-11-25T17:00:00Z', v2: {}, instagram: {} } ] };
   assert.equal(siguiente(cal, 'instagram', Date.parse('2026-11-25T17:05:00Z')).item?.id, 'r');
 });
+
+test('trial: sale a su hora aunque el reel haya salido hace menos de 9 h (reel 15:00 NY, trial 21:00 NY)', () => {
+  const cal = { separacion_minima_horas: 9, requiere_v2: true, items: [
+    { id: 'r', cuando: '2026-11-30T15:00:00-05:00', v2: {}, instagram: { publicado: { fecha: '2026-11-30T20:09:00Z' } } },
+    { id: 't', cuando: '2026-11-30T21:00:00-05:00', v2: {}, instagram: { trial: 'MANUAL' } },
+    { id: 'r2', cuando: '2026-12-01T15:00:00-05:00', v2: {}, instagram: {} } ] };
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-01T02:05:00Z')).item?.id, 't');
+});
+test('reel: sigue esperando las 9 h desde el reel anterior', () => {
+  const cal = { separacion_minima_horas: 9, requiere_v2: true, items: [
+    { id: 'r', cuando: '2026-11-30T15:00:00-05:00', v2: {}, instagram: { publicado: { fecha: '2026-11-30T20:09:00Z' } } },
+    { id: 'r2', cuando: '2026-11-30T16:00:00-05:00', v2: {}, instagram: {} } ] };
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-11-30T21:05:00Z')).item, null);
+});
