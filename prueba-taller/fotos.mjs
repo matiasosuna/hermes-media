@@ -1,5 +1,5 @@
 // Prueba de la herramienta del taller 12/12 (tarot-web rama taller-1212), sin gente real: la sala real con D1 en memoria y el Realtime
-// de PREVIEW (prueba-taller/server.mjs). Hermes (con una persona de cámara) abre los 5 pasos; Lucía usa el mazo de la web y Tomás el
+// de PREVIEW (prueba-taller/server.mjs). Hermes (con una persona de cámara) abre los 6 pasos; Lucía usa el mazo de la web y Tomás el
 // suyo. Capturas en tamaño celular (390×844 @2x) de cada paso, de los tres, y dos de computadora. Nada toca producción.
 import puppeteer from 'puppeteer-core';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -38,7 +38,7 @@ async function abrir(quien, { cam = true } = {}) {
 const foto = async (page, nombre) => { await espera(400); await page.screenshot({ path: `${OUT}/${nombre}.png` }); anotar(`foto ${nombre}`); };
 const tocar = (page, sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) throw new Error('no está: ' + s); el.click(); }, sel);
 const hasta = (page, fn, arg, ms = 20e3) => page.waitForFunction(fn, { timeout: ms, polling: 200 }, arg);
-const enPaso = (page, n) => hasta(page, (n) => (document.querySelector('#taller .tl-cab small')?.textContent || '') === (n ? `Step ${n} of 5` : ''), n);
+const enPaso = (page, n) => hasta(page, (n) => (document.querySelector('#taller .tl-cab small')?.textContent || '') === (n ? `Step ${n} of 6` : ''), n);
 const cartasEnMesa = (page) => page.evaluate(() => document.querySelectorAll('#taller .tl-meses .c img').length);
 async function abrirPaso(n) { await tocar(H, '#taller [data-a="abrir"]'); await enPaso(H, n); await Promise.all([enPaso(L, n), enPaso(T, n)]); await espera(300); }
 
@@ -98,7 +98,7 @@ try {
   await foto(T, '15-propio-eligio-febrero');
   // Ana llega tarde (Hermes ya abrió el 3): primero saca su año, después elige el mes
   const A = await abrir('u3', { cam: false });
-  await hasta(A, () => (document.querySelector('#taller .tl-cab small')?.textContent || '') === 'Step 3 of 5', null, 30e3);
+  await hasta(A, () => (document.querySelector('#taller .tl-cab small')?.textContent || '') === 'Step 3 of 6', null, 30e3);
   await foto(A, '15b-tarde-llega-en-el-paso3');
   for (let i = 0; i < 12; i++) {
     const n = await cartasEnMesa(A);
@@ -131,11 +131,68 @@ try {
   anotar('paso 5 de Lucía: ' + JSON.stringify(fin));
   if (!fin.mayo?.endsWith(`/${nueva}.webp`)) fallas.push('en el paso 5 mayo no tiene la carta nueva');
 
+  // 6 · leer su año (Matías, 29/11): cada uno toca un mes, lee su carta explicada y escribe qué significa para él
+  await abrirPaso(6);
+  await foto(L, '22b-alumna-paso6');
+  const hojaAbierta = (page, mes) => hasta(page, (mes) => { const h = document.querySelector('#tl-hoja');
+    return !!h && !h.hidden && h.getAttribute('aria-label') === `${mes} 2027` && !!h.querySelector('textarea'); }, mes);
+  await tocar(L, '#taller [data-a="leer"][data-v="0"]'); await hojaAbierta(L, 'January');
+  await hasta(L, () => !!document.querySelector('#tl-hoja .sec') && document.querySelector('#tl-hoja .cab img')?.complete);
+  await foto(L, '22c-alumna-hoja-enero');
+  await L.type('#tl-hoja textarea', 'A fresh start: say yes to the new project.');
+  await L.evaluate(() => { const h = document.querySelector('#tl-hoja .hoja'); h.scrollTop = h.scrollHeight; });
+  await foto(L, '22d-alumna-escribe-enero');
+  await tocar(L, '#tl-hoja .flechas .sig'); await hojaAbierta(L, 'February');
+  await L.type('#tl-hoja textarea', 'Celebrate with my people, not alone.');
+  await tocar(L, '#tl-hoja .x');
+  await hasta(L, () => document.querySelectorAll('#taller .tl-mes.ok').length === 2).catch(() => fallas.push('no aparecen los ✓ de los dos meses escritos'));
+  await foto(L, '22e-alumna-paso6-dos-escritos');
+  await tocar(L, '#taller [data-a="leer"][data-v="4"]'); await hojaAbierta(L, 'May'); // mayo, el que cambió: su carta nueva
+  await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  const mayo6 = await L.evaluate(() => document.querySelector('#tl-hoja .cab img')?.getAttribute('src'));
+  if (!mayo6?.endsWith(`/${nueva}.jpg`)) fallas.push('en el paso 6 mayo no muestra la carta nueva: ' + mayo6);
+  await foto(L, '22f-alumna-hoja-mayo-carta-nueva');
+  await tocar(L, '#tl-hoja .x');
+  await espera(600);
+  const notas = await L.evaluate(async () => (await (await fetch('/api/taller?r=' + S.sala, { credentials: 'same-origin' })).json()).mio.notas);
+  anotar('lo escrito por Lucía (servidor): ' + JSON.stringify(notas));
+  if (notas[0] !== 'A fresh start: say yes to the new project.' || notas[1] !== 'Celebrate with my people, not alone.') fallas.push('lo escrito no quedó guardado');
+  // Tomás (su mazo): marzo sin anotar → «Which card is it?» → la elige ahí y aparece explicada
+  await tocar(T, '#taller [data-a="leer"][data-v="2"]'); await hojaAbierta(T, 'March');
+  await foto(T, '22g-propio-hoja-sin-carta');
+  await tocar(T, '#tl-hoja [data-carta]'); await hasta(T, () => (document.querySelector('#tl-elegir') || { hidden: true }).hidden === false);
+  if (!(await T.evaluate(() => !!document.elementFromPoint(195, 420)?.closest('#tl-elegir')))) fallas.push('la lista de cartas queda debajo de la hoja');
+  await foto(T, '22h-propio-elige-desde-la-hoja');
+  const libreT = await T.evaluate(() => ['XIX', 'XXI', 'W1', 'P1'].find((id) => !document.querySelector(`#tl-elegir [data-c="${id}"]`)?.disabled));
+  await tocar(T, `#tl-elegir [data-c="${libreT}"]`);
+  await hasta(T, (id) => !!document.querySelector('#tl-hoja .sec') && !!document.querySelector('#tl-hoja .cab img')?.getAttribute('src')?.endsWith(`/${id}.jpg`), libreT);
+  await hasta(T, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await foto(T, '22i-propio-carta-explicada');
+  await tocar(T, '#tl-hoja .x');
+  await tocar(T, '#taller [data-a="leer"][data-v="1"]'); await hojaAbierta(T, 'February'); // el que cambió, sin anotar la nueva: no muestra la de antes
+  if (await T.evaluate(() => !document.querySelector('#tl-hoja [data-carta]'))) fallas.push('febrero (cambiado, sin anotar la nueva) muestra la carta de antes');
+  await tocar(T, '#tl-hoja .x');
+  await espera(2800); await foto(H, '22j-hermes-paso6');
+
   // plegar el panel: el video queda grande
   await tocar(L, '#taller [data-a="plegar"]'); await foto(L, '23-alumna-panel-plegado'); await tocar(L, '#taller [data-a="plegar"]');
   // en la computadora
   await H.setViewport(PC); await L.setViewport(PC); await espera(1500);
   await foto(H, '24-hermes-computadora'); await foto(L, '25-alumna-computadora');
+  await tocar(L, '#taller [data-a="leer"][data-v="0"]'); await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await foto(L, '25b-alumna-computadora-hoja'); await tocar(L, '#tl-hoja .x');
+  // el mail del año, al terminar (el código real, 10 h después): en el celular, entero
+  const M = await (await browser.createBrowserContext()).newPage();
+  await M.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+  for (const [u, n] of [['u1', '26-mail-lucia'], ['u2', '27-mail-tomas']]) {
+    const r = await M.goto(`${BASE}/debug/mail?u=${u}`, { waitUntil: 'networkidle0', timeout: 60e3 });
+    anotar(`mail ${u}: ${r.status()} «${decodeURIComponent(r.headers()['x-asunto'] || '')}»`);
+    await M.screenshot({ path: `${OUT}/${n}.png`, fullPage: true });
+    const txt = await M.evaluate(() => document.body.innerText);
+    if (u === 'u1' && !(txt.includes('A fresh start') && txt.includes('Celebrate with my people'))) fallas.push('el mail de Lucía no trae lo que escribió');
+    const rotas = await M.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).length);
+    if (rotas) fallas.push(`el mail de ${u} tiene ${rotas} imágenes rotas`);
+  }
 } catch (e) {
   fallas.push(e.message); anotar('ERROR: ' + e.stack);
   for (const [p, n] of [[H, 'hermes'], [L, 'lucia'], [T, 'tomas']]) if (p) await foto(p, 'zz-error-' + n).catch(() => {});

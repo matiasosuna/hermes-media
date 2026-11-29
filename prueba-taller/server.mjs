@@ -5,6 +5,7 @@
 // Cuentas de prueba: owner («Hermes», anfitrión), u1 (Lucía), u2 (Tomás), u3 (Ana). /entrar-como?u=… deja la cookie y va a la sala.
 // Con PRUEBA_TOKEN (la sala en vivo detrás de un túnel, para probar con Matías): todo pide esa clave (?k= en /entrar-como, después
 // la cookie «prueba»). /reiniciar?k=… borra lo hecho en el taller (vuelve al paso 0).
+// /debug/mail?u=u1 (29/11): el mail del año de esa cuenta (worker/taller-correo.js), como si el taller ya hubiera terminado.
 // Uso: node server.mjs <repo tarot-web> <puerto>
 import http from 'node:http';
 import { readFileSync, existsSync, statSync, writeFileSync } from 'node:fs';
@@ -85,6 +86,14 @@ const servidor = http.createServer(async (req, res) => {
     if (url.pathname === '/reiniciar') {
       raw.prepare('DELETE FROM taller_estado WHERE sala = ?').run(SALA); raw.prepare('DELETE FROM taller_tiradas WHERE sala = ?').run(SALA);
       res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); return res.end('Listo: el taller vuelve al paso 0.');
+    }
+    if (url.pathname === '/debug/mail' && !TOKEN) { // el mail del año, encolado por el código real (mailsTaller) 10 h después del inicio
+      const { mailsTaller } = await import(REPO + '/worker/taller-correo.js');
+      await mailsTaller(env, Number(raw.prepare('SELECT inicio FROM eventos WHERE id = ?').get(ev.id).inicio) + 10 * 3600e3);
+      const x = raw.prepare("SELECT asunto, html FROM correo_cola WHERE tipo = 'evento-taller' AND para = ? ORDER BY id DESC LIMIT 1")
+        .get(String(cuentas[url.searchParams.get('u')]?.email || '').toLowerCase());
+      res.writeHead(x ? 200 : 404, { 'content-type': 'text/html; charset=utf-8', 'x-asunto': encodeURIComponent(x?.asunto || '') });
+      return res.end(x?.html || 'sin mail');
     }
     if (url.pathname === '/debug/errores') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(errores)); }
     if (url.pathname.startsWith('/api/')) {

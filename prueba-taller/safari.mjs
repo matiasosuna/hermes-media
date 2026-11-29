@@ -54,7 +54,7 @@ async function abrir(quien, tipo, opc, { cam = true } = {}) {
 const foto = async (page, nombre) => { await espera(400); await page.screenshot({ path: `${OUT}/${nombre}.png` }); anotar(`foto ${nombre}`); };
 const tocar = async (page, sel) => { await page.locator(sel).first().tap(); }; // un toque de verdad (no .click() por código)
 const hasta = (page, fn, arg, ms = 20e3) => page.waitForFunction(fn, arg, { timeout: ms, polling: 200 });
-const enPaso = (page, n) => hasta(page, (n) => (document.querySelector('#taller .tl-cab small')?.textContent || '') === `Step ${n} of 5`, n);
+const enPaso = (page, n) => hasta(page, (n) => (document.querySelector('#taller .tl-cab small')?.textContent || '') === `Step ${n} of 6`, n);
 // los videos no quedan tapados por el panel: cada cuadro en 16:9 y su nombre adentro de lo que se ve de la grilla
 async function videosEnteros(page, cuando) {
   const r = await page.evaluate(() => { const g = document.querySelector('#grilla').getBoundingClientRect();
@@ -107,6 +107,35 @@ try {
   const marzo = await L.evaluate(() => document.querySelector('#taller .tl-mes.elegido img')?.getAttribute('src'));
   if (!marzo?.endsWith(`/${nueva}.webp`)) fallas.push('en el paso 5 marzo no tiene la carta nueva');
   await tocar(L, '#taller [data-a="plegar"]'); await foto(L, 's09-iphone-plegado');
+  await tocar(L, '#taller [data-a="plegar"]');
+
+  // 6 · leer su año (29/11): la hoja del mes en Safari, escribir con el teclado, guardar y seguir
+  await abrirPaso(6);
+  await foto(L, 's10-iphone-paso6'); await videosEnteros(L, 'paso 6');
+  await tocar(L, '#taller [data-a="leer"][data-v="0"]');
+  await hasta(L, () => { const h = document.querySelector('#tl-hoja'); return !!h && !h.hidden && !!h.querySelector('.sec') && h.querySelector('.cab img')?.complete; });
+  await espera(600); await foto(L, 's11-iphone-hoja-enero');
+  const hoja = await L.evaluate(() => { const h = document.querySelector('#tl-hoja .hoja').getBoundingClientRect(), t = document.querySelector('#tl-hoja textarea');
+    return { top: Math.round(h.top), left: Math.round(h.left), right: Math.round(h.right), ancho: innerWidth, fuente: parseFloat(getComputedStyle(t).fontSize) }; });
+  anotar('hoja: ' + JSON.stringify(hoja));
+  if (hoja.left < 0 || hoja.right > hoja.ancho + 1) fallas.push('la hoja se sale de la pantalla');
+  if (hoja.fuente < 16) fallas.push('el texto para escribir es menor a 16 px: Safari hace zoom');
+  await L.locator('#tl-hoja textarea').tap();
+  await L.keyboard.type('A fresh start: say yes to the new project.');
+  await L.evaluate(() => { const h = document.querySelector('#tl-hoja .hoja'); h.scrollTop = h.scrollHeight; });
+  await foto(L, 's12-iphone-escribe');
+  await tocar(L, '#tl-hoja .flechas .sig');
+  await hasta(L, () => document.querySelector('#tl-hoja')?.getAttribute('aria-label') === 'February 2027');
+  await hasta(L, () => document.querySelector('#tl-hoja .cab img')?.complete);
+  await foto(L, 's13-iphone-hoja-febrero');
+  await tocar(L, '#tl-hoja .x');
+  await hasta(L, () => document.querySelectorAll('#taller .tl-mes.ok').length === 1).catch(() => fallas.push('no aparece el ✓ del mes escrito'));
+  await foto(L, 's14-iphone-un-mes-escrito');
+  await tocar(L, '#taller [data-a="leer"][data-v="2"]'); // marzo, el que cambió: la carta nueva
+  await hasta(L, () => document.querySelector('#tl-hoja')?.getAttribute('aria-label') === 'March 2027' && document.querySelector('#tl-hoja .cab img')?.complete);
+  const m3 = await L.evaluate(() => document.querySelector('#tl-hoja .cab img').getAttribute('src'));
+  if (!m3.endsWith(`/${nueva}.jpg`)) fallas.push('en el paso 6 marzo no muestra la carta nueva: ' + m3);
+  await foto(L, 's15-iphone-hoja-marzo');
 } catch (e) {
   fallas.push(e.message); anotar('ERROR: ' + e.stack);
   for (const [p, n] of [[H, 'hermes'], [L, 'lucia']]) if (p) await foto(p, 'zz-error-' + n).catch(() => {});
