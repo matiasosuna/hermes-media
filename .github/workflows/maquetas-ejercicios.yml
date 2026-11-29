@@ -24,7 +24,7 @@ jobs:
           npm i --no-save --no-package-lock -s playwright@1.48.2
           npx playwright install --with-deps chromium
       - name: Capturar
-        run: node capturar.mjs
+        run: node capturar.mjs v2.html a-un-caso,b-3-toques,c-encontra-el-error,1-sumar-case,2-capas
       - uses: actions/upload-artifact@v4
         with:
           name: maquetas
