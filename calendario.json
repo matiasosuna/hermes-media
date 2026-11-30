@@ -2862,6 +2862,15 @@
           "id": "17920316781542267",
           "permalink": "https://www.instagram.com/reel/DgTEYoWxPkE/",
           "fecha": "2026-11-28T20:03:56.206Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-11-30T20:11:14.247Z",
+          "publicado_ny": "Sat 15:03",
+          "reach": 1360,
+          "views": 1888,
+          "saved": 3,
+          "shares": 2,
+          "total_interactions": 48
         }
       },
       "youtube": {
@@ -2970,7 +2979,11 @@
       "cuando": "2026-11-30T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Six of Swords is about running away from your problems. It isn't.\nSix of Swords: transition and healing, moving through a hard time toward calmer water. ☿\nFree weekly tarot class → link in bio\n#tarot #sixofswords #swords #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18238195963325831",
+          "permalink": "https://www.instagram.com/reel/DgYOyV5Kc6N/",
+          "fecha": "2026-11-30T20:11:14.245Z"
+        }
       },
       "youtube": {
         "titulo": "You only have to know you can't stay | Six of Swords tarot ☿ #shorts",
