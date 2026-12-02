@@ -3153,6 +3153,42 @@
       }
     },
     {
+      "id": "58-nine-of-swords",
+      "carta": "Nine of Swords",
+      "archivo": "58-nine-of-swords.mp4",
+      "cuando": "2026-12-03T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Nine of Swords is about something terrible that's about to happen. It isn't.\nNine of Swords: anxiety and sleepless worry, and fears that grow in the dark. ☿\nFree weekly tarot class → link in bio\n#tarot #nineofswords #swords #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "3 a.m. and every worry feels true | Nine of Swords tarot ☿ #shorts",
+        "descripcion": "Most people think the Nine of Swords is about something terrible that's about to happen. It isn't.\nNine of Swords: anxiety and sleepless worry, and fears that grow in the dark. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #nineofswords #swords #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "nine of swords",
+          "swords",
+          "anxiety"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-02T08:06:05Z",
+        "motor": "v6",
+        "commit": "cdb81d0",
+        "58-nine-of-swords.mp4": "3f03691a89ba",
+        "tiktok-58-nine-of-swords.mp4": "438648800226"
+      }
+    },
+    {
       "id": "trial-28-seven-of-wands",
       "carta": "Seven of Wands (trial)",
       "archivo": "28-seven-of-wands.mp4",
