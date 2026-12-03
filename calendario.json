@@ -3010,6 +3010,15 @@
           "id": "18238195963325831",
           "permalink": "https://www.instagram.com/reel/DgYOyV5Kc6N/",
           "fecha": "2026-11-30T20:11:14.245Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-03T12:51:11.151Z",
+          "publicado_ny": "Mon 15:11",
+          "reach": 5357,
+          "views": 7267,
+          "saved": 144,
+          "shares": 48,
+          "total_interactions": 562
         }
       },
       "youtube": {
@@ -3056,6 +3065,15 @@
           "id": "17868374523693964",
           "permalink": "https://www.instagram.com/reel/DgY21Zzh0kG/",
           "fecha": "2026-12-01T02:01:03.040Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-03T12:51:13.188Z",
+          "publicado_ny": "Mon 21:01",
+          "reach": 1722,
+          "views": 1956,
+          "saved": 45,
+          "shares": 14,
+          "total_interactions": 118
         }
       },
       "youtube": {
@@ -3143,7 +3161,12 @@
       "instagram": {
         "caption": "Most people think the Four of Wands is about reaching the goal and moving on. It isn't.\nFour of Wands: home, harmony, and stopping to celebrate what you built together. ☿\nFree weekly tarot class → link in bio\n#tarot #fourofwands #wands #learntarot #minorarcana",
         "trial": "MANUAL",
-        "repost_de": "25-four-of-wands"
+        "repost_de": "25-four-of-wands",
+        "publicado": {
+          "id": "18128520970909696",
+          "permalink": "https://www.instagram.com/reel/DgfK0ZCiVrX/",
+          "fecha": "2026-12-03T12:51:11.149Z"
+        }
       },
       "youtube": {
         "omitir": true
