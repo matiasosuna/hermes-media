@@ -9,6 +9,8 @@
 # Automático (17/11, Matías: «automatico todo como veniamos haciendo»): todos los días 10:07 UTC hace 1+3 solo para
 # las cartas de cola-retirada-2026-11-17.json que salen en las próximas 60 h (scripts/modal_render.py::cola_v6).
 # Una carta sin escenas v6 en main no se renderiza con el viejo: la corrida falla y no entra al calendario.
+# Una carta que pasó su fecha sin agendarse no se pierde (4/12/2026, se habían salteado la 52 y la 57): cada corrida la
+# reintenta y, si sale, va al próximo lugar y la cola se corre un día (scripts/modal_render.py::correr_cola).
 name: reel-v6
 on:
   schedule:
