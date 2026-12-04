@@ -4,7 +4,8 @@
 # no tienen escenas v6 en hermes-videos main (máximo 2 por corrida). Para cada una, Claude Code (token del plan, sin costo
 # extra) escribe src/munecos2/cartaNN.tsx siguiendo hermes-videos scripts/escenas-v6/tarea.md, prueba el clip en Modal,
 # lo pasa por la crítica de Gemini hasta nota ≥ 7 y lo sube a main. Después, reel-v6 (10:07 UTC) renderiza y agenda.
-# Si no aprueba, no sube nada: reel-v6 falla en esa carta y no sale nada viejo.
+# Si no aprueba, no sube nada: reel-v6 falla en esa carta y no sale nada viejo. Si llega su fecha sin escenas, la
+# corrida siguiente la vuelve a intentar primero (y reel-v6 la pone en el próximo lugar de la cola).
 # A mano: gh workflow run escenas-v6 -R matiasosuna/hermes-media -f carta=48
 name: escenas-v6
 on:
@@ -38,11 +39,17 @@ jobs:
               n = i["id"][:2]
               p = f"videos/src/carta-{n}/escenas.tsx"
               return os.path.exists(p) and "munecos2" in open(p).read()
+          # una carta que pasó su fecha sin escenas aprobadas no se pierde: va primero (4/12, Matías: «te salteaste
+          # el 8 de espadas… es la segunda vez que pasa»); reel-v6 la agenda en el próximo lugar de la cola
+          cal = json.load(open("media/calendario.json"))["items"]
+          hechas = {i["id"] for i in cal if (i["v2"] if isinstance(i.get("v2"), dict) else {}).get("motor") == "v6"
+                    or (i.get("instagram") or {}).get("publicado")}
+          f = lambda i: dt.datetime.fromisoformat(i["cuando"])
           if nn:
               its = [i for i in cola if i["id"][:2] == nn]
           else:
-              its = sorted((i for i in cola if ahora < dt.datetime.fromisoformat(i["cuando"]) <= ahora + dt.timedelta(hours=84)
-                            and not lista(i)), key=lambda i: i["cuando"])[:2]
+              its = sorted((i for i in cola if f(i) <= ahora + dt.timedelta(hours=84) and i["id"] not in hechas
+                            and not lista(i)), key=f)[:2]
           print("lista=" + " ".join(f'{i["id"][:2]}|{i["id"]}|{i["cuando"]}' for i in its))
           EOF
           cat "$GITHUB_OUTPUT"
