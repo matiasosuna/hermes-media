@@ -1,6 +1,6 @@
 # Escenas v6 de las cartas, automáticas y de a una, cerca de su fecha (17/11, Matías: «armar de a una antes de publicar»,
 # «deja algo automatizado en github», «todo tiene que correr sin mi mac»).
-# Todos los días 01:07 UTC: toma de cola-retirada-2026-11-17.json las cartas que salen en las próximas 84 h y que todavía
+# Todos los días 01:07 y 13:07 UTC: toma de cola-retirada-2026-11-17.json las cartas que salen en las próximas 84 h y que todavía
 # no tienen escenas v6 en hermes-videos main (máximo 2 por corrida). Para cada una, Claude Code (token del plan, sin costo
 # extra) escribe src/munecos2/cartaNN.tsx siguiendo hermes-videos scripts/escenas-v6/tarea.md, prueba el clip en Modal,
 # lo pasa por la crítica de Gemini hasta nota ≥ 7 y lo sube a main. Después, reel-v6 (10:07 UTC) renderiza y agenda.
@@ -11,6 +11,7 @@ name: escenas-v6
 on:
   schedule:
     - cron: '7 1 * * *'
+    - cron: '7 13 * * *'   # segunda vuelta: GitHub atrasa los cron hasta 21 h y a veces se saltea un día (3/12)
   workflow_dispatch:
     inputs:
       carta: { description: 'número de carta, ej. 48 (vacío = las que salen en las próximas 84 h)', default: '' }
