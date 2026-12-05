@@ -58,3 +58,51 @@ test('reel: sigue esperando las 9 h desde el reel anterior', () => {
     { id: 'r2', cuando: '2026-11-30T16:00:00-05:00', v2: {}, instagram: {} } ] };
   assert.equal(siguiente(cal, 'instagram', Date.parse('2026-11-30T21:05:00Z')).item, null);
 });
+
+// «Que espere» (4/12/2026): la 8 de espadas no tenía video el 2/12 y salieron la 9 y la 10 antes
+import { correrCola, masUnDia, mensajeCola } from './publicar.mjs';
+const NY = (d) => `2026-12-${d}T15:00:00-05:00`;
+const colaDe = (...ids) => ({ items: ids.map(([id, d]) => ({ id, cuando: NY(d), instagram: {} })) });
+const agendada = (id, d, extra = {}) => ({ id, cuando: NY(d), v2: { motor: 'v6' }, instagram: { ...extra } });
+const salio = (id, d) => agendada(id, d, { publicado: { fecha: `2026-12-${d}T20:05:00Z` } });
+
+test('cola: la que falta pasa al día siguiente y las de atrás se corren un día', () => {
+  const cal = { requiere_v2: true, items: [salio('56', '01'), agendada('58', '03')] };
+  const cola = colaDe(['56', '01'], ['57', '02'], ['58', '03'], ['59', '04'], ['60', '05']);
+  const m = correrCola(cal, cola, Date.parse('2026-12-02T20:15:00Z'));
+  assert.deepEqual(cola.items.map((c) => c.cuando.slice(8, 10)), ['01', '03', '04', '05', '06']);
+  assert.equal(cal.items.find((i) => i.id === '58').cuando, NY('04'));
+  assert.equal(m.length, 4);
+  assert.equal(mensajeCola(m), 'Cola corrida: 57 no salió el 2026-12-02 y va el 2026-12-03; detrás, 58 al 12-04, 59 al 12-05, 60 al 12-06');
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-03T20:10:00Z')).item, null);   // la 9 ya no sale el 3
+});
+test('cola: antes de su hora no se mueve nada', () => {
+  const cola = colaDe(['57', '02'], ['58', '03']);
+  assert.deepEqual(correrCola({ requiere_v2: true, items: [agendada('58', '03')] }, cola, Date.parse('2026-12-02T19:55:00Z')), []);
+});
+test('cola: una agendada a su hora no cuenta como que falta', () => {
+  const cola = colaDe(['57', '02'], ['58', '03']);
+  assert.deepEqual(correrCola({ requiere_v2: true, items: [agendada('57', '02'), agendada('58', '03')] }, cola, Date.parse('2026-12-02T20:20:00Z')), []);
+});
+test('cola: donde ya había un hueco, ahí para', () => {
+  const cola = colaDe(['57', '02'], ['58', '05'], ['59', '06']);
+  correrCola({ requiere_v2: true, items: [] }, cola, Date.parse('2026-12-02T20:15:00Z'));
+  assert.deepEqual(cola.items.map((c) => c.cuando.slice(8, 10)), ['03', '05', '06']);
+});
+test('cola: si el publicador estuvo parado, la agendada vencida tampoco sale antes que la que falta', () => {
+  const cal = { requiere_v2: true, items: [agendada('58', '03')] };
+  const cola = colaDe(['57', '02'], ['58', '03'], ['59', '04']);
+  correrCola(cal, cola, Date.parse('2026-12-03T20:30:00Z'));
+  assert.deepEqual(cola.items.map((c) => c.cuando.slice(8, 10)), ['04', '05', '06']);
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-03T20:40:00Z')).item, null);
+});
+test('cola: dos que faltan siguen en orden', () => {
+  const cola = colaDe(['57', '02'], ['58', '03'], ['59', '04']);
+  correrCola({ requiere_v2: true, items: [agendada('59', '04')] }, cola, Date.parse('2026-12-03T21:00:00Z'));
+  assert.deepEqual(cola.items.map((c) => c.cuando.slice(8, 10)), ['04', '05', '06']);
+});
+test('masUnDia: horario de verano de NY y fin de año', () => {
+  assert.equal(masUnDia('2027-03-13T15:00:00-05:00'), '2027-03-14T15:00:00-04:00');
+  assert.equal(masUnDia('2026-10-31T15:00:00-04:00'), '2026-11-01T15:00:00-05:00');
+  assert.equal(masUnDia('2026-12-31T15:00:00-05:00'), '2027-01-01T15:00:00-05:00');
+});

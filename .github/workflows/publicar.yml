@@ -3,6 +3,7 @@
 # Cadena propia: cada corrida hace una pasada, espera ~14 min, hace otra y se vuelve a lanzar
 # (gh workflow run con GITHUB_TOKEN). El cron de abajo solo la reinicia si alguna vez se corta.
 # La cadena se detiene sola cuando todo está publicado o con "pausado": true en calendario.json.
+# Si una carta de la cola llega a su hora sin video, la cola la espera y se corre (publicar.mjs::correrCola, 4/12/2026).
 # Encender / apagar:  gh workflow enable publicar -R matiasosuna/hermes-media
 #                     gh workflow disable publicar -R matiasosuna/hermes-media
 name: publicar
@@ -41,11 +42,12 @@ jobs:
       - name: Guardar links (pasada 1)
         if: always()
         run: |
-          if git diff --quiet calendario.json; then echo "sin cambios"; exit 0; fi
+          if git diff --quiet calendario.json cola-retirada-2026-11-17.json; then echo "sin cambios"; exit 0; fi
           git config user.name "hermes-media"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add calendario.json
-          git commit -m "Calendario: publicaciones $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add calendario.json cola-retirada-2026-11-17.json
+          msg=$(cat /tmp/cola-corrida.txt 2>/dev/null || true); rm -f /tmp/cola-corrida.txt
+          git commit -m "${msg:-Calendario: publicaciones $(date -u +%Y-%m-%dT%H:%MZ)}"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           exit 1
       - name: Esperar ~14 min
@@ -57,11 +59,12 @@ jobs:
       - name: Guardar links (pasada 2)
         if: always()
         run: |
-          if git diff --quiet calendario.json; then echo "sin cambios"; exit 0; fi
+          if git diff --quiet calendario.json cola-retirada-2026-11-17.json; then echo "sin cambios"; exit 0; fi
           git config user.name "hermes-media"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add calendario.json
-          git commit -m "Calendario: publicaciones $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add calendario.json cola-retirada-2026-11-17.json
+          msg=$(cat /tmp/cola-corrida.txt 2>/dev/null || true); rm -f /tmp/cola-corrida.txt
+          git commit -m "${msg:-Calendario: publicaciones $(date -u +%Y-%m-%dT%H:%MZ)}"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           exit 1
       - name: ¿Sigue la cadena?

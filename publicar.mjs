@@ -53,6 +53,58 @@ export function siguiente(cal, plataforma, ahora = Date.now()) {
   return { item };
 }
 
+// ── la cola espera a la carta que falta
+export const COLA = 'cola-retirada-2026-11-17.json';
+
+/** La misma hora de NY al día siguiente (−04:00 del 2.º domingo de marzo al 1.er domingo de noviembre). Las fechas se
+ *  guardan en hora de NY, como en hermes-videos modal_render.py::correr_lugar. */
+export function masUnDia(iso) {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  const y = d.getUTCFullYear();
+  const domingo = (m, n) => { const p = Date.UTC(y, m - 1, 1); return p + (((7 - new Date(p).getUTCDay()) % 7) + 7 * (n - 1)) * 864e5; };
+  const verano = domingo(3, 2) <= d.getTime() && d.getTime() < domingo(11, 1);
+  return `${d.toISOString().slice(0, 10)}T${iso.slice(11, 19)}${verano ? '-04:00' : '-05:00'}`;
+}
+
+/** Ninguna carta de la cola sale antes que una anterior que falta (Matías, 4/12/2026, después de que salieron la 9 y la
+ *  10 de espadas sin la 8: «te dije que faltaba en 8 of swords y publicaste el 10?» → «Que espere»). Si una carta llegó a
+ *  su hora sin video agendado, pasa al próximo día a su misma hora (después de ahora + 2 h) y las que siguen se corren lo
+ *  justo para seguir en orden y de a una por día; donde la cola ya tenía un hueco, ahí para. Puede quedar un día sin reel.
+ *  Una carta agendada que todavía no salió no cuenta: siguiente() ya publica siempre la más vieja primero.
+ *  Cambia cal y cola; devuelve lo que movió [{ id, antes, nueva }]. */
+export function correrCola(cal, cola, ahora = Date.now(), margenH = 2) {
+  const enCal = new Map(cal.items.map((i) => [i.id, i]));
+  const fecha = (c) => (enCal.get(c.id) ?? c).cuando;
+  const agendada = (c) => enCal.has(c.id) && (!cal.requiere_v2 || !!enCal.get(c.id).v2);
+  const quedan = cola.items.filter((c) => !enCal.get(c.id)?.instagram?.publicado)
+    .sort((a, b) => Date.parse(fecha(a)) - Date.parse(fecha(b)));
+  const k = quedan.findIndex((c) => Date.parse(fecha(c)) <= ahora && !agendada(c));
+  if (k < 0) return [];
+  const movidas = [];
+  let previa = null;
+  for (const c of quedan.slice(k)) {
+    const antes = fecha(c);
+    let nueva = antes;
+    if (previa === null) while (Date.parse(nueva) <= ahora + margenH * 3600e3) nueva = masUnDia(nueva);
+    else if (nueva.slice(0, 10) <= previa.slice(0, 10)) nueva = masUnDia(previa);
+    if (nueva !== antes) {
+      c.cuando = nueva;
+      if (enCal.has(c.id)) enCal.get(c.id).cuando = nueva;
+      movidas.push({ id: c.id, antes, nueva });
+    }
+    previa = nueva;
+  }
+  cal.items.sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando));
+  return movidas;
+}
+
+export const mensajeCola = (movidas) => {
+  const [p, ...resto] = movidas;
+  return `Cola corrida: ${p.id} no salió el ${p.antes.slice(0, 10)} y va el ${p.nueva.slice(0, 10)}`
+    + (resto.length ? `; detrás, ${resto.map((m) => `${m.id.slice(0, 2)} al ${m.nueva.slice(5, 10)}`).join(', ')}` : '');
+};
+
 /** La cadena de corridas sigue mientras quede algo por publicar y el calendario no diga "pausado": true. */
 export const seguirCadena = (cal) => !cal.pausado && cal.items.some(falta);
 
@@ -335,9 +387,25 @@ async function contenedorPrueba() {
   log(`contenedor ${c.id}: ${await esperarContenedor(c.id)} — prueba OK, NO se publica (vence solo en 24 h)`);
 }
 
+// una carta de la cola que pasó su hora sin video: la cola la espera (correrCola). El mensaje queda en /tmp/cola-corrida.txt
+// para el commit del workflow.
+function esperarLaQueFalta(cal, guardar) {
+  const url = new URL(`./${COLA}`, import.meta.url);
+  if (!existsSync(url)) return;
+  const cola = JSON.parse(readFileSync(url, 'utf8'));
+  const movidas = correrCola(cal, cola);
+  if (!movidas.length) return;
+  writeFileSync(url, `${JSON.stringify(cola, null, 2)}\n`);
+  guardar();
+  const msg = mensajeCola(movidas);
+  log(`⏸ ${msg}`);
+  if (env.GITHUB_ACTIONS) writeFileSync('/tmp/cola-corrida.txt', `${msg}\n`, { flag: 'a' });
+}
+
 async function publicar() {
   const { cal, guardar } = cargar();
   if (cal.pausado) return log('calendario en pausa ("pausado": true): no se publica nada');
+  esperarLaQueFalta(cal, guardar);
   let fallas = 0;
   for (const p of PLATAFORMAS) {
     const { item, motivo } = siguiente(cal, p);
