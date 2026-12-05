@@ -1,0 +1,44 @@
+# Baja los paquetes CC0 de Quaternius (su Google Drive público) para el plano 3D de la 8 de espadas (puentes/tarot
+# scripts/tres). Desde Modal Drive responde «Quota exceeded»; desde el runner, no. Solo glTF/OBJ/MTL/PNG; queda como artefacto.
+# Corre solo al pushear la rama modelos-3d (no toca main).
+name: Modelos 3D (Quaternius)
+on:
+  push:
+    branches: [modelos-3d]
+permissions:
+  contents: read
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q gdown==5.2.0
+      - name: Bajar
+        run: |
+          python - <<'PY'
+          import gdown, os, time
+          P = {"mujeres": "1720N9IGyQHXYvtvZJzazhxtTTlz-y2Vf", "hombres": "1USAAquX2JJWuA2m6zol0KUkFe3UkZ8zX", "aldea": "18T92VcNldHG0ugWo1u0hSJGDLua-n7o5"}
+          EXT = (".gltf", ".glb", ".bin", ".obj", ".mtl", ".png", ".jpg")
+          for k, fid in P.items():
+              l = gdown.download_folder(f"https://drive.google.com/drive/folders/{fid}", output=f"q/{k}", quiet=True, skip_download=True, remaining_ok=True)
+              ok = mal = 0
+              for f in l:
+                  if not f.path.lower().endswith(EXT) or "/FBX/" in f.path or "/Blend/" in f.path: continue
+                  os.makedirs(os.path.dirname(f.local_path), exist_ok=True)
+                  for i in range(3):
+                      try:
+                          gdown.download(id=f.id, output=f.local_path, quiet=True); ok += 1; break
+                      except Exception as e:
+                          if i == 2: mal += 1; print("falla", f.path, str(e)[:80])
+                          time.sleep(4)
+              print(k, "bajados", ok, "fallas", mal)
+          PY
+          du -sh q/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quaternius
+          path: q
+          retention-days: 3
