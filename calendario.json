@@ -3437,6 +3437,42 @@
         "61-knight-of-swords.mp4": "357886ff4721",
         "tiktok-61-knight-of-swords.mp4": "cd674a87feb1"
       }
+    },
+    {
+      "id": "62-queen-of-swords",
+      "carta": "Queen of Swords",
+      "archivo": "62-queen-of-swords.mp4",
+      "cuando": "2026-12-08T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Queen of Swords is about being cold and bitter. It isn't.\nQueen of Swords: clear thinking and honesty, offered with an open hand. ☿\nFree weekly tarot class → link in bio\n#tarot #queenofswords #swords #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "She's been hurt. That's why she sees clearly | Queen of Swords tarot ☿ #shorts",
+        "descripcion": "Most people think the Queen of Swords is about being cold and bitter. It isn't.\nQueen of Swords: clear thinking and honesty, offered with an open hand. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #queenofswords #swords #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "queen of swords",
+          "swords",
+          "honesty"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-06T18:51:15Z",
+        "motor": "v6",
+        "commit": "1b6be96",
+        "62-queen-of-swords.mp4": "2598fae09fcb",
+        "tiktok-62-queen-of-swords.mp4": "0d8f82d9244f"
+      }
     }
   ],
   "requiere_v2": true,
