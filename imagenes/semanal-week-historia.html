@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Historia de cada domingo de la Personal Weekly Reading (Matías, 7/12/2026: «historia programada cada domingo» que invita a
+     responder WEEK; a quien responde, el bot le manda el resumen de su semana por DM: comentarios/semanal.js, mandarSemana, en tarot-web).
+     Así el emulador (tarot-web scripts/emulador/domingo.sh) solo les escribe a los que no respondieron.
+     TEXTOS: BORRADOR, falta el OK de Matías. Sin fecha: la misma imagen sirve todos los domingos.
+     Estilo de las historias de los eventos (evento-historia.css) con las tres cartas boca abajo de la historia de la carta del día (tarot-web historias/carta-del-dia.html).
+     Se renderiza en GitHub Actions (no en la Mac): gh workflow run historia -R matiasosuna/hermes-media --ref semanal-domingo -f archivo=imagenes/semanal-week-historia.html
+     → artefacto «historia» (historia.png). No publicar sin su OK (publicar=no, que es lo que viene por defecto). -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="evento-historia.css">
+<style>
+.mesa{position:absolute;top:420px;left:0;width:100%;height:520px}
+.c{position:absolute;left:50%;top:0;width:270px;height:468px;margin-left:-135px;border-radius:20px;background:linear-gradient(160deg,#1d2050,#0d0f27);border:4px solid var(--dorado);
+  box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(242,184,75,.25);display:flex;align-items:center;justify-content:center}
+.c::before{content:'';position:absolute;inset:14px;border:2px solid rgba(242,184,75,.55);border-radius:11px}
+.c span{font-family:'Apple Symbols','Segoe UI Symbol','DejaVu Sans',serif;font-size:110px;color:var(--dorado);text-shadow:0 0 30px rgba(242,184,75,.7)}
+.c1{transform:translateX(-230px) translateY(36px) rotate(-14deg)}
+.c3{transform:translateX(230px) translateY(36px) rotate(14deg)}
+.c2{z-index:2;transform:translateY(-16px)}
+.c1 span,.c3 span{opacity:.6;font-size:84px}
+</style>
+</head><body>
+<div class="estrellas" id="e"></div>
+<div class="fila k"><span class="sym">☿</span>HERMES TAROT 444</div>
+<div class="mesa"><div class="c c1"><span>☿</span></div><div class="c c3"><span>☿</span></div><div class="c c2"><span>☿</span></div></div>
+<h1 class="fila" style="top:1040px;font-size:104px">YOUR WEEK</h1>
+<p class="fila sub" style="top:1166px;font-size:52px">Your Personal Weekly Reading is ready.</p>
+<p class="fila link" style="top:1290px;font-family:Cinzel;font-weight:700;font-size:62px;letter-spacing:6px">REPLY WEEK</p>
+<p class="fila sub" style="top:1378px;font-size:44px;opacity:.88">and I'll send it to you</p>
+<script>let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;const e=document.getElementById("e");for(let i=0;i<140;i++){const d=document.createElement("i");const x=r()*1080,y=r()*1920,z=1+r()*3,o=.2+r()*.6;if(x>110&&x<970&&y>270&&y<1590)continue;d.style.left=x+"px";d.style.top=y+"px";d.style.width=d.style.height=z+"px";d.style.opacity=o;e.appendChild(d)}</script>
+</body></html>
