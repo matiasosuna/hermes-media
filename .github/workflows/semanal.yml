@@ -1,0 +1,86 @@
+name: semanal
+run-name: semanal ${{ github.event_name == 'push' && 'prueba' || inputs.modo || 'domingo' }}
+# Personal Weekly Reading (Matías, 7/12/2026: «Mixto»): las lecturas de cada domingo, gratis, con la voz de Hermes en CPU.
+# La primera lectura de cada persona (apenas se anota) la arma Modal con GPU, no esto. El código y la muestra de la voz están en
+# el repo privado tarot-web (modal/semanal_gh.py); acá solo el workflow. Este repo es público: los registros no muestran
+# nombres, fechas de nacimiento ni textos (el script no los imprime) y nada de la persona se guarda como artefacto.
+# Modo prueba: una persona inventada, no sube nada; deja lectura.json y semana.mp3 como artefacto por 1 día.
+on:
+  schedule:
+    - cron: '0 11 * * 0'   # domingo 11:00 UTC (8:00 en Buenos Aires): la semana que empieza el lunes
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        options: [prueba, domingo]
+        default: prueba
+      rama:
+        description: 'rama de tarot-web'
+        default: main
+      lunes:
+        description: 'YYYY-MM-DD (vacío: la que toca)'
+        default: ''
+  push:
+    branches: [semanal]
+    paths: ['.github/workflows/semanal.yml']
+permissions: {}
+concurrency: { group: semanal, cancel-in-progress: false }
+env:
+  MODO: ${{ github.event_name == 'push' && 'prueba' || inputs.modo || 'domingo' }}
+  RAMA: ${{ github.event_name == 'push' && 'weekly-reading' || inputs.rama || 'main' }}
+  WEB: https://hermestarot444.com
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.l.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: matiasosuna/tarot-web, ref: '${{ env.RAMA }}', token: '${{ secrets.PRIVADO_TOKEN }}', persist-credentials: false, sparse-checkout: modal }
+      - id: l
+        env:
+          SEMANAL_TOKEN: ${{ secrets.SEMANAL_TOKEN }}
+        run: |
+          if [ "$MODO" = prueba ]; then ids='["prueba"]'; else ids=$(python3 modal/semanal_gh.py lista); fi
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "$(echo "$ids" | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))') lecturas"
+  lectura:
+    needs: lista
+    if: needs.lista.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 15   # la cuenta corre 20 a la vez entre todos los repos: deja lugar a los demás
+      matrix:
+        persona: ${{ fromJSON(needs.lista.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: matiasosuna/tarot-web, ref: '${{ env.RAMA }}', token: '${{ secrets.PRIVADO_TOKEN }}', persist-credentials: false, sparse-checkout: modal }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: semanal-v1
+      - name: herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts pyswisseph==2.10.3.2 timezonefinder==6.5.9
+      - name: lectura
+        env:
+          PERSONA: ${{ matrix.persona }}
+          LUNES: ${{ inputs.lunes }}
+          SEMANAL_TOKEN: ${{ secrets.SEMANAL_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOZ_REF: modal/semanal/voz-ref.wav
+        run: |
+          if [ "$MODO" = prueba ]; then python modal/semanal_gh.py prueba salida
+          else python modal/semanal_gh.py armar "$PERSONA" "$LUNES"; fi
+      - uses: actions/upload-artifact@v4
+        if: env.MODO == 'prueba'
+        with: { name: prueba, path: salida/, retention-days: 1 }
