@@ -3486,6 +3486,42 @@
         "62-queen-of-swords.mp4": "2598fae09fcb",
         "tiktok-62-queen-of-swords.mp4": "0d8f82d9244f"
       }
+    },
+    {
+      "id": "63-king-of-swords",
+      "carta": "King of Swords",
+      "archivo": "63-king-of-swords.mp4",
+      "cuando": "2026-12-09T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the King of Swords is about a harsh, strict judge. It isn't.\nKing of Swords: intellect and fairness, authority that decides with reason. ☿\nFree weekly tarot class → link in bio\n#tarot #kingofswords #swords #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Two people, one sword, one fair decision | King of Swords tarot ☿ #shorts",
+        "descripcion": "Most people think the King of Swords is about a harsh, strict judge. It isn't.\nKing of Swords: intellect and fairness, authority that decides with reason. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #kingofswords #swords #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "king of swords",
+          "swords",
+          "fairness"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-07T23:56:30Z",
+        "motor": "v6",
+        "commit": "6658343",
+        "63-king-of-swords.mp4": "b5645dcf2539",
+        "tiktok-63-king-of-swords.mp4": "eddf48bbdb81"
+      }
     }
   ],
   "requiere_v2": true,
