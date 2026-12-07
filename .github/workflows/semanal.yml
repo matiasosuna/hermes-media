@@ -12,8 +12,14 @@ on:
     inputs:
       modo:
         type: choice
-        options: [prueba, domingo]
+        options: [prueba, domingo, una]
         default: prueba
+      persona:
+        description: 'modo una: el id de la persona (su lectura de la semana, como la primera)'
+        default: ''
+      web:
+        description: 'la web de donde lee y adonde sube (dev para probar)'
+        default: 'https://hermestarot444.com'
       rama:
         description: 'rama de tarot-web'
         default: main
@@ -28,7 +34,7 @@ concurrency: { group: semanal, cancel-in-progress: false }
 env:
   MODO: ${{ github.event_name == 'push' && 'prueba' || inputs.modo || 'domingo' }}
   RAMA: ${{ github.event_name == 'push' && 'weekly-reading' || inputs.rama || 'main' }}
-  WEB: https://hermestarot444.com
+  WEB: ${{ inputs.web || 'https://hermestarot444.com' }}
 jobs:
   lista:
     runs-on: ubuntu-latest
@@ -40,8 +46,11 @@ jobs:
       - id: l
         env:
           SEMANAL_TOKEN: ${{ secrets.SEMANAL_TOKEN }}
+          PERSONA_UNA: ${{ inputs.persona }}
         run: |
-          if [ "$MODO" = prueba ]; then ids='["prueba"]'; else ids=$(python3 modal/semanal_gh.py lista); fi
+          if [ "$MODO" = prueba ]; then ids='["prueba"]'
+          elif [ "$MODO" = una ]; then ids=$(python3 -c 'import json,sys;print(json.dumps([sys.argv[1]]))' "$PERSONA_UNA")
+          else ids=$(python3 modal/semanal_gh.py lista); fi
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "$(echo "$ids" | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))') lecturas"
   lectura:
@@ -76,7 +85,7 @@ jobs:
           PERSONA: ${{ matrix.persona }}
           LUNES: ${{ inputs.lunes }}
           SEMANAL_TOKEN: ${{ secrets.SEMANAL_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_SEMANAL || secrets.GEMINI_API_KEY }}  # GEMINI_SEMANAL: la clave «Boveda - Claude» (7/12: la de este repo, sin cupo)
           VOZ_REF: modal/semanal/voz-ref.wav
         run: |
           if [ "$MODO" = prueba ]; then python modal/semanal_gh.py prueba salida
