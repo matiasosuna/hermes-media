@@ -3395,6 +3395,15 @@
           "id": "18129194947903870",
           "permalink": "https://www.instagram.com/reel/DgnrL6JAiCL/",
           "fecha": "2026-12-06T20:07:58.132Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-08T20:14:00.271Z",
+          "publicado_ny": "Sun 15:07",
+          "reach": 2689,
+          "views": 3931,
+          "saved": 68,
+          "shares": 13,
+          "total_interactions": 255
         }
       },
       "youtube": {
@@ -3471,7 +3480,11 @@
       "cuando": "2026-12-08T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Queen of Swords is about being cold and bitter. It isn't.\nQueen of Swords: clear thinking and honesty, offered with an open hand. ☿\nFree weekly tarot class → link in bio\n#tarot #queenofswords #swords #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18122804119997537",
+          "permalink": "https://www.instagram.com/reel/Dgs1ddVzeWV/",
+          "fecha": "2026-12-08T20:14:00.269Z"
+        }
       },
       "youtube": {
         "titulo": "She's been hurt. That's why she sees clearly | Queen of Swords tarot ☿ #shorts",
