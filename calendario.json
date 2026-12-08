@@ -3346,6 +3346,15 @@
           "id": "17948216976387390",
           "permalink": "https://www.instagram.com/reel/DglGeuJKQWG/",
           "fecha": "2026-12-05T20:08:46.949Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-08T02:53:44.322Z",
+          "publicado_ny": "Sat 15:08",
+          "reach": 3187,
+          "views": 4745,
+          "saved": 88,
+          "shares": 26,
+          "total_interactions": 379
         }
       },
       "youtube": {
@@ -3422,7 +3431,11 @@
       "cuando": "2026-12-07T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Knight of Swords is about charging into every battle. It isn't.\nKnight of Swords: ambition and fast action, and drive that aims before it charges. ☿\nFree weekly tarot class → link in bio\n#tarot #knightofswords #swords #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18132169523494509",
+          "permalink": "https://www.instagram.com/reel/Dgq-Z0kBGZq/",
+          "fecha": "2026-12-08T02:53:44.320Z"
+        }
       },
       "youtube": {
         "titulo": "The fastest knight, and that's his problem | Knight of Swords tarot ☿ #shorts",
