@@ -3569,15 +3569,12 @@
       "cuando": "2026-12-10T13:45:00-05:00",
       "v2": true,
       "sin_espera": true,
-      "nota": "Reel nuevo del taller 12/12 (hermes-videos rama reel-1212, src/evento-02, voz b2 0.6). Matías 10/12: «ME ENNNNCANTA. hoy subilo si, ahora si queres». Sale ya en lugar del reel de carta de las 15:00 NY; la cola se corre un día. Solo Instagram (cierra con «comment 2027»: bot de tarot-web).",
+      "nota": "Reel nuevo del taller 12/12 (hermes-videos rama reel-1212, src/evento-02, voz b2 0.6). Matías 10/12: «ME ENNNNCANTA. hoy subilo si, ahora si queres». Sale ya en lugar del reel de carta de las 15:00 NY; la cola se corre un día. Solo Instagram (cierra con «comment 2027»: bot de tarot-web). repost_de: misma primera línea que el reel del 27/11; sin esto el publicador lo tomaba como ya publicado.",
       "instagram": {
         "caption": "12/12 Portal · Manifest your 2027 ☿\nThe last portal of the year. Live with Hermes, we draw a card for every month of your 2027, and after, you get your personal 2027 guidebook.\nSaturday, December 12 · 11 AM New York · Donation based\nComment 2027 to get your seat\n#tarot #tarotreading #manifestation #2027 #tarotreader",
         "portada": "portada-evento-1212.jpg",
-        "publicado": {
-          "id": "18100317191243461",
-          "permalink": "https://www.instagram.com/reel/DgP31ctTcv8/",
-          "fecha": "2026-11-27T14:16:18.000Z"
-        }
+        "publicado": null,
+        "repost_de": "evento-2027"
       },
       "youtube": {
         "omitir": true
