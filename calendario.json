@@ -3588,6 +3588,42 @@
         "64-ace-of-pentacles.mp4": "e49f548d8f84",
         "tiktok-64-ace-of-pentacles.mp4": "58da067320cd"
       }
+    },
+    {
+      "id": "65-two-of-pentacles",
+      "carta": "Two of Pentacles",
+      "archivo": "65-two-of-pentacles.mp4",
+      "cuando": "2026-12-11T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Two of Pentacles is about a life in chaos. It isn't.\nTwo of Pentacles: balance and adaptability, a balance that moves instead of freezing. ☿\nFree weekly tarot class → link in bio\n#tarot #twoofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "How do you keep it all in the air? | Two of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Two of Pentacles is about a life in chaos. It isn't.\nTwo of Pentacles: balance and adaptability, a balance that moves instead of freezing. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #twoofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "two of pentacles",
+          "pentacles",
+          "balance"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-10T00:58:16Z",
+        "motor": "v6",
+        "commit": "53015fc",
+        "65-two-of-pentacles.mp4": "bee0a809410c",
+        "tiktok-65-two-of-pentacles.mp4": "1f6aa4b29fef"
+      }
     }
   ],
   "requiere_v2": true,
