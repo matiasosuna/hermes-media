@@ -3563,10 +3563,30 @@
       }
     },
     {
+      "id": "evento-1212",
+      "carta": "12/12 Portal",
+      "archivo": "evento-1212.mp4",
+      "cuando": "2026-12-10T13:45:00-05:00",
+      "v2": true,
+      "sin_espera": true,
+      "nota": "Reel nuevo del taller 12/12 (hermes-videos rama reel-1212, src/evento-02, voz b2 0.6). Matías 10/12: «ME ENNNNCANTA. hoy subilo si, ahora si queres». Sale ya en lugar del reel de carta de las 15:00 NY; la cola se corre un día. Solo Instagram (cierra con «comment 2027»: bot de tarot-web).",
+      "instagram": {
+        "caption": "12/12 Portal · Manifest your 2027 ☿\nThe last portal of the year. Live with Hermes, we draw a card for every month of your 2027, and after, you get your personal 2027 guidebook.\nSaturday, December 12 · 11 AM New York · Donation based\nComment 2027 to get your seat\n#tarot #tarotreading #manifestation #2027 #tarotreader",
+        "portada": "portada-evento-1212.jpg",
+        "publicado": null
+      },
+      "youtube": {
+        "omitir": true
+      },
+      "tiktok": {
+        "omitir": true
+      }
+    },
+    {
       "id": "64-ace-of-pentacles",
       "carta": "Ace of Pentacles",
       "archivo": "64-ace-of-pentacles.mp4",
-      "cuando": "2026-12-10T15:00:00-05:00",
+      "cuando": "2026-12-11T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Ace of Pentacles is about quick money falling from the sky. It isn't.\nAce of Pentacles: a real opportunity and a solid start, planted instead of spent. ☿\nFree weekly tarot class → link in bio\n#tarot #aceofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
@@ -3602,7 +3622,7 @@
       "id": "65-two-of-pentacles",
       "carta": "Two of Pentacles",
       "archivo": "65-two-of-pentacles.mp4",
-      "cuando": "2026-12-11T15:00:00-05:00",
+      "cuando": "2026-12-12T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Two of Pentacles is about a life in chaos. It isn't.\nTwo of Pentacles: balance and adaptability, a balance that moves instead of freezing. ☿\nFree weekly tarot class → link in bio\n#tarot #twoofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
@@ -3638,7 +3658,7 @@
       "id": "66-three-of-pentacles",
       "carta": "Three of Pentacles",
       "archivo": "66-three-of-pentacles.mp4",
-      "cuando": "2026-12-12T15:00:00-05:00",
+      "cuando": "2026-12-13T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Three of Pentacles is about one genius who builds it all alone. It isn't.\nThree of Pentacles: teamwork and skill, where every role makes the work stronger. ☿\nFree weekly tarot class → link in bio\n#tarot #threeofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
