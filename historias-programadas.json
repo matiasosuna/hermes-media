@@ -27,7 +27,11 @@
       "id": "portal-10-12",
       "cuando": "2026-12-10T12:00:00-05:00",
       "hasta": "2026-12-10T19:00:00-05:00",
-      "jpg": "historia-evento-portal.jpg"
+      "jpg": "historia-evento-portal.jpg",
+      "publicada": {
+        "id": "18088193600573879",
+        "cuando": "2026-12-10T17:05:35.149Z"
+      }
     },
     {
       "id": "portal-hoy-12-12",
