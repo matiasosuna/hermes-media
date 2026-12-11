@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8">
 <!-- Historia de IG: clase de práctica gratis hoy 11/12/2026, 2PM New York (Matías: «I'll do a free class at 2PM New York time»; «ponele una carta de tarot. LIVE Class ponele, no free class»;
-     «quiero una historia para instagram tambien»). Hueco libre abajo (y≈1540–1700) para el sticker de link a la sala que pone él al publicar.
+     «quiero una historia para instagram tambien»). Sin otras zonas horarias («saca 4pm buenos aires y london»). Sticker de link: lo pone él para el sticker de link a la sala que pone él al publicar.
      Todo el texto entre y=300 y 1600 (IG tapa arriba y abajo). Estilo de club-historia-1.html.
      gh workflow run historia -R matiasosuna/hermes-media -f archivo=imagenes/practica-1112.html -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -10,14 +10,13 @@
 body{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 34%,#2a2d5e 0%,var(--noche) 58%,#08091a 100%);color:var(--crema);font-family:'EB Garamond',serif;overflow:hidden;position:relative}
 .estrellas{position:absolute;inset:0}
 .estrellas i{position:absolute;border-radius:50%;background:#fff}
-.k{position:absolute;top:330px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:10px;color:var(--dorado);font-size:32px;opacity:.9}
-.hoy{position:absolute;top:395px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:14px;font-size:40px;color:var(--crema)}
-h1{position:absolute;top:455px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;font-size:124px;line-height:1;letter-spacing:4px;color:var(--dorado);text-shadow:0 0 60px rgba(242,184,75,.5);white-space:nowrap}
-.carta{position:absolute;top:625px;left:50%;transform:translateX(-50%);width:330px;padding:7px;border:2.5px solid var(--dorado);border-radius:14px;box-shadow:0 0 70px rgba(242,184,75,.35)}
-.carta img{display:block;width:100%;border-radius:8px}
-.sub{position:absolute;top:1235px;width:100%;text-align:center;font-style:italic;font-size:56px;opacity:.94}
-.pill{position:absolute;top:1335px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:18px 44px;border:2.5px solid var(--dorado);border-radius:999px;font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:3px;color:var(--dorado)}
-.zona{position:absolute;top:1455px;width:100%;text-align:center;font-size:36px;opacity:.85}
+.k{position:absolute;top:250px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:10px;color:var(--dorado);font-size:32px;opacity:.9}
+.hoy{position:absolute;top:340px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:16px;font-size:46px;color:var(--crema)}
+h1{position:absolute;top:410px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;font-size:138px;line-height:1;letter-spacing:4px;color:var(--dorado);text-shadow:0 0 60px rgba(242,184,75,.5);white-space:nowrap}
+.carta{position:absolute;top:600px;left:50%;transform:translateX(-50%);width:430px;padding:8px;border:3px solid var(--dorado);border-radius:16px;box-shadow:0 0 90px rgba(242,184,75,.38)}
+.carta img{display:block;width:100%;border-radius:9px}
+.sub{position:absolute;top:1385px;width:100%;text-align:center;font-style:italic;font-size:60px;opacity:.94}
+.pill{position:absolute;top:1495px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:20px 50px;border:3px solid var(--dorado);border-radius:999px;font-family:Cinzel;font-weight:700;font-size:46px;letter-spacing:3px;color:var(--dorado)}
 </style></head><body>
 <div class="estrellas" id="e"></div>
 <div class="k">☿ HERMES TAROT 444</div>
@@ -26,6 +25,5 @@ h1{position:absolute;top:455px;width:100%;text-align:center;font-family:Cinzel;f
 <div class="carta"><img src="https://hermestarot444.com/cards/I.jpg" alt="The Magician"></div>
 <p class="sub">Who's ready for some practice? 🔮</p>
 <div class="pill">2PM NEW YORK</div>
-<p class="zona">4PM Buenos Aires · 7PM London</p>
 <script>let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;const e=document.getElementById('e');for(let i=0;i<140;i++){const d=document.createElement('i');d.style.left=r()*1080+'px';d.style.top=r()*1920+'px';const z=1+r()*3;d.style.width=d.style.height=z+'px';d.style.opacity=.2+r()*.6;e.appendChild(d)}</script>
 </body></html>
