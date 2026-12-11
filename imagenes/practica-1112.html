@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Historia de IG: clase de práctica gratis hoy 11/12/2026, 2PM New York (Matías: «I'll do a free class at 2PM New York time»;
+     «quiero una historia para instagram tambien»). Hueco libre (y≈1180–1380) para el sticker de link a la sala que pone él al publicar.
+     Todo el texto entre y=300 y 1600 (IG tapa arriba y abajo). Estilo de club-historia-1.html.
+     gh workflow run historia -R matiasosuna/hermes-media -f archivo=imagenes/practica-1112.html -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#12142E;--dorado:#F2B84B;--crema:#F6EBD2}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 34%,#2a2d5e 0%,var(--noche) 58%,#08091a 100%);color:var(--crema);font-family:'EB Garamond',serif;overflow:hidden;position:relative}
+.estrellas{position:absolute;inset:0}
+.estrellas i{position:absolute;border-radius:50%;background:#fff}
+.k{position:absolute;top:330px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:10px;color:var(--dorado);font-size:32px;opacity:.9}
+.hoy{position:absolute;top:420px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;letter-spacing:14px;font-size:44px;color:var(--crema)}
+h1{position:absolute;top:500px;width:100%;text-align:center;font-family:Cinzel;font-weight:700;font-size:150px;line-height:1;letter-spacing:4px;color:var(--dorado);text-shadow:0 0 60px rgba(242,184,75,.5)}
+.sub{position:absolute;top:850px;width:100%;text-align:center;font-style:italic;font-size:60px;opacity:.94}
+.pill{position:absolute;top:980px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:20px 46px;border:2.5px solid var(--dorado);border-radius:999px;font-family:Cinzel;font-weight:700;font-size:40px;letter-spacing:3px;color:var(--dorado)}
+.zona{position:absolute;top:1068px;width:100%;text-align:center;font-size:36px;opacity:.85}
+.pie{position:absolute;top:1440px;width:100%;text-align:center;font-style:italic;font-size:54px;line-height:1.2}
+.pie b{font-family:Cinzel;font-style:normal;font-weight:700;color:var(--dorado);letter-spacing:2px}
+</style></head><body>
+<div class="estrellas" id="e"></div>
+<div class="k">☿ HERMES TAROT 444</div>
+<div class="hoy">TODAY</div>
+<h1>FREE<br>CLASS</h1>
+<p class="sub">Who's ready for some practice? 🔮</p>
+<div class="pill">2PM NEW YORK</div>
+<p class="zona">4PM Buenos Aires · 7PM London</p>
+<p class="pie">Real cases, live with <b>Hermes</b></p>
+<script>let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;const e=document.getElementById('e');for(let i=0;i<140;i++){const d=document.createElement('i');d.style.left=r()*1080+'px';d.style.top=r()*1920+'px';const z=1+r()*3;d.style.width=d.style.height=z+'px';d.style.opacity=.2+r()*.6;e.appendChild(d)}</script>
+</body></html>
