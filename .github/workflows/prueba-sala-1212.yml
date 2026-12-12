@@ -1,0 +1,128 @@
+# Prueba de la sala antes del live del 12/12/2026 (Matías: «probala vos con github»). Todo en una COPIA en la máquina de GitHub:
+# la web de tarot-web main armada con build.sh, la API real con D1 en memoria, el Realtime de PREVIEW y un R2 de mentira.
+# No toca producción: ni la D1 hermes-journal, ni R2/Telegram/biblioteca, ni la sala real del evento; no manda correos.
+# Dos trabajos a la vez:
+#  - evento: la sala de un evento pago (bloqueada, compradora admitida y otra cuenta que no), cámara y mic falsos de Chrome,
+#    la grabación de ~1 min con «Record» (iniciar → partes → terminar) y «Join the room» 10 min antes en /events/.
+#  - funcional: la prueba del 29/11 (funcional.mjs, clase gratis) otra vez, sobre el main de hoy.
+# Repo público: los artefactos solo tienen cuentas de prueba e imágenes de la cámara falsa; el código de tarot-web se baja con
+# PRIVADO_TOKEN y no se sube a ningún lado.
+name: prueba-sala-1212
+on:
+  push:
+    branches: [prueba-sala-1212]
+    paths: ['prueba-sala/**', '.github/workflows/prueba-sala-1212.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prueba-sala-1212
+  cancel-in-progress: true
+jobs:
+  evento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REALTIME_CLUB_APP_SECRET: ${{ secrets.REALTIME_CLUB_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: matiasosuna/tarot-web
+          ref: main
+          path: web
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias
+        working-directory: prueba-sala
+        run: |
+          npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core@23.11.1 ws@8.18.0 >/dev/null && google-chrome --version
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - name: Armar la web como en producción (build.sh)
+        run: |
+          echo "tarot-web main: $(git -C web log -1 --format='%h %ci %s')"
+          (cd web && ./build.sh) > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          ls web/sitio/room web/sitio/events
+      - name: Copia con el evento
+        run: |
+          mkdir -p resultados-evento/capturas
+          GRAB_OUT="$GITHUB_WORKSPACE/resultados-evento/grabacion.webm" EMPIEZA_MIN=13 \
+            node prueba-sala/server-evento.mjs "$GITHUB_WORKSPACE/web" 8798 > servidor.log 2>&1 &
+          for i in $(seq 1 40); do curl -s -o /dev/null http://127.0.0.1:8798/control/hora && break; sleep 1; done
+          cat servidor.log; curl -s http://127.0.0.1:8798/debug/estado | head -c 800; echo
+      - name: Hermes, Clara (celu) y Nora en la sala del evento
+        run: OUT="$GITHUB_WORKSPACE/resultados-evento" node prueba-sala/evento.mjs
+      - name: La grabación (ffprobe)
+        if: always()
+        run: |
+          cd resultados-evento
+          if [ -s grabacion.webm ]; then
+            {
+              echo; echo "### El archivo grabado (armado por el R2 de prueba)"; echo; echo '```'
+              ls -la grabacion.webm
+              ffprobe -v error -show_entries stream=index,codec_type,codec_name,width,height,sample_rate,channels -of compact grabacion.webm
+              echo "duración: $(ffmpeg -i grabacion.webm -f null - 2>&1 | grep -o 'time=[0-9:.]*' | tail -1)"
+              ffmpeg -i grabacion.webm -vn -af volumedetect -f null - 2>&1 | grep -E 'mean_volume|max_volume'
+              echo '```'
+            } | tee -a resumen.md
+            ffmpeg -loglevel error -ss 30 -i grabacion.webm -frames:v 1 capturas/99-grabacion-cuadro-30s.png || true
+            ffmpeg -loglevel error -ss 5 -i grabacion.webm -frames:v 1 capturas/98-grabacion-cuadro-5s.png || true
+            rm grabacion.webm
+          else echo "no hay grabacion.webm" | tee -a resumen.md; fi
+      - name: Resumen
+        if: always()
+        run: |
+          cat resultados-evento/resumen.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "sin resumen" >> "$GITHUB_STEP_SUMMARY"
+          tail -40 servidor.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-evento
+          path: resultados-evento
+          retention-days: 7
+
+  funcional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REALTIME_CLUB_APP_SECRET: ${{ secrets.REALTIME_CLUB_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: matiasosuna/tarot-web
+          ref: main
+          path: web
+          token: ${{ secrets.PRIVADO_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Dependencias
+        working-directory: prueba-sala
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core@23.11.1 ws@8.18.0 >/dev/null && google-chrome --version
+      - name: Armar la web como en producción (build.sh)
+        run: |
+          echo "tarot-web main: $(git -C web log -1 --format='%h %ci %s')"
+          if (cd web && ./build.sh) > build.log 2>&1; then echo "SITIO=1" >> "$GITHUB_ENV"; echo "build ok"
+          else tail -40 build.log; echo "::warning::build.sh falló: la prueba sirve las fuentes"; fi
+      - name: Sala de prueba (clase gratis, como el 29/11)
+        run: |
+          SALA=free-class GRATIS=2 NOMBRES=Ana,Luz PUBLICA=1 CLASE="2026-12-13 9 America/New_York" \
+            node prueba-sala/server.mjs "$GITHUB_WORKSPACE/web" 8798 1 > servidor.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8798/control/hora && break; sleep 1; done
+          head -3 servidor.log
+      - name: Clase de prueba (funcional.mjs del 29/11)
+        run: OUT="$GITHUB_WORKSPACE/resultados-funcional" node prueba-sala/funcional.mjs
+      - name: Resumen
+        if: always()
+        run: |
+          cat resultados-funcional/resumen.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "sin resumen" >> "$GITHUB_STEP_SUMMARY"
+          tail -30 servidor.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-funcional
+          path: resultados-funcional
+          retention-days: 7
