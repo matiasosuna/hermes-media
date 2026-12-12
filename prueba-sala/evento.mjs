@@ -96,8 +96,8 @@ async function principal() {
   log(`evento ${ev.id}: «${ev.titulo}» empieza ${new Date(ev.inicio).toISOString()} (en ${((ev.inicio - Date.now()) / 60e3).toFixed(1)} min)`);
 
   // 1. Clara (celu) en /events/ 13 min antes: tiene su lugar pero todavía no ve «Join the room»
-  const clara = await abrir('Clara (celu, compró)', 'c1', '/events/', { celu: true });
-  await clara.page.waitForFunction(() => /Test workshop/.test(document.body.innerText), { timeout: 30e3 }).catch(() => {});
+  const clara = await abrir('Clara (celu, compró)', 'c1', '/events/?e=' + ev.id, { celu: true });
+  await clara.page.waitForFunction(() => /You have a seat/.test(document.body.innerText), { timeout: 30e3 }).catch(() => {});
   await dormir(1500);
   const antes = await clara.page.evaluate(() => ({ txt: document.body.innerText, join: [...document.querySelectorAll('a')].some((a) => /Join the room/i.test(a.textContent)) }));
   const lin = (antes.txt.match(/[^\n]*(room opens|seat)[^\n]*/gi) || []).join(' / ').slice(0, 200);
