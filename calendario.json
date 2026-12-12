@@ -3542,6 +3542,15 @@
           "id": "18108715502019397",
           "permalink": "https://www.instagram.com/reel/DgvZ7u9zZn0/",
           "fecha": "2026-12-09T20:11:05.115Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-12T03:08:21.303Z",
+          "publicado_ny": "Wed 15:11",
+          "reach": 2193,
+          "views": 3112,
+          "saved": 69,
+          "shares": 6,
+          "total_interactions": 217
         }
       },
       "youtube": {
@@ -3603,7 +3612,11 @@
       "cuando": "2026-12-11T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Ace of Pentacles is about quick money falling from the sky. It isn't.\nAce of Pentacles: a real opportunity and a solid start, planted instead of spent. ☿\nFree weekly tarot class → link in bio\n#tarot #aceofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "17917869768284218",
+          "permalink": "https://www.instagram.com/reel/Dg1TSJihWdu/",
+          "fecha": "2026-12-12T03:08:21.301Z"
+        }
       },
       "youtube": {
         "titulo": "Everything big starts small and real | Ace of Pentacles tarot ☿ #shorts",
