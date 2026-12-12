@@ -3596,7 +3596,16 @@
           "permalink": "https://www.instagram.com/reel/Dgx3qrzivky/",
           "fecha": "2026-12-10T19:09:14.578Z"
         },
-        "repost_de": "evento-2027"
+        "repost_de": "evento-2027",
+        "metricas_48h": {
+          "medido": "2026-12-12T19:22:08.125Z",
+          "publicado_ny": "Thu 14:09",
+          "reach": null,
+          "views": null,
+          "saved": null,
+          "shares": null,
+          "total_interactions": null
+        }
       },
       "youtube": {
         "omitir": true
