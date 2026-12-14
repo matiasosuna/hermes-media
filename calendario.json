@@ -3674,6 +3674,15 @@
           "id": "18058902125590743",
           "permalink": "https://www.instagram.com/reel/Dg3H1xChXMN/",
           "fecha": "2026-12-12T20:06:58.622Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-14T20:12:39.860Z",
+          "publicado_ny": "Sat 15:06",
+          "reach": 2316,
+          "views": 3361,
+          "saved": 50,
+          "shares": 19,
+          "total_interactions": 209
         }
       },
       "youtube": {
@@ -3750,7 +3759,11 @@
       "cuando": "2026-12-14T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Four of Pentacles is about keeping your money safe. It isn't.\nFour of Pentacles: security and control, and the cage they become when you hold too tight. ☿\nFree weekly tarot class → link in bio\n#tarot #fourofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18093209009281899",
+          "permalink": "https://www.instagram.com/reel/Dg8SGANBG2I/",
+          "fecha": "2026-12-14T20:12:39.858Z"
+        }
       },
       "youtube": {
         "titulo": "Four coins, and he can't move an inch | Four of Pentacles tarot ☿ #shorts",
