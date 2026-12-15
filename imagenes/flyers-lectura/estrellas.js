@@ -1,0 +1,2 @@
+// Estrellas fijas (misma semilla siempre: el render sale igual cada vez).
+(function(){let s=11;const r=()=>(s=(s*9301+49297)%233280)/233280;const e=document.getElementById('e');const W=document.body.offsetWidth,H=document.body.offsetHeight;for(let i=0;i<Math.round(H/14);i++){const d=document.createElement('i');d.style.left=r()*W+'px';d.style.top=r()*H+'px';const z=1+r()*3;d.style.width=d.style.height=z+'px';d.style.opacity=.2+r()*.6;e.appendChild(d)}})();

@@ -1,0 +1,29 @@
+# Renderiza los flyers de la lectura 1 a 1 (imagenes/flyers-lectura/*.html) con el Chrome del runner, no en la Mac.
+# Solo en la rama flyers-lectura; no publica nada. Se bajan como artefacto "flyers".
+name: flyers-lectura
+on:
+  push:
+    branches: [flyers-lectura]
+    paths: ['imagenes/flyers-lectura/**', '.github/workflows/flyers-lectura.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renderizar
+        run: |
+          mkdir -p salida
+          for f in imagenes/flyers-lectura/*.html; do
+            n=$(basename "$f" .html)
+            case "$n" in *-story) T=1080,1920;; *) T=1080,1350;; esac
+            google-chrome --headless=new --disable-gpu --hide-scrollbars --window-size="$T" \
+              --virtual-time-budget=15000 --screenshot="$PWD/salida/$n.png" "file://$PWD/$f"
+          done
+          file salida/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flyers
+          path: salida/*.png
