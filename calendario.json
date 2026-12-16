@@ -3866,6 +3866,27 @@
       }
     },
     {
+      "id": "trial-45-ten-of-cups",
+      "carta": "Ten of Cups (trial)",
+      "archivo": "45-ten-of-cups.mp4",
+      "cuando": "2026-12-16T12:00:00-05:00",
+      "v2": {
+        "original": "45-ten-of-cups"
+      },
+      "nota": "Matías 16/12: trials de los reels con más views (48 h), 2 por día (12 y 21 h NY), «Comment WEEK» en vez de la clase gratis; el resto del calendario sigue en pausa",
+      "instagram": {
+        "caption": "Most people think the Ten of Cups is about the perfect life you'll have someday. It isn't.\nTen of Cups: family, harmony, and recognizing happiness that's already here. ☿\nComment WEEK to get started\n#tarot #tenofcups #cups #learntarot #minorarcana",
+        "trial": "MANUAL",
+        "repost_de": "45-ten-of-cups"
+      },
+      "youtube": {
+        "omitir": true
+      },
+      "tiktok": {
+        "omitir": true
+      }
+    },
+    {
       "id": "69-six-of-pentacles",
       "carta": "Six of Pentacles",
       "archivo": "69-six-of-pentacles.mp4",
@@ -3899,63 +3920,6 @@
         "commit": "dd8269f",
         "69-six-of-pentacles.mp4": "82921e5f8170",
         "tiktok-69-six-of-pentacles.mp4": "f355a16f70b2"
-      }
-    },
-    {
-      "id": "70-seven-of-pentacles",
-      "carta": "Seven of Pentacles",
-      "archivo": "70-seven-of-pentacles.mp4",
-      "cuando": "2026-12-17T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\nFree weekly tarot class → link in bio\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "Is it growing, or not? | Seven of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "seven of pentacles",
-          "pentacles",
-          "patience"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-15T16:09:48Z",
-        "motor": "v6",
-        "commit": "711857b",
-        "70-seven-of-pentacles.mp4": "d3f7a1e42ff1",
-        "tiktok-70-seven-of-pentacles.mp4": "5ddea77e83f8"
-      }
-    },
-    {
-      "id": "trial-45-ten-of-cups",
-      "carta": "Ten of Cups (trial)",
-      "archivo": "45-ten-of-cups.mp4",
-      "cuando": "2026-12-16T12:00:00-05:00",
-      "v2": {
-        "original": "45-ten-of-cups"
-      },
-      "nota": "Matías 16/12: trials de los reels con más views (48 h), 2 por día (12 y 21 h NY), «Comment WEEK» en vez de la clase gratis; el resto del calendario sigue en pausa",
-      "instagram": {
-        "caption": "Most people think the Ten of Cups is about the perfect life you'll have someday. It isn't.\nTen of Cups: family, harmony, and recognizing happiness that's already here. ☿\nComment WEEK to get started\n#tarot #tenofcups #cups #learntarot #minorarcana",
-        "trial": "MANUAL",
-        "repost_de": "45-ten-of-cups"
-      },
-      "youtube": {
-        "omitir": true
-      },
-      "tiktok": {
-        "omitir": true
       }
     },
     {
@@ -4001,6 +3965,42 @@
       }
     },
     {
+      "id": "70-seven-of-pentacles",
+      "carta": "Seven of Pentacles",
+      "archivo": "70-seven-of-pentacles.mp4",
+      "cuando": "2026-12-17T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\nFree weekly tarot class → link in bio\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Is it growing, or not? | Seven of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "seven of pentacles",
+          "pentacles",
+          "patience"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-15T16:09:48Z",
+        "motor": "v6",
+        "commit": "711857b",
+        "70-seven-of-pentacles.mp4": "d3f7a1e42ff1",
+        "tiktok-70-seven-of-pentacles.mp4": "5ddea77e83f8"
+      }
+    },
+    {
       "id": "trial-44-nine-of-cups",
       "carta": "Nine of Cups (trial)",
       "archivo": "44-nine-of-cups.mp4",
@@ -4040,6 +4040,42 @@
       },
       "tiktok": {
         "omitir": true
+      }
+    },
+    {
+      "id": "71-eight-of-pentacles",
+      "carta": "Eight of Pentacles",
+      "archivo": "71-eight-of-pentacles.mp4",
+      "cuando": "2026-12-18T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\nFree weekly tarot class → link in bio\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Mastery isn't talent | Eight of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "eight of pentacles",
+          "pentacles",
+          "mastery"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-16T09:58:49Z",
+        "motor": "v6",
+        "commit": "98d430c",
+        "71-eight-of-pentacles.mp4": "e283e75a3c40",
+        "tiktok-71-eight-of-pentacles.mp4": "2edbeb776efe"
       }
     },
     {
