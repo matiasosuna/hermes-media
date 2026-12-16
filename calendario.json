@@ -1,6 +1,6 @@
 {
   "nota": "Calendario del publicador diario. 'cuando' = hora de Nueva York con su desfase. Para mover un video, cambiar 'cuando'; para sacarlo, borrar el ítem. 'publicado' (instagram, youtube, tiktok) lo completa el workflow: no tocarlo. 'pausado': true frena publicaciones y la cadena de corridas. 'pedir_status': true dispara el status (con comentarios sin responder) en la próxima corrida y se borra solo. 'responder': [{id, texto}] responde comentarios de IG en la próxima corrida.",
-  "pausado": true,
+  "pausado": false,
   "zona": "America/New_York",
   "release": "videos",
   "canal_youtube": "UC3J5gCPR3fWBIXEKcUQk9Qw",
@@ -3839,6 +3839,26 @@
         "commit": "277eb73",
         "68-five-of-pentacles.mp4": "4c2480e4ba36",
         "tiktok-68-five-of-pentacles.mp4": "d2b6a7453b7f"
+      }
+    },
+    {
+      "id": "semana-01",
+      "carta": "Your Week, Day by Day",
+      "archivo": "semana-01.mp4",
+      "cuando": "2026-12-16T02:48:30Z",
+      "v2": true,
+      "sin_espera": true,
+      "nota": "Reel «Your Week, Day by Day» (hermes-videos rama reel-weekly-1412, semana-01, voz v9). Matías 15/12: «perfecto» (caption y DM de WEEK); portada hecha por él en Gemini. Sale solo este con la pausa levantada un momento; después vuelve «pausado»: true (Matías 15/12: pausar todas las publicaciones). Solo Instagram (cierra con «comment WEEK»: bot de tarot-web).",
+      "instagram": {
+        "caption": "Wouldn't it be amazing to know what each day brings you? ✨\nYour Week, Day by Day: tarot, astrology and numerology, made from your birth chart. A card for each day, the transits on the exact days they land, and a voice note from me.\nComment WEEK to get started\n#tarot #astrology #numerology #tarotreading #birthchart",
+        "portada": "portada-semana-01.jpg",
+        "publicado": null
+      },
+      "youtube": {
+        "omitir": true
+      },
+      "tiktok": {
+        "omitir": true
       }
     },
     {
