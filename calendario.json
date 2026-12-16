@@ -3852,7 +3852,11 @@
       "instagram": {
         "caption": "Wouldn't it be amazing to know what each day brings you? ✨\nYour Week, Day by Day: tarot, astrology and numerology, made from your birth chart. A card for each day, the transits on the exact days they land, and a voice note from me.\nComment WEEK to get started\n#tarot #astrology #numerology #tarotreading #birthchart",
         "portada": "portada-semana-01.jpg",
-        "publicado": null
+        "publicado": {
+          "id": "18115450283229916",
+          "permalink": "https://www.instagram.com/reel/Dg_kktbzjJq/",
+          "fecha": "2026-12-16T02:51:41.371Z"
+        }
       },
       "youtube": {
         "omitir": true
