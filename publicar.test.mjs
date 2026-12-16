@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pideHistoria, siguiente, pideMetricas, horaNY, buscarDuplicadoIG, desdeRepost, parametrosContenedor } from './publicar.mjs';
+import { pideHistoria, siguiente, seguirCadena, pideMetricas, horaNY, buscarDuplicadoIG, desdeRepost, parametrosContenedor } from './publicar.mjs';
 
 const h = (fecha, extra = {}) => ({ instagram: { publicado: fecha && { fecha }, ...extra } });
 const ahora = Date.parse('2026-10-24T14:00:00Z');
@@ -105,4 +105,21 @@ test('masUnDia: horario de verano de NY y fin de año', () => {
   assert.equal(masUnDia('2027-03-13T15:00:00-05:00'), '2027-03-14T15:00:00-04:00');
   assert.equal(masUnDia('2026-10-31T15:00:00-04:00'), '2026-11-01T15:00:00-05:00');
   assert.equal(masUnDia('2026-12-31T15:00:00-05:00'), '2027-01-01T15:00:00-05:00');
+});
+
+// Pausa salvo trials (Matías, 16/12/2026)
+test('pausado + trials_activos: sale el trial, no el reel principal', () => {
+  const cal = { pausado: true, trials_activos: true, separacion_minima_horas: 9, items: [
+    { id: 'r', cuando: '2026-12-16T15:00:00-05:00', v2: {}, instagram: {} },
+    { id: 't', cuando: '2026-12-16T21:00:00-05:00', v2: {}, instagram: { trial: 'MANUAL' } }] };
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-16T20:30:00Z')).item, null);
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-17T02:05:00Z')).item?.id, 't');
+  assert.equal(seguirCadena(cal), true);
+  cal.items[1].instagram.publicado = { fecha: '2026-12-17T02:06:00Z' };
+  assert.equal(seguirCadena(cal), false);
+});
+test('pausado sin trials_activos: no sale nada', () => {
+  const cal = { pausado: true, items: [{ id: 't', cuando: '2026-12-16T21:00:00-05:00', v2: {}, instagram: { trial: 'MANUAL' } }] };
+  assert.equal(siguiente(cal, 'instagram', Date.parse('2026-12-17T02:05:00Z')).item, null);
+  assert.equal(seguirCadena(cal), false);
 });

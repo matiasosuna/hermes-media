@@ -42,7 +42,8 @@ export function siguiente(cal, plataforma, ahora = Date.now()) {
   // los trials (solo los ven los que no siguen, Matías 25/11/2026) no corren la hora del reel principal
   const fechas = cal.items.filter((i) => !i[plataforma]?.trial).map((i) => i[plataforma]?.publicado?.fecha).filter(Boolean).map((f) => Date.parse(f));
   const ultimo = fechas.length ? Math.max(...fechas) : 0;
-  const item = cal.items.filter((i) => pendiente(i, plataforma)).sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando))[0];
+  // "pausado": true + "trials_activos": true = todo en pausa menos los trials (Matías, 16/12/2026: «subí lo de trials 2 por día»)
+  const item = cal.items.filter((i) => pendiente(i, plataforma) && (!cal.pausado || (cal.trials_activos && i[plataforma]?.trial))).sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando))[0];
   if (!item) return { item: null, motivo: 'no queda nada pendiente' };
   if (Date.parse(item.cuando) > ahora) return { item: null, proximo: item, motivo: `el próximo es ${item.id} (${item.cuando})` };
   // con "requiere_v2": nada sale sin el video rehecho con el inicio nuevo (lo marca modal_render.py::preparar)
@@ -106,7 +107,8 @@ export const mensajeCola = (movidas) => {
 };
 
 /** La cadena de corridas sigue mientras quede algo por publicar y el calendario no diga "pausado": true. */
-export const seguirCadena = (cal) => !cal.pausado && cal.items.some(falta);
+export const seguirCadena = (cal) => cal.items.some((i) => PLATAFORMAS.some((p) => pendiente(i, p)
+  && (!cal.pausado || (cal.trials_activos && i[p]?.trial))));
 
 // «desde» (republicar un reel como trial, Matías 24/11/2026): la primera línea es la del original, así que solo cuentan los
 // posts de después de desde (si no, toma el original como «ya publicado»).
@@ -404,8 +406,9 @@ function esperarLaQueFalta(cal, guardar) {
 
 async function publicar() {
   const { cal, guardar } = cargar();
-  if (cal.pausado) return log('calendario en pausa ("pausado": true): no se publica nada');
-  esperarLaQueFalta(cal, guardar);
+  if (cal.pausado && !cal.trials_activos) return log('calendario en pausa ("pausado": true): no se publica nada');
+  if (cal.pausado) log('calendario en pausa, salvo los trials ("trials_activos": true)');
+  else esperarLaQueFalta(cal, guardar);
   let fallas = 0;
   for (const p of PLATAFORMAS) {
     const { item, motivo } = siguiente(cal, p);
