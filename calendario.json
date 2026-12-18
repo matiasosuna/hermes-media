@@ -3909,6 +3909,15 @@
           "id": "18090310061713644",
           "permalink": "https://www.instagram.com/reel/DhBFzfLpnJS/",
           "fecha": "2026-12-16T17:01:55.408Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-18T17:02:58.496Z",
+          "publicado_ny": "Wed 12:01",
+          "reach": 121,
+          "views": 137,
+          "saved": 2,
+          "shares": 0,
+          "total_interactions": 5
         }
       },
       "youtube": {
@@ -4080,7 +4089,12 @@
       "instagram": {
         "caption": "Most people think the Ten of Swords is about the end of everything. It isn't.\nTen of Swords: rock bottom and painful endings, and the dawn that always follows. ☿\nComment WEEK to get started\n#tarot #tenofswords #swords #learntarot #minorarcana",
         "trial": "MANUAL",
-        "repost_de": "59-ten-of-swords"
+        "repost_de": "59-ten-of-swords",
+        "publicado": {
+          "id": "17972340837211522",
+          "permalink": "https://www.instagram.com/reel/DhGPjOiNPxU/",
+          "fecha": "2026-12-18T17:02:58.494Z"
+        }
       },
       "youtube": {
         "omitir": true
