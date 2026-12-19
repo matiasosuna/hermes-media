@@ -3980,6 +3980,15 @@
           "id": "18144149095668182",
           "permalink": "https://www.instagram.com/reel/DhCDlgsADaL/",
           "fecha": "2026-12-17T02:01:17.904Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-19T02:08:42.335Z",
+          "publicado_ny": "Wed 21:01",
+          "reach": 1124,
+          "views": 1290,
+          "saved": 31,
+          "shares": 10,
+          "total_interactions": 76
         }
       },
       "youtube": {
@@ -4151,7 +4160,12 @@
       "instagram": {
         "caption": "Most people think the Ace of Cups is about waiting for love to find you. It isn't.\nAce of Cups: new love and a full heart, and love that starts inside you. ☿\nComment WEEK to get started\n#tarot #aceofcups #cups #learntarot #minorarcana",
         "trial": "MANUAL",
-        "repost_de": "36-ace-of-cups"
+        "repost_de": "36-ace-of-cups",
+        "publicado": {
+          "id": "17918375109285035",
+          "permalink": "https://www.instagram.com/reel/DhHOAK9so0R/",
+          "fecha": "2026-12-19T02:08:42.333Z"
+        }
       },
       "youtube": {
         "omitir": true
