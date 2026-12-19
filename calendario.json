@@ -4329,6 +4329,42 @@
       "tiktok": {
         "omitir": true
       }
+    },
+    {
+      "id": "74-page-of-pentacles",
+      "carta": "Page of Pentacles",
+      "archivo": "74-page-of-pentacles.mp4",
+      "cuando": "2026-12-21T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\nFree weekly tarot class → link in bio\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "He's not dreaming about the coin. He's studying it | Page of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "page of pentacles",
+          "pentacles",
+          "learning"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-19T15:35:27Z",
+        "motor": "v6",
+        "commit": "4ab94d1",
+        "74-page-of-pentacles.mp4": "d940e12d9cd9",
+        "tiktok-74-page-of-pentacles.mp4": "2a1164e9fb98"
+      }
     }
   ],
   "requiere_v2": true,
