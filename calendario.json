@@ -4393,6 +4393,42 @@
         "74-page-of-pentacles.mp4": "d940e12d9cd9",
         "tiktok-74-page-of-pentacles.mp4": "2a1164e9fb98"
       }
+    },
+    {
+      "id": "75-knight-of-pentacles",
+      "carta": "Knight of Pentacles",
+      "archivo": "75-knight-of-pentacles.mp4",
+      "cuando": "2026-12-22T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Knight of Pentacles is about being boring. It isn't.\nKnight of Pentacles: hard work and reliability, steady effort that finishes. ☿\nFree weekly tarot class → link in bio\n#tarot #knightofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "The slowest knight always finishes | Knight of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Knight of Pentacles is about being boring. It isn't.\nKnight of Pentacles: hard work and reliability, steady effort that finishes. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #knightofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "knight of pentacles",
+          "pentacles",
+          "hard work"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-20T15:47:26Z",
+        "motor": "v6",
+        "commit": "997bc79",
+        "75-knight-of-pentacles.mp4": "e2b4651be7bf",
+        "tiktok-75-knight-of-pentacles.mp4": "58dbae43ee74"
+      }
     }
   ],
   "requiere_v2": true,
