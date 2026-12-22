@@ -4441,6 +4441,29 @@
       }
     },
     {
+      "id": "hp-zoom",
+      "carta": "The High Priestess (zoom 3D)",
+      "archivo": "hp-zoom.mp4",
+      "cuando": "2026-12-22T14:40:53-05:00",
+      "v2": true,
+      "nota": "Reel de la High Priestess en 3D (v7). Matías 22/12: «Subilo», con este texto. Salió solo este, sin levantar la pausa.",
+      "instagram": {
+        "caption": "Do you keep asking everyone, when you already know the answer?\n\nThat's what the High Priestess is about.\n\nFollow me and comment CARD, and I'll send you your card of the day.\n\n#tarot #highpriestess #tarotreader #tarotcards",
+        "portada": "portada-hp-zoom.jpg",
+        "publicado": {
+          "id": "18110538020633496",
+          "permalink": "https://www.instagram.com/reel/DhQ007shGz2/",
+          "fecha": "2026-12-22T19:40:53.000Z"
+        }
+      },
+      "youtube": {
+        "omitir": true
+      },
+      "tiktok": {
+        "omitir": true
+      }
+    },
+    {
       "id": "75-knight-of-pentacles",
       "carta": "Knight of Pentacles",
       "archivo": "75-knight-of-pentacles.mp4",
