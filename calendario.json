@@ -4511,6 +4511,42 @@
         "76-queen-of-pentacles.mp4": "1a0aa8bb6447",
         "tiktok-76-queen-of-pentacles.mp4": "70f3dcd61228"
       }
+    },
+    {
+      "id": "77-king-of-pentacles",
+      "carta": "King of Pentacles",
+      "archivo": "77-king-of-pentacles.mp4",
+      "cuando": "2026-12-24T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the King of Pentacles is about greed and power. It isn't.\nKing of Pentacles: success and generous leadership, abundance that builds and shares. ☿\nFree weekly tarot class → link in bio\n#tarot #kingofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "A king who built everything and kept his heart | King of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the King of Pentacles is about greed and power. It isn't.\nKing of Pentacles: success and generous leadership, abundance that builds and shares. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #kingofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "king of pentacles",
+          "pentacles",
+          "abundance"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-22T17:40:56Z",
+        "motor": "v6",
+        "commit": "5486a79",
+        "77-king-of-pentacles.mp4": "823856f8d5f0",
+        "tiktok-77-king-of-pentacles.mp4": "0b3537d3b017"
+      }
     }
   ],
   "requiere_v2": true,
