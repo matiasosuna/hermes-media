@@ -1,6 +1,6 @@
 {
   "nota": "Calendario del publicador diario. 'cuando' = hora de Nueva York con su desfase. Para mover un video, cambiar 'cuando'; para sacarlo, borrar el ítem. 'publicado' (instagram, youtube, tiktok) lo completa el workflow: no tocarlo. 'pausado': true frena publicaciones y la cadena de corridas. 'pedir_status': true dispara el status (con comentarios sin responder) en la próxima corrida y se borra solo. 'responder': [{id, texto}] responde comentarios de IG en la próxima corrida.",
-  "pausado": true,
+  "pausado": false,
   "zona": "America/New_York",
   "release": "videos",
   "canal_youtube": "UC3J5gCPR3fWBIXEKcUQk9Qw",
@@ -3928,42 +3928,6 @@
       }
     },
     {
-      "id": "69-six-of-pentacles",
-      "carta": "Six of Pentacles",
-      "archivo": "69-six-of-pentacles.mp4",
-      "cuando": "2026-12-16T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Six of Pentacles is about charity that makes you look good. It isn't.\nSix of Pentacles: generosity and fair exchange, giving with fairness instead of power. ☿\nFree weekly tarot class → link in bio\n#tarot #sixofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "Giving is easy. Giving fairly is not | Six of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Six of Pentacles is about charity that makes you look good. It isn't.\nSix of Pentacles: generosity and fair exchange, giving with fairness instead of power. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sixofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "six of pentacles",
-          "pentacles",
-          "generosity"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-14T10:07:07Z",
-        "motor": "v6",
-        "commit": "dd8269f",
-        "69-six-of-pentacles.mp4": "82921e5f8170",
-        "tiktok-69-six-of-pentacles.mp4": "f355a16f70b2"
-      }
-    },
-    {
       "id": "trial-43-eight-of-cups",
       "carta": "Eight of Cups (trial)",
       "archivo": "43-eight-of-cups.mp4",
@@ -4031,42 +3995,6 @@
       },
       "tiktok": {
         "omitir": true
-      }
-    },
-    {
-      "id": "70-seven-of-pentacles",
-      "carta": "Seven of Pentacles",
-      "archivo": "70-seven-of-pentacles.mp4",
-      "cuando": "2026-12-17T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\nFree weekly tarot class → link in bio\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "Is it growing, or not? | Seven of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "seven of pentacles",
-          "pentacles",
-          "patience"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-15T16:09:48Z",
-        "motor": "v6",
-        "commit": "711857b",
-        "70-seven-of-pentacles.mp4": "d3f7a1e42ff1",
-        "tiktok-70-seven-of-pentacles.mp4": "5ddea77e83f8"
       }
     },
     {
@@ -4140,42 +4068,6 @@
       }
     },
     {
-      "id": "71-eight-of-pentacles",
-      "carta": "Eight of Pentacles",
-      "archivo": "71-eight-of-pentacles.mp4",
-      "cuando": "2026-12-18T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\nFree weekly tarot class → link in bio\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "Mastery isn't talent | Eight of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "eight of pentacles",
-          "pentacles",
-          "mastery"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-16T09:58:49Z",
-        "motor": "v6",
-        "commit": "98d430c",
-        "71-eight-of-pentacles.mp4": "e283e75a3c40",
-        "tiktok-71-eight-of-pentacles.mp4": "2edbeb776efe"
-      }
-    },
-    {
       "id": "trial-36-ace-of-cups",
       "carta": "Ace of Cups (trial)",
       "archivo": "36-ace-of-cups.mp4",
@@ -4243,42 +4135,6 @@
       },
       "tiktok": {
         "omitir": true
-      }
-    },
-    {
-      "id": "72-nine-of-pentacles",
-      "carta": "Nine of Pentacles",
-      "archivo": "72-nine-of-pentacles.mp4",
-      "cuando": "2026-12-19T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Nine of Pentacles is about getting lucky. It isn't.\nNine of Pentacles: independence and self-made abundance, enjoyed. ☿\nFree weekly tarot class → link in bio\n#tarot #nineofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "Nobody gave her this garden. She grew it | Nine of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Nine of Pentacles is about getting lucky. It isn't.\nNine of Pentacles: independence and self-made abundance, enjoyed. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #nineofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "nine of pentacles",
-          "pentacles",
-          "independence"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-17T16:41:46Z",
-        "motor": "v6",
-        "commit": "b5a3a7f",
-        "72-nine-of-pentacles.mp4": "104adf3a9a17",
-        "tiktok-72-nine-of-pentacles.mp4": "895291b158c8"
       }
     },
     {
@@ -4352,42 +4208,6 @@
       }
     },
     {
-      "id": "73-ten-of-pentacles",
-      "carta": "Ten of Pentacles",
-      "archivo": "73-ten-of-pentacles.mp4",
-      "cuando": "2026-12-20T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Ten of Pentacles is about being rich. It isn't.\nTen of Pentacles: legacy and family, wealth that lasts beyond money. ☿\nFree weekly tarot class → link in bio\n#tarot #tenofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "The richest thing a family leaves isn't money | Ten of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Ten of Pentacles is about being rich. It isn't.\nTen of Pentacles: legacy and family, wealth that lasts beyond money. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #tenofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "ten of pentacles",
-          "pentacles",
-          "legacy"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-18T16:19:46Z",
-        "motor": "v6",
-        "commit": "118da75",
-        "73-ten-of-pentacles.mp4": "3c515cd714ab",
-        "tiktok-73-ten-of-pentacles.mp4": "2e2fe771816d"
-      }
-    },
-    {
       "id": "trial-37-two-of-cups",
       "carta": "Two of Cups (trial)",
       "archivo": "37-two-of-cups.mp4",
@@ -4423,42 +4243,6 @@
       }
     },
     {
-      "id": "74-page-of-pentacles",
-      "carta": "Page of Pentacles",
-      "archivo": "74-page-of-pentacles.mp4",
-      "cuando": "2026-12-21T15:00:00-05:00",
-      "instagram": {
-        "caption": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\nFree weekly tarot class → link in bio\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
-      },
-      "youtube": {
-        "titulo": "He's not dreaming about the coin. He's studying it | Page of Pentacles tarot ☿ #shorts",
-        "descripcion": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
-        "etiquetas": [
-          "tarot",
-          "learn tarot",
-          "tarot for beginners",
-          "rider waite",
-          "minor arcana",
-          "tarot story",
-          "page of pentacles",
-          "pentacles",
-          "learning"
-        ],
-        "publicado": null
-      },
-      "tiktok": {
-        "publicado": null
-      },
-      "v2": {
-        "fecha": "2026-12-19T15:35:27Z",
-        "motor": "v6",
-        "commit": "4ab94d1",
-        "74-page-of-pentacles.mp4": "d940e12d9cd9",
-        "tiktok-74-page-of-pentacles.mp4": "2a1164e9fb98"
-      }
-    },
-    {
       "id": "hp-zoom",
       "carta": "The High Priestess (zoom 3D)",
       "archivo": "hp-zoom.mp4",
@@ -4491,10 +4275,226 @@
       }
     },
     {
+      "id": "69-six-of-pentacles",
+      "carta": "Six of Pentacles",
+      "archivo": "69-six-of-pentacles.mp4",
+      "cuando": "2026-12-25T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Six of Pentacles is about charity that makes you look good. It isn't.\nSix of Pentacles: generosity and fair exchange, giving with fairness instead of power. ☿\nFree weekly tarot class → link in bio\n#tarot #sixofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Giving is easy. Giving fairly is not | Six of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Six of Pentacles is about charity that makes you look good. It isn't.\nSix of Pentacles: generosity and fair exchange, giving with fairness instead of power. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sixofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "six of pentacles",
+          "pentacles",
+          "generosity"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-14T10:07:07Z",
+        "motor": "v6",
+        "commit": "dd8269f",
+        "69-six-of-pentacles.mp4": "82921e5f8170",
+        "tiktok-69-six-of-pentacles.mp4": "f355a16f70b2"
+      }
+    },
+    {
+      "id": "70-seven-of-pentacles",
+      "carta": "Seven of Pentacles",
+      "archivo": "70-seven-of-pentacles.mp4",
+      "cuando": "2026-12-26T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\nFree weekly tarot class → link in bio\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Is it growing, or not? | Seven of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Seven of Pentacles is about giving up when nothing grows. It isn't.\nSeven of Pentacles: patience and long-term investment, assessing and continuing. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #sevenofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "seven of pentacles",
+          "pentacles",
+          "patience"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-15T16:09:48Z",
+        "motor": "v6",
+        "commit": "711857b",
+        "70-seven-of-pentacles.mp4": "d3f7a1e42ff1",
+        "tiktok-70-seven-of-pentacles.mp4": "5ddea77e83f8"
+      }
+    },
+    {
+      "id": "71-eight-of-pentacles",
+      "carta": "Eight of Pentacles",
+      "archivo": "71-eight-of-pentacles.mp4",
+      "cuando": "2026-12-27T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\nFree weekly tarot class → link in bio\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Mastery isn't talent | Eight of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "eight of pentacles",
+          "pentacles",
+          "mastery"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-16T09:58:49Z",
+        "motor": "v6",
+        "commit": "98d430c",
+        "71-eight-of-pentacles.mp4": "e283e75a3c40",
+        "tiktok-71-eight-of-pentacles.mp4": "2edbeb776efe"
+      }
+    },
+    {
+      "id": "72-nine-of-pentacles",
+      "carta": "Nine of Pentacles",
+      "archivo": "72-nine-of-pentacles.mp4",
+      "cuando": "2026-12-28T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Nine of Pentacles is about getting lucky. It isn't.\nNine of Pentacles: independence and self-made abundance, enjoyed. ☿\nFree weekly tarot class → link in bio\n#tarot #nineofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "Nobody gave her this garden. She grew it | Nine of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Nine of Pentacles is about getting lucky. It isn't.\nNine of Pentacles: independence and self-made abundance, enjoyed. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #nineofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "nine of pentacles",
+          "pentacles",
+          "independence"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-17T16:41:46Z",
+        "motor": "v6",
+        "commit": "b5a3a7f",
+        "72-nine-of-pentacles.mp4": "104adf3a9a17",
+        "tiktok-72-nine-of-pentacles.mp4": "895291b158c8"
+      }
+    },
+    {
+      "id": "73-ten-of-pentacles",
+      "carta": "Ten of Pentacles",
+      "archivo": "73-ten-of-pentacles.mp4",
+      "cuando": "2026-12-29T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Ten of Pentacles is about being rich. It isn't.\nTen of Pentacles: legacy and family, wealth that lasts beyond money. ☿\nFree weekly tarot class → link in bio\n#tarot #tenofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "The richest thing a family leaves isn't money | Ten of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Ten of Pentacles is about being rich. It isn't.\nTen of Pentacles: legacy and family, wealth that lasts beyond money. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #tenofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "ten of pentacles",
+          "pentacles",
+          "legacy"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-18T16:19:46Z",
+        "motor": "v6",
+        "commit": "118da75",
+        "73-ten-of-pentacles.mp4": "3c515cd714ab",
+        "tiktok-73-ten-of-pentacles.mp4": "2e2fe771816d"
+      }
+    },
+    {
+      "id": "74-page-of-pentacles",
+      "carta": "Page of Pentacles",
+      "archivo": "74-page-of-pentacles.mp4",
+      "cuando": "2026-12-30T15:00:00-05:00",
+      "instagram": {
+        "caption": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\nFree weekly tarot class → link in bio\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
+        "publicado": null
+      },
+      "youtube": {
+        "titulo": "He's not dreaming about the coin. He's studying it | Page of Pentacles tarot ☿ #shorts",
+        "descripcion": "Most people think the Page of Pentacles is about daydreaming about money. It isn't.\nPage of Pentacles: learning and a practical start, the student mind that turns dreams into skills. ☿\n\nFree weekly tarot class → https://hermestarot444.pages.dev/?utm_source=youtube\n\n#tarot #pageofpentacles #pentacles #learntarot #minorarcana",
+        "etiquetas": [
+          "tarot",
+          "learn tarot",
+          "tarot for beginners",
+          "rider waite",
+          "minor arcana",
+          "tarot story",
+          "page of pentacles",
+          "pentacles",
+          "learning"
+        ],
+        "publicado": null
+      },
+      "tiktok": {
+        "publicado": null
+      },
+      "v2": {
+        "fecha": "2026-12-19T15:35:27Z",
+        "motor": "v6",
+        "commit": "4ab94d1",
+        "74-page-of-pentacles.mp4": "d940e12d9cd9",
+        "tiktok-74-page-of-pentacles.mp4": "2a1164e9fb98"
+      }
+    },
+    {
       "id": "75-knight-of-pentacles",
       "carta": "Knight of Pentacles",
       "archivo": "75-knight-of-pentacles.mp4",
-      "cuando": "2026-12-22T15:00:00-05:00",
+      "cuando": "2026-12-31T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Knight of Pentacles is about being boring. It isn't.\nKnight of Pentacles: hard work and reliability, steady effort that finishes. ☿\nFree weekly tarot class → link in bio\n#tarot #knightofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
@@ -4530,7 +4530,7 @@
       "id": "76-queen-of-pentacles",
       "carta": "Queen of Pentacles",
       "archivo": "76-queen-of-pentacles.mp4",
-      "cuando": "2026-12-23T15:00:00-05:00",
+      "cuando": "2027-01-01T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Queen of Pentacles is about looking rich and perfect. It isn't.\nQueen of Pentacles: nurturing and practical abundance, quiet care that keeps everyone going. ☿\nFree weekly tarot class → link in bio\n#tarot #queenofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
@@ -4566,7 +4566,7 @@
       "id": "77-king-of-pentacles",
       "carta": "King of Pentacles",
       "archivo": "77-king-of-pentacles.mp4",
-      "cuando": "2026-12-24T15:00:00-05:00",
+      "cuando": "2027-01-02T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the King of Pentacles is about greed and power. It isn't.\nKing of Pentacles: success and generous leadership, abundance that builds and shares. ☿\nFree weekly tarot class → link in bio\n#tarot #kingofpentacles #pentacles #learntarot #minorarcana",
         "publicado": null
