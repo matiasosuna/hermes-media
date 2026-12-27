@@ -4342,6 +4342,26 @@
       }
     },
     {
+      "id": "guidebook-2027",
+      "carta": "Your 2027 Guidebook",
+      "archivo": "guidebook-2027.mp4",
+      "cuando": "2026-12-27T20:00:00-05:00",
+      "v2": true,
+      "sin_espera": true,
+      "nota": "Reel del 2027 Guidebook (el video de la story del 22/12, con el final «Follow me & comment 2027»). Matías 27/12: «Solo el reel», con este texto, a las 22 h de Argentina.",
+      "instagram": {
+        "caption": "Twelve cards. Twelve months. One book, made for your 2027 ✨\nI draw a card for each month, tell you what it brings and what to say yes to, and leave you a page to make it yours.\nFollow me and comment 2027, and I'll send you the link ☿\n#tarot #2027 #tarotreading #yearahead #newyear",
+        "portada": "portada-guidebook-2027.jpg",
+        "publicado": null
+      },
+      "youtube": {
+        "omitir": true
+      },
+      "tiktok": {
+        "omitir": true
+      }
+    },
+    {
       "id": "71-eight-of-pentacles",
       "carta": "Eight of Pentacles",
       "archivo": "71-eight-of-pentacles.mp4",
