@@ -3817,7 +3817,11 @@
       "cuando": "2026-12-27T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Five of Pentacles is about being poor and alone. It isn't.\nFive of Pentacles: hard times, and the help we're too proud to ask for. ☿\nFree weekly tarot class → link in bio\n#tarot #fiveofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18107007290384284",
+          "permalink": "https://www.instagram.com/reel/DhdwSnFoypW/",
+          "fecha": "2026-12-27T20:11:25.077Z"
+        }
       },
       "youtube": {
         "titulo": "A warm window they keep walking past | Five of Pentacles tarot ☿ #shorts",
@@ -4272,6 +4276,15 @@
           "id": "18117161672462867",
           "permalink": "https://www.instagram.com/reel/DhYlhiUph_7/",
           "fecha": "2026-12-25T20:01:30.435Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-27T20:11:25.079Z",
+          "publicado_ny": "Fri 15:01",
+          "reach": 3334,
+          "views": 4718,
+          "saved": 98,
+          "shares": 19,
+          "total_interactions": 352
         }
       },
       "youtube": {
