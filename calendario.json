@@ -4325,6 +4325,15 @@
           "id": "18136011532867621",
           "permalink": "https://www.instagram.com/reel/DhbKaHwTPxn/",
           "fecha": "2026-12-26T20:01:58.607Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-28T20:04:34.553Z",
+          "publicado_ny": "Sat 15:01",
+          "reach": 2549,
+          "views": 3684,
+          "saved": 76,
+          "shares": 16,
+          "total_interactions": 261
         }
       },
       "youtube": {
@@ -4385,7 +4394,11 @@
       "cuando": "2026-12-28T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Eight of Pentacles is about natural talent. It isn't.\nEight of Pentacles: skill and mastery, built through repetition and care. ☿\nFree weekly tarot class → link in bio\n#tarot #eightofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "18110664833367479",
+          "permalink": "https://www.instagram.com/reel/DhgUTOHNuNo/",
+          "fecha": "2026-12-28T20:04:34.551Z"
+        }
       },
       "youtube": {
         "titulo": "Mastery isn't talent | Eight of Pentacles tarot ☿ #shorts",
