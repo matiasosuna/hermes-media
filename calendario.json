@@ -4365,7 +4365,11 @@
       "instagram": {
         "caption": "Twelve cards. Twelve months. One book, made for your 2027 ✨\nI draw a card for each month, tell you what it brings and what to say yes to, and leave you a page to make it yours.\nFollow me and comment 2027, and I'll send you the link ☿\n#tarot #2027 #tarotreading #yearahead #newyear",
         "portada": "portada-guidebook-2027.jpg",
-        "publicado": null
+        "publicado": {
+          "id": "18176150368465899",
+          "permalink": "https://www.instagram.com/reel/DheR8zgMEEn/",
+          "fecha": "2026-12-28T01:05:13.899Z"
+        }
       },
       "youtube": {
         "omitir": true
