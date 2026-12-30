@@ -4416,6 +4416,15 @@
           "id": "18110664833367479",
           "permalink": "https://www.instagram.com/reel/DhgUTOHNuNo/",
           "fecha": "2026-12-28T20:04:34.551Z"
+        },
+        "metricas_48h": {
+          "medido": "2026-12-30T20:08:29.919Z",
+          "publicado_ny": "Mon 15:04",
+          "reach": 1227,
+          "views": 2094,
+          "saved": 34,
+          "shares": 11,
+          "total_interactions": 145
         }
       },
       "youtube": {
@@ -4492,7 +4501,11 @@
       "cuando": "2026-12-30T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Ten of Pentacles is about being rich. It isn't.\nTen of Pentacles: legacy and family, wealth that lasts beyond money. ☿\nFree weekly tarot class → link in bio\n#tarot #tenofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "17926930620459981",
+          "permalink": "https://www.instagram.com/reel/DhleUrfJxuE/",
+          "fecha": "2026-12-30T20:08:29.917Z"
+        }
       },
       "youtube": {
         "titulo": "The richest thing a family leaves isn't money | Ten of Pentacles tarot ☿ #shorts",
