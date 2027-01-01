@@ -4514,6 +4514,15 @@
           "id": "17926930620459981",
           "permalink": "https://www.instagram.com/reel/DhleUrfJxuE/",
           "fecha": "2026-12-30T20:08:29.917Z"
+        },
+        "metricas_48h": {
+          "medido": "2027-01-01T20:11:40.484Z",
+          "publicado_ny": "Wed 15:08",
+          "reach": 1353,
+          "views": 2288,
+          "saved": 37,
+          "shares": 7,
+          "total_interactions": 180
         }
       },
       "youtube": {
@@ -4590,7 +4599,11 @@
       "cuando": "2027-01-01T15:00:00-05:00",
       "instagram": {
         "caption": "Most people think the Knight of Pentacles is about being boring. It isn't.\nKnight of Pentacles: hard work and reliability, steady effort that finishes. ☿\nFree weekly tarot class → link in bio\n#tarot #knightofpentacles #pentacles #learntarot #minorarcana",
-        "publicado": null
+        "publicado": {
+          "id": "17964780561258121",
+          "permalink": "https://www.instagram.com/reel/DhqoSkXgtzF/",
+          "fecha": "2027-01-01T20:11:40.482Z"
+        }
       },
       "youtube": {
         "titulo": "The slowest knight always finishes | Knight of Pentacles tarot ☿ #shorts",
